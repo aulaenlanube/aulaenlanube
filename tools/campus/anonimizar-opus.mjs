@@ -32,6 +32,8 @@ const IMG = /\.(png|jpe?g|webp|gif|ico|avif|mp4|webm|pdf|zip|woff2?|ttf|eot)$/i;
 function sustituciones(ev) {
   const s = [];
   const add = (from, to) => { if (from && from.length >= 3) s.push([from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), to]); };
+  const gh = ev.repo?.match(/github\.com\/([^/]+)/)?.[1];
+  if (gh) add(gh, "[USUARIO]");
   add(ev.usuario, "[USUARIO]");
   const correo = ev.usuario.includes("@") ? ev.usuario : ev.correo;
   add(correo, "[CORREO]");
@@ -54,8 +56,12 @@ function sustituciones(ev) {
 // Sustitución sensible a mayúsculas + correos de TERCEROS borrados en bloque.
 const CORREOS = /[\w.+-]+@[\w-]+\.[\w.-]+/g;
 function limpiar(txt, sus) {
+  // Primero las URL de GitHub/Pages enteras: si se sustituye antes el nombre,
+  // quedan restos del usuario («Salva[NOMBRE]26») que ya no casan.
+  txt = txt.replace(/(?:git\+)?https?:\/\/(?:www\.)?github\.com\/[\w.-]+(?:\/[\w.-]+)?/gi, "[REPO]");
+  txt = txt.replace(/\b[\w-]+\.github\.io\b/gi, "[WEB]");
+  txt = txt.replace(/\bgithub\.com[:/][\w.-]+(?:\/[\w.-]+)?/gi, "[REPO]");
   for (const [de, a] of sus) txt = txt.replace(new RegExp(de, "gi"), a);
-  txt = txt.replace(/https?:\/\/(?:www\.)?github\.com\/[\w.-]+\/[\w.-]+/gi, "[REPO]");
   txt = txt.replace(CORREOS, "[CORREO]");
   return txt;
 }

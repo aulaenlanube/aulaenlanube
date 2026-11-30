@@ -11,19 +11,21 @@
 import fs from "node:fs";
 import path from "node:path";
 import { arg, TRABAJO } from "./_bd.mjs";
+import { esCli, rubricaTexto, plantilla, REGLAS_CLI, digestCli, RUBRICAS, topesCli } from "./_cli-rubrica.mjs";
 
 const URL_API = process.env.TITAN_URL || "http://127.0.0.1:18100/v1/chat/completions"; // túnel SSH al :8100 (GPU0) de titan
 const ENTREGA = Number(arg("entrega") ?? process.argv[2]);
 if (!ENTREGA) { console.error("uso: node tools/campus/valorar-titan.mjs --entrega <id> [usuario...] [--paralelo 3]"); process.exit(1); }
 const PARALELO = Number(arg("paralelo") ?? 3);
-const filtro = process.argv.slice(3).filter((a) => !a.startsWith("--"));
+// usuarios sueltos: ni las opciones ni sus valores (--paralelo 3 no es el usuario «3»)
+const filtro = process.argv.slice(3).filter((a, i, all) => !a.startsWith("--") && !(all[i - 1] ?? "").startsWith("--"));
 if (filtro.length === 1 && filtro[0] === String(ENTREGA)) filtro.length = 0; // forma positional sin usuarios
 
 const DIR = path.join(TRABAJO, `entrega-${ENTREGA}`);
 const RUBRICA = fs.readFileSync(path.resolve(import.meta.dirname, "../../lib/campus/rubricas.ts"), "utf8");
 const datosEntrega = JSON.parse(fs.readFileSync(path.join(DIR, "entregas.json"), "utf8"));
 const SALIDA = path.join(DIR, "propuestas.json");
-const previos = fs.existsSync(SALIDA) ? JSON.parse(fs.readFileSync(SALIDA, "utf8")) : { entrega_id: ENTREGA, rubrica: "web-marca" };
+const previos = fs.existsSync(SALIDA) ? JSON.parse(fs.readFileSync(SALIDA, "utf8")) : { entrega_id: ENTREGA, rubrica: datosEntrega.entrega.rubrica ?? "web-marca" };
 if (previos.entrega_id !== ENTREGA) throw new Error("propuestas.json es de otra entrega");
 previos.propuestas ??= [];
 const hecho = new Set(previos.propuestas.map((p) => p.usuario));
@@ -65,7 +67,37 @@ function digest(clon, ev) {
   ].filter(Boolean).join("\n\n").slice(0, 90000);
 }
 
+function promptCli(ev) {
+  const id = datosEntrega.entrega.rubrica;
+  const gitRes = { commits: ev.git?.commits_total, flojos: ev.git?.mensajes_flojos, merges: ev.git?.merges, ramas: ev.git?.ramas, dias_con_commits: ev.git?.dias_con_commits, desde: ev.git?.primer_commit, hasta: ev.git?.ultimo_commit, ultimos: (ev.git?.commits ?? []).slice(0, 30).map((c) => `${c.fecha?.slice(0, 10)} ${c.mensaje}`.slice(0, 120)) };
+  return `Eres el profesor de 1º DAM (IES Simarro, curso Programación con IA) corrigiendo la entrega «${datosEntrega.entrega.titulo}» (proyecto 2: CLI en Python 3.12 + Typer + uv que automatiza tareas con ficheros, con acciones en acciones.json y una capa de IA opcional) con la rúbrica oficial ${id}. Valora AL ALUMNO ${ev.nombre} (${ev.usuario}).
+
+EVIDENCIAS DE GIT Y GITHUB:
+${JSON.stringify(gitRes, null, 1)}
+PRs/issues: ${JSON.stringify({ prs: (ev.github?.pull_requests ?? []).slice(0, 15), issues: (ev.github?.issues ?? []).slice(0, 10) })}
+
+EVIDENCIAS DE LA CLI (script del centro, sin ejecutar la CLI):
+${JSON.stringify(ev.cli ?? {}, null, 1).slice(0, 9000)}
+
+CÓDIGO DEL REPOSITORIO:
+${digestCli(path.join(DIR, "repos", ev.usuario))}
+
+RÚBRICA OFICIAL:
+${rubricaTexto(id)}
+
+${REGLAS_CLI}
+
+${topesCli(ev)}
+7. Un 3 solo si se cumplen TODAS las partes del descriptor literal; si dudas de una, 2. Es normal que una buena entrega tenga varios 2.
+8. «comentario» para el ALUMNO (tuteando, español, 3-6 frases amables y concretas): qué está bien de verdad, qué le faltó para el máximo y LA mejora prioritaria accionable.
+9. «privado» para el profe: 2-4 frases con evidencias clave y 1-2 preguntas para la defensa oral (p. ej. «¿sabe explicar qué comprueba test_x?»).
+
+Responde EXCLUSIVAMENTE con este JSON (sin markdown ni texto alrededor):
+${plantilla(id, { alumno_id: ev.alumno_id, usuario: ev.usuario, nombre: ev.nombre })}`.replace(/}$/, ',"comentario":"…","privado":"…"}');
+}
+
 function prompt(ev) {
+  if (esCli(datosEntrega.entrega.rubrica)) return promptCli(ev);
   const gitRes = { commits: ev.git?.commits_total, flojos: ev.git?.mensajes_flojos, ramas: (ev.git?.ramas ?? []).length, autores: ev.git?.autores, desde: ev.git?.primera_fecha, hasta: ev.git?.ultima_fecha, ultimos: (ev.git?.log ?? []).slice(0, 25).map((l) => (typeof l === "string" ? l : `${l.fecha ?? ""} ${l.mensaje ?? ""}`).slice(0, 110)) };
   const web = { http: ev.web?.http, url: ev.web?.url, title: ev.web?.title, errores_consola: (ev.web?.errores_consola ?? []).slice(0, 8), recursos_fallidos: (ev.web?.recursos_fallidos ?? []).slice(0, 8), movil: ev.web?.movil, consola_ok: (ev.web?.errores_consola ?? []).length === 0 };
   return `Eres el profesor de 1º DAM (IES Simarro, curso Programación con IA) corrigiendo la entrega «${datosEntrega.entrega.titulo}» con la rúbrica oficial web-marca. Valora AL ALUMNO ${ev.nombre} (${ev.usuario}).
@@ -130,13 +162,14 @@ async function trabaja(u) {
   const ev = JSON.parse(fs.readFileSync(path.join(DIR, "evidencias", u + ".json"), "utf8"));
   try {
     const obj = await callTitan(prompt(ev));
-    if (!obj?.valoraciones || Object.keys(obj.valoraciones).length < 7) throw new Error("faltan criterios");
+    const nCrit = RUBRICAS[datosEntrega.entrega.rubrica]?.criterios.length ?? 7;
+    if (!obj?.valoraciones || Object.keys(obj.valoraciones).length < nCrit) throw new Error("faltan criterios");
     obj.usuario = u; obj.nombre = ev.nombre; obj.alumno_id = ev.alumno_id;
     previos.propuestas = previos.propuestas.filter((p) => p.usuario !== u);
     previos.propuestas.push(obj);
     fs.writeFileSync(SALIDA, JSON.stringify(previos, null, 1));
     ok++;
-    console.log(`  ✓ ${u} [${Object.values(obj.valoraciones).map((v) => v.n).join(",")}] P=${obj.minimos?.produccion ? "✓" : "✗"}`);
+    console.log(`  ✓ ${u} [${Object.values(obj.valoraciones).map((v) => v.n).join(",")}] mins=${Object.entries(obj.minimos ?? {}).map(([k, v]) => k.slice(0, 4) + (v ? "✓" : "✗")).join(" ")}`);
   } catch (e) { fails++; console.log(`  ✗ ${u}: ${String(e).slice(0, 140)}`); }
 }
 const cola = [...usuarios];

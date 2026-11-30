@@ -5,8 +5,8 @@ import { Bloque, Chip, TONO, cls } from "../_video/piezas";
 
 // Las 8 sesiones de Chispa, el juego de referencia del proyecto 3. Títulos y
 // «se ve» salen de docs/chispa/sesiones/sesion-0N.md (fuente de verdad). Las
-// sesiones con `publicada` tienen su página; las demás están documentadas y en
-// preparación para vídeo. Lo usan la portada y el pie de cada sesión.
+// sesiones con `publicada` tienen su página (hoy, las ocho). Lo usan la portada
+// y el pie de cada sesión.
 
 export type SesionChispa = {
   n: number;
@@ -50,28 +50,28 @@ export const SESIONES: SesionChispa[] = [
     titulo: "Multijugador I: verse en la misma sala",
     corto: "Multijugador I",
     seVe: "«Crear una sala» da un código de cuatro letras; quien entra con ese código aparece en la azotea y todos se ven moverse.",
-    publicada: false,
+    publicada: true,
   },
   {
     n: 6,
     titulo: "Multijugador II: fluido, justo y persistente",
     corto: "Multijugador II",
     seVe: "Vestíbulo, partidas completas en red, los demás robots fluidos y el ranking en el menú.",
-    publicada: false,
+    publicada: true,
   },
   {
     n: 7,
     titulo: "Juego completo: estados, interfaz, sonido y pruebas",
     corto: "Juego completo",
     seVe: "El juego ya se siente: suena, saltan chispas, la cámara tiembla al recibir un golpe, hay ayuda, ajustes y controles táctiles.",
-    publicada: false,
+    publicada: true,
   },
   {
     n: 8,
     titulo: "Release y defensa",
     corto: "Release y defensa",
     seVe: "Lo mismo que en la sesión 7, publicado como versión 1.0 con su documentación completa.",
-    publicada: false,
+    publicada: true,
   },
 ];
 
@@ -177,9 +177,19 @@ export function ConceptosLaboratorio({ items }: { items: [string, string][] }) {
 }
 
 /** Tropiezos: lo que falló y cómo se arregló, a dos columnas. */
-export function Tropiezos({ titulo = "Tropiezos", items }: { titulo?: string; items: [string, ReactNode][] }) {
+export function Tropiezos({
+  id = "tropiezos",
+  titulo = "Tropiezos",
+  entradilla = "Lo que falló por el camino y cómo se arregló. Ninguno se ve en el resultado final.",
+  items,
+}: {
+  id?: string;
+  titulo?: string;
+  entradilla?: string;
+  items: [string, ReactNode][];
+}) {
   return (
-    <Bloque id="tropiezos" titulo={titulo} entradilla="Lo que falló por el camino y cómo se arregló. Ninguno se ve en el resultado final.">
+    <Bloque id={id} titulo={titulo} entradilla={entradilla}>
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {items.map(([t, d]) => (
           <li key={t} className={`min-w-0 rounded-2xl border p-5 ${TONO.rosa.caja}`}>
@@ -192,13 +202,81 @@ export function Tropiezos({ titulo = "Tropiezos", items }: { titulo?: string; it
   );
 }
 
-/** Pie de cada sesión: las 8 sesiones (las 5 a 8, en preparación) y la navegación. */
+/**
+ * La decisión de la sesión que el agente no puede tomar por ti: lo elegido, lo
+ * descartado y lo que cuesta, a la vista (docs/chispa/decisiones.md).
+ */
+export function DecisionDestacada({
+  num,
+  titulo,
+  elegido,
+  descartado,
+  precio,
+}: {
+  num: string;
+  titulo: string;
+  elegido: ReactNode;
+  descartado: ReactNode;
+  precio: ReactNode;
+}) {
+  return (
+    <Bloque id="decision" titulo={titulo} etiqueta={`La decisión es tuya · Decisión ${num}`}>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className={`min-w-0 rounded-2xl border p-5 ${TONO.verde.caja}`}>
+          <p className={`text-base font-bold uppercase tracking-wider ${TONO.verde.texto}`}>Elegido</p>
+          <p className={`mt-1 text-lg ${TONO.verde.tinta}`}>{elegido}</p>
+        </div>
+        <div className={`min-w-0 rounded-2xl border p-5 ${TONO.rosa.caja}`}>
+          <p className={`text-base font-bold uppercase tracking-wider ${TONO.rosa.texto}`}>Descartado</p>
+          <p className={`mt-1 text-lg ${TONO.rosa.tinta}`}>{descartado}</p>
+        </div>
+      </div>
+      <div className={`mt-4 rounded-2xl border p-5 ${TONO.ambar.caja}`}>
+        <p className={`text-base font-bold uppercase tracking-wider ${TONO.ambar.texto}`}>Por qué, y lo que cuesta</p>
+        <p className={`mt-1 text-lg ${TONO.ambar.tinta}`}>{precio}</p>
+      </div>
+    </Bloque>
+  );
+}
+
+/**
+ * «En tu juego»: Chispa es el juego de referencia, no el que hay que hacer. La
+ * misma idea de la sesión en un juego de coches, una aventura y uno de plataformas.
+ */
+export function EnTuJuego({ idea, coches, aventura, plataformas }: { idea: string; coches: string; aventura: string; plataformas: string }) {
+  const casos: [string, string, string][] = [
+    ["🏎", "De coches", coches],
+    ["🗺", "Una aventura", aventura],
+    ["🪜", "De plataformas", plataformas],
+  ];
+  return (
+    <Bloque
+      id="tu-juego"
+      titulo="En tu juego"
+      entradilla={<>Chispa es el juego de referencia; el tuyo puede ser de otro género. {idea}</>}
+    >
+      <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {casos.map(([icono, t, d]) => (
+          <li key={t} className={`${cls.tarjeta} min-w-0`}>
+            <span className="block text-xl font-bold text-zinc-900 dark:text-zinc-100">
+              <span aria-hidden>{icono} </span>
+              {t}
+            </span>
+            <span className={`mt-2 block ${cls.texto}`}>{d}</span>
+          </li>
+        ))}
+      </ul>
+    </Bloque>
+  );
+}
+
+/** Pie de cada sesión: las 8 sesiones, enlazadas, y la navegación. */
 export function PieSesiones({ actual }: { actual: number }) {
   const ant = actual > 1 ? SESIONES[actual - 2] : null;
   const sig = SESIONES[actual]?.publicada ? SESIONES[actual] : null;
   return (
     <>
-      <Bloque id="sesiones" titulo="8 sesiones documentadas" entradilla="Las 5 a 8, en preparación para vídeo.">
+      <Bloque id="sesiones" titulo="8 sesiones documentadas" entradilla="Cada una acaba en su etiqueta de git, de sesion-01 a sesion-08.">
         <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {SESIONES.map((s) => {
             const dentro = (

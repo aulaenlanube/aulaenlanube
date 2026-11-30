@@ -65,7 +65,7 @@ const DECISION_RECORTE = `## 003 · Lo que entra en la 0.1 (30/11/2026)
   porque [aún no hay cuenta de Stripe / no es lo que se valida ahora].
 - Se queda fuera: [notificaciones, panel de administración],
   porque [ningún paso del recorrido lo necesita].
-- Lo revisamos el 7 de diciembre: lo que no esté en marcha, se recorta.`;
+- Lo revisamos el jueves 3 de diciembre: lo que no esté en marcha, se recorta.`;
 
 const ISSUE_DEMO = `Título: Paso 2 del recorrido · Reservar una pista
 Milestone: v0.1 · demo 14 dic
@@ -104,7 +104,7 @@ const INDICE: [string, string][] = [
   ["paso-3", "Paso 3 · El tablero"],
   ["paso-4", "Paso 4 · El esqueleto"],
   ["paso-5", "Paso 5 · Cada uno, su pieza"],
-  ["semana", "Hasta el 7 de diciembre"],
+  ["semana", "Hasta el jueves 3"],
   ["rubrica", "La rúbrica de la demo"],
   ["calendario", "Las dos semanas"],
 ];
@@ -119,22 +119,22 @@ const SESION: [string, string, string][] = [
 
 const HITOS: Hito[] = [
   {
-    titulo: "Fase 1 hasta hoy",
-    fecha: "19 oct – 29 nov",
-    enlace: { texto: "Sesiones 1-3", href: "/programacion-ia/proyecto-final-grupo/sesion-03/" },
-    puntos: ["Problema, ficha y modelo de ingresos", "Equipo, stack y arquitectura", "Primeras piezas por PR"],
-  },
-  {
     titulo: "Sesión 4",
     fecha: "Hoy · lunes 30 nov",
     puntos: ["El recorrido de la demo", "Qué entra en la 0.1", "Tablero de dos semanas", "El esqueleto que anda"],
   },
   {
     titulo: "Sesión 5",
-    fecha: "Lunes 7 dic",
+    fecha: "Jueves 3 dic",
     futuro: true,
     enlace: { texto: "Ensayo general", href: "/programacion-ia/proyecto-final-grupo/sesion-05/" },
     puntos: ["Se congela el alcance", "La 0.1 publicada", "Prueba de pasillo", "Ensayo cronometrado"],
+  },
+  {
+    titulo: "Semana del puente",
+    fecha: "7 – 11 dic · una sola clase",
+    futuro: true,
+    puntos: ["Cerrar las issues del milestone", "Arreglar lo de la prueba de pasillo", "Un cliente de verdad prueba la 0.1", "Mucho trabajo fuera de clase"],
   },
   {
     titulo: "Entrega",
@@ -247,7 +247,7 @@ export default function StartupSesion4() {
       <Bloque
         titulo="Así será el lunes 14"
         nivel={3}
-        entradilla="Cada equipo, por turnos. Lo de hoy y el día 7 existe para que estos minutos salgan bien."
+        entradilla="Cada equipo, por turnos. Las sesiones de hoy y del jueves 3 existen para que estos minutos salgan bien."
       >
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <Tarjeta titulo="La demo" antetitulo="5 minutos · el equipo" tono="azul">
@@ -267,6 +267,14 @@ export default function StartupSesion4() {
           Hoy <b>no</b> se entrega nada: hoy se planifica y se arranca. La entrega en el campus es el{" "}
           <b>domingo 13 de diciembre a las 23:59</b> (una por equipo: el repo y la URL, si la hay), y la demo, el{" "}
           <b>lunes 14</b>. Lo que no esté en main el domingo por la noche, no sale en la demo.
+        </p>
+      </Aviso>
+
+      <Aviso titulo="Dos semanas, pero tres clases" tono="rosa">
+        <p>
+          Esta semana hay dos sesiones: hoy y el <b>jueves 3</b>, el ensayo general. La semana que viene hay puente (el 7 y el 8
+          son festivos) y <b>solo una clase</b>. Las clases dan para organizarse y ensayar, pero no para construirlo todo: la
+          0.1 sale del trabajo de estas dos semanas, también fuera de clase.
         </p>
       </Aviso>
 
@@ -482,7 +490,7 @@ export default function StartupSesion4() {
           items={[
             { texto: "Una issue del milestone con tu nombre", detalle: "Y la persona que te la revisa." },
             { texto: "Tu rama creada y subida a GitHub", detalle: "Aunque solo tenga el primer commit." },
-            { texto: "Sabes qué harás antes del día 7", detalle: "Dicho en voz alta delante del equipo." },
+            { texto: "Sabes qué harás antes del jueves", detalle: "Dicho en voz alta delante del equipo." },
             { texto: "El esqueleto en un PR", detalle: "O, si no ha dado tiempo, sabéis qué paso falta." },
           ]}
         />
@@ -491,18 +499,18 @@ export default function StartupSesion4() {
       {/* ───────────── HASTA EL 7 ───────────── */}
       <Bloque
         id="semana"
-        titulo="Hasta el 7 de diciembre"
-        entradilla="Lo que tiene que estar hecho cuando empiece la sesión 5. Ese día se recorta lo que no esté en marcha."
+        titulo="Hasta el jueves 3"
+        entradilla="Solo hay tres días hasta la sesión 5: lo justo para que el esqueleto ande. Ese día se recorta lo que no esté en marcha."
       >
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <Tarjeta titulo="El esqueleto, en main" antetitulo="Lead técnico" tono="azul">
             El recorrido entero funciona en main, aunque sea feo, y cualquiera del equipo lo arranca siguiendo el README.
           </Tarjeta>
-          <Tarjeta titulo="Una issue cerrada por persona" antetitulo="Todo el equipo" tono="verde">
-            Cada persona, al menos un PR suyo revisado y fusionado. Es un mínimo de la rúbrica.
+          <Tarjeta titulo="Una issue en marcha por persona" antetitulo="Todo el equipo" tono="verde">
+            Cada persona, con su issue en marcha en su rama. Su PR fusionado, antes del 13: es un mínimo de la rúbrica.
           </Tarjeta>
           <Tarjeta titulo="Un cliente a la vista" antetitulo="Producto" tono="ambar">
-            Alguien de fuera del curso con fecha para probar la 0.1 entre el 7 y el 13 de diciembre.
+            Alguien de fuera del curso con fecha para probar la 0.1 la semana del 7, antes del domingo 13.
           </Tarjeta>
         </div>
       </Bloque>

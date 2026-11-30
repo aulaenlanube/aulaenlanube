@@ -132,7 +132,7 @@ export const PROYECTOS: Record<string, ProyectoCatalogo> = {
       {
         id: "s05", n: 5,
         titulo: "Ensayo general: publicar, probar y ensayar",
-        resumen: "7 dic · Se congela el alcance, datos de demo, la 0.1 publicada, prueba de pasillo con otro equipo, ensayo cronometrado y la entrega. El 14 de diciembre, la demo.",
+        resumen: "3 dic · Se congela el alcance, datos de demo, la 0.1 publicada, prueba de pasillo con otro equipo, ensayo cronometrado y la entrega. El 14 de diciembre, la demo.",
         href: "/programacion-ia/proyecto-final-grupo/sesion-05/",
       },
     ],

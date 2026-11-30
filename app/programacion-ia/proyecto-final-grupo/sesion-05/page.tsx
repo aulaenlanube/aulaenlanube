@@ -23,7 +23,7 @@ import {
 export const metadata: Metadata = {
   title: "Startup · Sesión 5 · Ensayo general de la demo — Curso de Programación con IA",
   description:
-    "Quinta sesión del proyecto en grupo (1º DAM presencial, 7 de diciembre de 2026): se congela el alcance de la versión 0.1, datos de demo con un script, arranque desde cero, la 0.1 publicada, prueba de pasillo con otro equipo, ensayo cronometrado de 5 minutos y cómo se entrega y se defiende el 14 de diciembre.",
+    "Quinta sesión del proyecto en grupo (1º DAM presencial, jueves 3 de diciembre de 2026): se congela el alcance de la versión 0.1, datos de demo con un script, arranque desde cero, la 0.1 publicada, prueba de pasillo con otro equipo, ensayo cronometrado de 5 minutos y cómo se entrega y se defiende el 14 de diciembre.",
 };
 
 // Página para vídeo (docs/paginas-para-video.md). Sesión de ensayo: después de
@@ -62,7 +62,7 @@ const README_ARRANQUE = `## Cómo arrancarlo (desde cero)
 [https://…] · se actualiza [a mano con …  |  solo, al fusionar en main]`;
 
 const PRUEBA_PASILLO = `Prueba de pasillo · [startup que prueba] → [startup probada]
-Fecha: 07/12/2026 · Probó: [nombre] · Miraba: [nombre]
+Fecha: 03/12/2026 · Probó: [nombre] · Miraba: [nombre]
 
 Tarea que le dimos: «[lo que viene a hacer el cliente]»
 Sin pistas: quien mira solo apunta, no ayuda.
@@ -125,8 +125,14 @@ const HITOS: Hito[] = [
   },
   {
     titulo: "Sesión 5",
-    fecha: "Hoy · lunes 7 dic",
+    fecha: "Hoy · jueves 3 dic",
     puntos: ["Alcance congelado", "La 0.1 publicada", "Prueba de pasillo", "Ensayo de 5 minutos"],
+  },
+  {
+    titulo: "Semana del puente",
+    fecha: "7 – 11 dic · una sola clase",
+    futuro: true,
+    puntos: ["Cerrar las issues del milestone", "Arreglar lo de la prueba de pasillo", "Un cliente de verdad prueba la 0.1", "Mucho trabajo fuera de clase"],
   },
   {
     titulo: "Entrega",
@@ -155,10 +161,10 @@ export default function StartupSesion5() {
             { title: "Sesión 5", path: "/programacion-ia/proyecto-final-grupo/sesion-05/" },
           ]}
         />
-        <Chip>Startup en grupo · Sesión 5 · Lunes 7 dic 2026</Chip>
+        <Chip>Startup en grupo · Sesión 5 · Jueves 3 dic 2026</Chip>
         <h1 className="mt-3 text-4xl font-extrabold tracking-tight">Ensayo general: publicar, probar y ensayar</h1>
         <p className="mt-4 max-w-4xl text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
-          Quedan siete días para la demo. Hoy no se empieza nada nuevo: se <b>congela</b> lo que entra en la 0.1, se deja
+          Quedan once días para la demo, y la semana que viene, por el puente, solo hay una clase. Hoy no se empieza nada nuevo: se <b>congela</b> lo que entra en la 0.1, se deja
           lista para que cualquiera la arranque, se <b>publica</b>, la usa <b>otro equipo sin ayuda</b> y se ensaya con
           cronómetro. Lo que se rompa hoy es un regalo: el lunes 14 ya no se puede arreglar.
         </p>
@@ -216,6 +222,13 @@ export default function StartupSesion5() {
           </Tarjeta>
         </div>
       </Bloque>
+
+      <Aviso titulo="Once días y una sola clase más" tono="rosa">
+        <p>
+          La semana que viene hay puente (el 7 y el 8 son festivos) y solo una clase. Lo que hoy quede apuntado en el
+          tablero se cierra esa semana, en clase y fuera de ella: el domingo 13 a las 23:59, todo en main.
+        </p>
+      </Aviso>
 
       <Bloque id="sesion" titulo="Cómo va la sesión" entradilla="Las horas son orientativas; la prueba de pasillo se hace a la vez en toda la clase.">
         <ol className="space-y-1.5">
@@ -372,13 +385,13 @@ export default function StartupSesion5() {
         titulo="La hoja de la prueba"
         nivel={3}
         entradilla="Una por prueba, en el repo. Cada problema que aparezca se convierte en una issue con la etiqueta «pasillo»."
-        junto={<Codigo code={PRUEBA_PASILLO} kind="md" etiqueta="docs/entrevistas/pasillo-07-12.md" />}
+        junto={<Codigo code={PRUEBA_PASILLO} kind="md" etiqueta="docs/entrevistas/pasillo-03-12.md" />}
         anchoJunto={700}
       />
 
-      <Aviso titulo="Y un cliente de verdad, esta semana" tono="azul">
+      <Aviso titulo="Y un cliente de verdad, antes del 13" tono="azul">
         <p>
-          La prueba de pasillo no sustituye al cliente: es un compañero de clase. Entre hoy y el domingo, la persona de
+          La prueba de pasillo no sustituye al cliente: es un compañero de clase. Antes del domingo 13, la persona de
           vuestras entrevistas usa la 0.1 y lo apuntáis igual. Es lo que mira el criterio de validación de la rúbrica.
         </p>
       </Aviso>

@@ -272,7 +272,7 @@ export const RUBRICA_STARTUP_ARRANQUE: Rubrica = {
 
 // Startup en grupo (solo presencial) · revisión de la fase 1 (lunes 14-12-2026):
 // la versión 0.1, la primera que se puede ENSEÑAR. Se trabaja en las sesiones 4
-// (30 nov) y 5 (7 dic) y se evalúa con una demo en vivo de 5 minutos por equipo
+// (lunes 30 nov) y 5 (jueves 3 dic; la semana del 7 hay puente y una sola clase) y se evalúa con una demo en vivo de 5 minutos por equipo
 // más una defensa individual. Lo que manda es la demo: el recorrido principal
 // funcionando de verdad, con datos que se guardan; capturas, vídeos o diseños no
 // cuentan. Seis criterios son del equipo y uno, la parte de cada persona.

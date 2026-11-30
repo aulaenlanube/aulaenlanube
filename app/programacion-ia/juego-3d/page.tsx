@@ -60,7 +60,7 @@ const OTRA_VEZ = [
   "El panel de F3 con las llamadas de dibujo, desde la primera escena.",
 ];
 
-/** Tarjeta de una sesión: enlazada si tiene página (hoy, las ocho); si no, documentada y en preparación. */
+/** Tarjeta de una sesión: enlazada si está abierta; si no, «se abre próximamente». */
 function TarjetaSesion({ n }: { n: number }) {
   const s = SESIONES[n - 1];
   const dentro = (
@@ -80,7 +80,7 @@ function TarjetaSesion({ n }: { n: number }) {
         {s.publicada ? (
           <span className={`text-base font-bold ${TONO.azul.texto}`}>Abrir la sesión →</span>
         ) : (
-          <span className={`text-base font-semibold ${TONO.gris.texto}`}>Documentada · en preparación para vídeo</span>
+          <span className={`text-base font-semibold ${TONO.gris.texto}`}>Se abre próximamente</span>
         )}
       </span>
     </>

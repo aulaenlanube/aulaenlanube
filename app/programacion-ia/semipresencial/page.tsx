@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import BotonProgramacion from "../_programacion-didactica/BotonProgramacion";
+import { SESIONES, hrefSesion } from "../juego-3d/sesiones";
 
 export const metadata: Metadata = {
   title: "Curso de Programación con IA · Semipresencial (1º DAM) – Aula en la nube",
   description:
-    "Grupo semipresencial (1CFSDS) del Curso de Programación con IA del IES Simarro: trabajo por quincenas y proyectos individuales. Ahora: CLI «tareas con IA».",
+    "Grupo semipresencial (1CFSDS) del Curso de Programación con IA del IES Simarro: trabajo por quincenas y proyectos individuales. Ahora: el videojuego 3D multijugador.",
 };
 
 const chip =
@@ -20,11 +21,33 @@ const TUTORIALES = [
   [`${RUTA}medios/`, "TUTORIAL 4", "Medios que cuentan tu historia", "SVG propios, vídeo por código y animaciones con intención: la riqueza de medios que puntúa."],
 ] as const;
 
-const SESIONES = [
-  ["/programacion-ia/sesion-01/", "Sesión 1", "Crear tu web con el chat del centro", "Pide tu HTML, tu CSS y tu JS con prompts listos para copiar, únelos, pruébala y publícala."],
-  ["/programacion-ia/sesion-02/", "Sesión 2", "GitHub en carne viva", "Git y GitHub de verdad: configuración, token, repo enlazado a tu carpeta, commits honestos, ramas y merge."],
-  ["/programacion-ia/sesion-03/", "Sesión 3", "Por qué programamos así + rúbrica", "Los datos del sector, tu nuevo rol como desarrollador con IA y la rúbrica con la que se corrige tu web."],
+// Las quincenas del proyecto 3 que ya tienen fecha. Cada una abre dos sesiones
+// (una por semana). Al abrir más sesiones (JUEGO_3D_ABIERTAS, en
+// lib/campus/catalogo.ts) se añade aquí su quincena; las sesiones que no están en
+// ninguna salen debajo, en «Las siguientes quincenas», sin fecha.
+const QUINCENAS_JUEGO = [
+  {
+    n: 5,
+    estado: "EN CURSO",
+    fechas: "23 nov → 4 dic",
+    titulo: "Tu juego en una página y tu mundo en 3D",
+    objetivo:
+      "la idea de tu juego escrita en una página (qué se hace, cómo se gana y qué NO va a tener), el proyecto montado con tu agente y tu primer mundo en 3D: un escenario con sus materiales, su luz y una cámara, con commits desde el primer día.",
+    sesiones: [1, 2],
+  },
+  {
+    n: 6,
+    estado: "Próxima",
+    fechas: "7 dic → 18 dic",
+    titulo: "Tu protagonista, las físicas y las reglas",
+    objetivo:
+      "un personaje que se mueve con su cámara y sus animaciones y, con colisiones y reglas, una partida completa de principio a fin contra el ordenador. Es el hito 1: ya es un juego.",
+    sesiones: [3, 4],
+  },
 ] as const;
+
+const CON_FECHA: number[] = QUINCENAS_JUEGO.flatMap((q) => [...q.sesiones]);
+const SIN_FECHA = SESIONES.filter((x) => !CON_FECHA.includes(x.n));
 
 export default function CursoIASemipresencial() {
   return (
@@ -64,7 +87,8 @@ export default function CursoIASemipresencial() {
       <p className="mt-1 max-w-3xl text-[15px] text-zinc-600 dark:text-zinc-400">
         En semipresencial no hay «la clase del miércoles»: cada <b>quincena</b> tiene un objetivo, sus
         recursos y una fecha. Avanzas tú, con tu agente (OpenCode) y las páginas de cada sesión; el
-        profesor revisa al final de cada quincena. Estas son las dos quincenas del <b>proyecto 2</b>:
+        profesor revisa al final de cada quincena. Ahora toca el <b>proyecto 3: un videojuego 3D
+        multijugador</b>, de género libre. Sus sesiones se abren quincena a quincena:
       </p>
 
       <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-[15px] text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
@@ -72,97 +96,102 @@ export default function CursoIASemipresencial() {
         el aula, con la rúbrica detallada, las dos correcciones y tu informe final con las áreas de mejora.{" "}
         <Link href="/programacion-ia/acceso/" className="font-semibold underline">Ir al aula →</Link>
       </div>
+      <div className="mt-3 rounded-2xl border border-zinc-200 bg-zinc-100 p-4 text-[15px] text-zinc-800 dark:border-white/10 dark:bg-white/10 dark:text-zinc-200">
+        <b>Quincenas 3 y 4 · CLI «tareas con IA» — cerradas.</b> La entrega se cerró el 20 de noviembre. Sus cuatro
+        sesiones siguen en la{" "}
+        <Link href="/programacion-ia/cli/" className="font-semibold underline">portada del proyecto 2</Link>.
+      </div>
 
       <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
-        {/* Quincena 3 */}
-        <section className="rounded-2xl border-2 border-amber-300 dark:border-amber-500/50 bg-white dark:bg-slate-900 p-6 shadow-sm">
-          <SvgQuincena3 />
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-amber-600 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
-              Quincena 3 · EN CURSO
-            </span>
-            <span className="text-sm font-bold text-zinc-500 dark:text-zinc-400">26 oct → 6 nov</span>
-          </div>
-          <h3 className="mt-3 text-xl font-extrabold">Arrancar tu CLI «tareas con IA»</h3>
-          <p className="mt-1 text-[15px] text-zinc-600 dark:text-zinc-400">
-            <b>Objetivo de la quincena:</b> tu herramienta de terminal instalada como comando, con{" "}
-            <b>3 acciones propias</b> definidas en tu <code className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[13px] dark:bg-white/10">acciones.json</code>{" "}
-            funcionando (con modo simulación), su primer ADR y commits reales desde el primer día.
-          </p>
-          <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[15px] text-zinc-800 dark:text-zinc-200">
-            <li>
-              Lee el proyecto: qué es una CLI, sus partes, las tecnologías y cómo se instala:{" "}
-              <Link href="/programacion-ia/cli/" className="font-semibold text-amber-700 underline dark:text-amber-400">
-                CLI «tareas con IA» →
-              </Link>
-            </li>
-            <li>
-              <b>Tutoría colectiva de arranque (presencia obligatoria):</b> la terminal desde cero, Python, uv y
-              <b>OpenCode</b> conectado a los modelos del centro. Es el bloque del curso que más necesita al profesor a tu lado.
-            </li>
-            <li>
-              <b>Semana 1:</b>{" "}
-              <Link href="/programacion-ia/cli/sesion-01/" className="text-amber-700 underline dark:text-amber-400">Sesión 1 — la terminal y tu primera orden</Link>:
-              repo <code className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[13px] dark:bg-white/10">cli-tareas</code> público, <code className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[13px] dark:bg-white/10">.gitignore</code> antes
-              del primer commit y <code className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[13px] dark:bg-white/10">tareas --help</code> funcionando.
-            </li>
-            <li>
-              <b>Semana 2:</b>{" "}
-              <Link href="/programacion-ia/cli/sesion-02/" className="text-amber-700 underline dark:text-amber-400">Sesión 2 — acciones.json y el motor</Link>:
-              tu esquema de acciones, validación, excepciones propias y el ADR de la configuración externa.
-            </li>
-          </ol>
-          <p className="mt-4 rounded-xl border border-amber-300 bg-white p-3 text-sm text-amber-900 dark:border-amber-500/40 dark:bg-slate-900 dark:text-amber-200">
-            <b>La «Entrega 2 · CLI» ya está abierta en tu aula:</b> entrega la URL de tu repositorio público en cuanto
-            lo crees y sigue haciendo commits; se corrige lo que haya en el repo. Allí tienes también todas las
-            instrucciones y los requisitos mínimos.{" "}
-            <Link href="/programacion-ia/acceso/" className="font-semibold underline">Ir al aula →</Link>
-          </p>
-          <p className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
-            <b>Comprobación del 6 de noviembre:</b> el profesor mira tu repo: 3 acciones propias que funcionan,
-            el ADR y un historial de commits real. No se pone nota todavía; si vas atrasado, dilo antes de esa
-            fecha y lo reorganizamos.
-          </p>
-        </section>
-
-        {/* Quincena 4 */}
-        <section className="rounded-2xl border-2 border-zinc-300 dark:border-white/15 bg-white dark:bg-slate-900 p-6 shadow-sm">
-          <SvgQuincena4 />
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-zinc-700 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white dark:bg-zinc-600">
-              Quincena 4 · Próxima
-            </span>
-            <span className="text-sm font-bold text-zinc-500 dark:text-zinc-400">9 nov → 20 nov</span>
-          </div>
-          <h3 className="mt-3 text-xl font-extrabold">IA, pruebas y versión 1.0</h3>
-          <p className="mt-1 text-[15px] text-zinc-600 dark:text-zinc-400">
-            <b>Objetivo de la quincena:</b> la capa de IA (con la clave fuera del repositorio y un modo sin
-            red), pruebas automáticas de los casos feos, README de instalación y la <b>release v1.0</b> que
-            cualquiera instala con una orden. <b>Entrega el 20 de noviembre</b> desde el aula: URL del repo.
-          </p>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] text-zinc-800 dark:text-zinc-200">
-            <li>Acciones con IA (resumir, generar el README de una carpeta, renombrar por contenido) con <code className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[13px] dark:bg-white/10">.env</code> ignorado por git.</li>
-            <li>pytest + GitHub Actions en Linux, Windows y macOS.</li>
-            <li>Tutoría final de <b>instalación cruzada</b>: instalas la CLI de un compañero siguiendo solo su README.</li>
-          </ul>
-          <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[15px] text-zinc-800 dark:text-zinc-200">
-            <li>
-              <b>Semana 3:</b>{" "}
-              <Link href="/programacion-ia/cli/sesion-03/" className="text-amber-700 underline dark:text-amber-400">Sesión 3 — la capa IA</Link>:
-              la clave fuera del repo, context7 por MCP, tus acciones con IA y el modo sin red.
-            </li>
-            <li>
-              <b>Semana 4:</b>{" "}
-              <Link href="/programacion-ia/cli/sesion-04/" className="text-amber-700 underline dark:text-amber-400">Sesión 4 — pruebas y release v1.0</Link>:
-              pytest, GitHub Actions en tres sistemas, la etiqueta v1.0.0 y la instalación cruzada.
-            </li>
-          </ol>
-          <p className="mt-4 rounded-xl bg-zinc-100 p-3 text-sm text-zinc-700 dark:bg-white/5 dark:text-zinc-300">
-            La rúbrica completa está en la{" "}
-            <Link href="/programacion-ia/cli/" className="font-semibold underline">portada del proyecto</Link>.
-          </p>
-        </section>
+        {QUINCENAS_JUEGO.map((q) => {
+          const enCurso = q.estado === "EN CURSO";
+          return (
+            <section
+              key={q.n}
+              className={`rounded-2xl border-2 bg-white p-6 shadow-sm dark:bg-slate-900 ${
+                enCurso ? "border-amber-300 dark:border-amber-500/50" : "border-zinc-300 dark:border-white/15"
+              }`}
+            >
+              {q.n === 5 ? <SvgMundo /> : <SvgPartida />}
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={`rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white ${
+                    enCurso ? "bg-amber-600" : "bg-zinc-700 dark:bg-zinc-600"
+                  }`}
+                >
+                  Quincena {q.n} · {q.estado}
+                </span>
+                <span className="text-sm font-bold text-zinc-500 dark:text-zinc-400">{q.fechas}</span>
+              </div>
+              <h3 className="mt-3 text-xl font-extrabold">{q.titulo}</h3>
+              <p className="mt-1 text-[15px] text-zinc-600 dark:text-zinc-400">
+                <b>Objetivo de la quincena:</b> {q.objetivo}
+              </p>
+              <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[15px] text-zinc-800 dark:text-zinc-200">
+                {q.n === 5 && (
+                  <li>
+                    Antes de abrir el agente, lee el proyecto y repasa las palabras que vas a necesitar:{" "}
+                    <Link href="/programacion-ia/juego-3d/" className="font-semibold text-amber-700 underline dark:text-amber-400">
+                      Juego 3D multijugador →
+                    </Link>{" "}
+                    y el{" "}
+                    <Link href="/programacion-ia/juego-3d/laboratorio/" className="font-semibold text-amber-700 underline dark:text-amber-400">
+                      Laboratorio 3D →
+                    </Link>
+                  </li>
+                )}
+                {q.sesiones.map((n, i) => {
+                  const x = SESIONES[n - 1];
+                  return (
+                    <li key={n}>
+                      <b>Semana {i + 1}:</b>{" "}
+                      {x.publicada ? (
+                        <Link href={hrefSesion(n)} className="text-amber-700 underline dark:text-amber-400">
+                          Sesión {n} — {x.titulo}
+                        </Link>
+                      ) : (
+                        <span>Sesión {n} — {x.titulo} (se abre próximamente)</span>
+                      )}
+                      . Al acabar se ve: {x.seVe.charAt(0).toLowerCase() + x.seVe.slice(1)}
+                    </li>
+                  );
+                })}
+              </ol>
+              {enCurso && (
+                <p className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
+                  <b>Chispa es el juego de referencia, no el que tienes que hacer.</b> Las sesiones cuentan cómo se
+                  construyó (qué se pidió al agente, qué falló y cómo se arregló); tú aplicas cada paso a <b>tu</b> juego,
+                  del género que quieras. La entrega y sus fechas las verás en tu aula.{" "}
+                  <Link href="/programacion-ia/acceso/" className="font-semibold underline">Ir al aula →</Link>
+                </p>
+              )}
+            </section>
+          );
+        })}
       </div>
+
+      {SIN_FECHA.length > 0 && (
+        <div className="mt-4 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-white/10 dark:bg-slate-900">
+          <h3 className="text-xl font-extrabold">Las siguientes quincenas</h3>
+          <p className="mt-1 text-[15px] text-zinc-600 dark:text-zinc-400">
+            El proyecto sigue con la red, el juego completo y la versión 1.0. Cada quincena se abrirá aquí con su fecha y
+            sus dos sesiones:
+          </p>
+          <ol start={SIN_FECHA[0].n} className="mt-3 grid list-decimal grid-cols-1 gap-x-8 gap-y-1.5 pl-5 text-[15px] text-zinc-800 md:grid-cols-2 dark:text-zinc-200">
+            {SIN_FECHA.map((x) => (
+              <li key={x.n}>
+                {x.publicada ? (
+                  <Link href={hrefSesion(x.n)} className="text-amber-700 underline dark:text-amber-400">{x.titulo}</Link>
+                ) : (
+                  <>
+                    {x.titulo} <span className="text-zinc-500 dark:text-zinc-400">· se abre próximamente</span>
+                  </>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
 
       {/* Herramientas desde casa */}
       <div className="mt-10 rounded-2xl border-2 border-violet-300 dark:border-violet-500/40 bg-white p-6 shadow-sm dark:bg-slate-900">
@@ -218,15 +247,15 @@ export default function CursoIASemipresencial() {
           <h3 className="text-lg font-bold">Web personal de marca</h3>
           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Proyecto 1 (quincenas 1 y 2): qué es, anatomía de 6 secciones y todos los recursos.</p>
         </Link>
-        <Link href="/programacion-ia/cli/" className="block rounded-2xl border-2 border-amber-300 dark:border-amber-500/50 bg-white dark:bg-slate-900 p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
-          <span className="mb-2 inline-block rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">Proyecto 2 · ahora</span>
+        <Link href="/programacion-ia/cli/" className="block rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-slate-900 p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
+          <span className="mb-2 inline-block rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">Proyecto 2 · terminado</span>
           <h3 className="text-lg font-bold">CLI «tareas con IA»</h3>
           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Quincenas 3 y 4: tu herramienta de terminal con acciones propias, IA y release v1.0. Incluye su rúbrica.</p>
         </Link>
-        <Link href="/programacion-ia/sesion-03/" className="block rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-slate-900 p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
-          <span className="mb-2 inline-block rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">Evaluación</span>
-          <h3 className="text-lg font-bold">La rúbrica de la web, al detalle</h3>
-          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">4 requisitos mínimos + 7 criterios con 4 niveles de concreción sobre 100 puntos. Tu hoja de ruta para la máxima nota.</p>
+        <Link href="/programacion-ia/juego-3d/" className="block rounded-2xl border-2 border-amber-300 dark:border-amber-500/50 bg-white dark:bg-slate-900 p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
+          <span className="mb-2 inline-block rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">Proyecto 3 · ahora</span>
+          <h3 className="text-lg font-bold">Videojuego 3D multijugador</h3>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Desde la quincena 5: tu juego 3D en el navegador, de género libre, con su juego de referencia y el laboratorio 3D.</p>
         </Link>
         <div className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-slate-900 p-5 shadow-sm">
           <span className="mb-2 inline-block rounded-full border border-violet-200 bg-violet-50 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300">Tutoriales</span>
@@ -240,9 +269,10 @@ export default function CursoIASemipresencial() {
       </div>
 
       <div className="mt-6 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-white/10 p-5 text-[15px]">
-        <b>Después:</b> tras la CLI viene el videojuego (quincenas 5 y 6) y, en los trimestres siguientes, tu <b>proyecto final individual</b>{" "}
+        <b>Después:</b> tras el videojuego llega, en los trimestres siguientes, tu <b>proyecto final individual</b>{" "}
         <Link href="/programacion-ia/proyecto-final-individual/" className="font-semibold text-amber-700 underline dark:text-amber-400">(ver familias y plan para elegirlo bien →)</Link>{" "}
-        — también por quincenas. La planificación se publicará aquí con dos quincenas de antelación.
+        — también por quincenas. La rúbrica de la web de marca sigue en la{" "}
+        <Link href="/programacion-ia/sesion-03/" className="font-semibold text-amber-700 underline dark:text-amber-400">sesión 3</Link>.
       </div>
 
       <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -258,36 +288,39 @@ export default function CursoIASemipresencial() {
 }
 
 // ——— Il·lustracions de les quincenes (SVG inline, sense dependències) ———
-function SvgQuincena3() {
-  // Terminal con una orden y su salida: arrancar la CLI.
+function SvgMundo() {
+  // Un cubo sobre una rejilla en perspectiva: la primera escena 3D.
   return (
-    <svg viewBox="0 0 300 84" role="img" aria-label="Terminal con la orden tareas --help y su salida" className="h-[72px] w-full">
-      <rect x="8" y="6" width="200" height="72" rx="8" fill="#0f172a" stroke="#475569" strokeWidth="2" />
-      <circle cx="20" cy="17" r="3" fill="#f87171" /><circle cx="30" cy="17" r="3" fill="#fbbf24" /><circle cx="40" cy="17" r="3" fill="#34d399" />
-      <text x="18" y="40" fontSize="12" fontFamily="monospace" fontWeight="700" fill="#fbbf24">$</text>
-      <text x="30" y="40" fontSize="12" fontFamily="monospace" fill="#e2e8f0">tareas --help</text>
-      <line x1="18" y1="52" x2="120" y2="52" stroke="#64748b" strokeWidth="3" strokeLinecap="round" />
-      <line x1="18" y1="64" x2="160" y2="64" stroke="#64748b" strokeWidth="3" strokeLinecap="round" />
-      <path d="M226 26 h44 a6 6 0 0 1 6 6 v34 a6 6 0 0 1 -6 6 h-44 a6 6 0 0 1 -6 -6 v-34 a6 6 0 0 1 6 -6 z" fill="none" stroke="#d97706" strokeWidth="2.5" />
-      <text x="230" y="44" fontSize="10" fontFamily="monospace" fontWeight="700" fill="#d97706">{"{ }"}</text>
-      <text x="228" y="62" fontSize="9" fontWeight="700" fill="#92400e">acciones</text>
+    <svg viewBox="0 0 300 84" role="img" aria-label="Un cubo sobre una rejilla en perspectiva" preserveAspectRatio="xMinYMid meet" className="h-[72px] w-full">
+      {[0, 1, 2, 3].map((i) => (
+        <line key={`h${i}`} x1={20 + i * 14} y1={50 + i * 9} x2={196 + i * 14} y2={50 + i * 9} stroke="#94a3b8" strokeWidth="1.5" />
+      ))}
+      {[0, 1, 2, 3, 4].map((i) => (
+        <line key={`v${i}`} x1={20 + i * 44} y1="50" x2={62 + i * 44} y2="77" stroke="#94a3b8" strokeWidth="1.5" />
+      ))}
+      <path d="M96 30 l26 -12 l26 12 l-26 12 z" fill="#fde68a" stroke="#d97706" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M96 30 v26 l26 12 v-26 z" fill="#fbbf24" stroke="#d97706" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M148 30 v26 l-26 12 v-26 z" fill="#f59e0b" stroke="#d97706" strokeWidth="2.5" strokeLinejoin="round" />
+      <text x="218" y="34" fontSize="11" fontFamily="monospace" fontWeight="700" fill="#d97706">x y z</text>
+      <text x="218" y="52" fontSize="10" fontWeight="700" fill="#475569">tu mundo</text>
     </svg>
   );
 }
 
-function SvgQuincena4() {
-  // Release: commits que acaban en la etiqueta v1.0.
+function SvgPartida() {
+  // Un personaje en su cápsula de colisión y la bandera del hito 1.
   return (
-    <svg viewBox="0 0 300 84" role="img" aria-label="Historial de commits que termina en la versión 1.0" preserveAspectRatio="xMinYMid meet" className="h-[72px] w-full">
-      <line x1="16" y1="46" x2="196" y2="46" stroke="#94a3b8" strokeWidth="3" strokeLinecap="round" />
-      {[16, 60, 104, 148].map((x) => (
-        <circle key={x} cx={x} cy="46" r="7" fill="#fff" stroke="#475569" strokeWidth="2.5" />
-      ))}
-      <circle cx="196" cy="46" r="9" fill="#d97706" />
-      <path d="M212 30 h52 l14 16 l-14 16 h-52 z" fill="#fef3c7" stroke="#d97706" strokeWidth="2.5" strokeLinejoin="round" />
-      <text x="222" y="51" fontSize="13" fontWeight="800" fill="#92400e">v1.0</text>
-      <path d="M60 22 l6 -10 l6 10" fill="none" stroke="#16a34a" strokeWidth="2.5" strokeLinecap="round" />
-      <text x="40" y="76" fontSize="10" fontWeight="700" fill="#475569">IA · pruebas · README</text>
+    <svg viewBox="0 0 300 84" role="img" aria-label="Un personaje dentro de su cápsula de colisión y la bandera del hito 1" preserveAspectRatio="xMinYMid meet" className="h-[72px] w-full">
+      <line x1="12" y1="72" x2="200" y2="72" stroke="#94a3b8" strokeWidth="3" strokeLinecap="round" />
+      <rect x="40" y="12" width="34" height="60" rx="17" fill="none" stroke="#16a34a" strokeWidth="2.5" strokeDasharray="5 4" />
+      <rect x="47" y="22" width="20" height="16" rx="4" fill="#475569" />
+      <rect x="45" y="42" width="24" height="20" rx="4" fill="#64748b" />
+      <circle cx="53" cy="30" r="2.2" fill="#fbbf24" /><circle cx="61" cy="30" r="2.2" fill="#fbbf24" />
+      <rect x="112" y="48" width="40" height="24" fill="#e2e8f0" stroke="#475569" strokeWidth="2.5" />
+      <line x1="180" y1="20" x2="180" y2="72" stroke="#475569" strokeWidth="3" strokeLinecap="round" />
+      <path d="M181 22 h34 l-8 10 l8 10 h-34 z" fill="#fef3c7" stroke="#d97706" strokeWidth="2.5" strokeLinejoin="round" />
+      <text x="224" y="38" fontSize="12" fontWeight="800" fill="#92400e">hito 1</text>
+      <text x="224" y="54" fontSize="10" fontWeight="700" fill="#475569">ya es un juego</text>
     </svg>
   );
 }

@@ -2,11 +2,13 @@ import type { ReactNode } from "react";
 import Link from "@/components/Link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { Bloque, Chip, TONO, cls } from "../_video/piezas";
+import { JUEGO_3D_ABIERTAS } from "@/lib/campus/catalogo";
 
 // Las 8 sesiones de Chispa, el juego de referencia del proyecto 3. Títulos y
 // «se ve» salen de docs/chispa/sesiones/sesion-0N.md (fuente de verdad). Las
-// sesiones con `publicada` tienen su página (hoy, las ocho). Lo usan la portada
-// y el pie de cada sesión.
+// ocho páginas están escritas; `publicada` dice cuáles están ABIERTAS al alumnado
+// (JUEGO_3D_ABIERTAS, en lib/campus/catalogo.ts). Una sesión cerrada se compila
+// como <SesionCerrada>, sin su contenido. Lo usan la portada y el pie de cada sesión.
 
 export type SesionChispa = {
   n: number;
@@ -22,56 +24,56 @@ export const SESIONES: SesionChispa[] = [
     titulo: "La idea, la escena y el bucle",
     corto: "La idea y el bucle",
     seVe: "Un cubo que gira sobre una rejilla, con sombra, cámara que se mueve con el ratón y un contador de fps.",
-    publicada: true,
+    publicada: 1 <= JUEGO_3D_ABIERTAS,
   },
   {
     n: 2,
     titulo: "El mundo: geometría, materiales, texturas y luz",
     corto: "El mundo",
     seVe: "La azotea flotante completa, con su cielo y sus nubes; la cámara da vueltas alrededor.",
-    publicada: true,
+    publicada: 2 <= JUEGO_3D_ABIERTAS,
   },
   {
     n: 3,
     titulo: "El protagonista: control, cámara y animación",
     corto: "El protagonista",
     seVe: "Un robot que corre y salta por la azotea con la cámara detrás. Todavía atraviesa las paredes.",
-    publicada: true,
+    publicada: 3 <= JUEGO_3D_ABIERTAS,
   },
   {
     n: 4,
     titulo: "Físicas y reglas (hito 1: ya es un juego)",
     corto: "Físicas y reglas",
     seVe: "Una partida completa contra tres rivales del ordenador: cuenta atrás, chispa, embestidas, caídas, turbos, marcador y pantalla final.",
-    publicada: true,
+    publicada: 4 <= JUEGO_3D_ABIERTAS,
   },
   {
     n: 5,
     titulo: "Multijugador I: verse en la misma sala",
     corto: "Multijugador I",
     seVe: "«Crear una sala» da un código de cuatro letras; quien entra con ese código aparece en la azotea y todos se ven moverse.",
-    publicada: true,
+    publicada: 5 <= JUEGO_3D_ABIERTAS,
   },
   {
     n: 6,
     titulo: "Multijugador II: fluido, justo y persistente",
     corto: "Multijugador II",
     seVe: "Vestíbulo, partidas completas en red, los demás robots fluidos y el ranking en el menú.",
-    publicada: true,
+    publicada: 6 <= JUEGO_3D_ABIERTAS,
   },
   {
     n: 7,
     titulo: "Juego completo: estados, interfaz, sonido y pruebas",
     corto: "Juego completo",
     seVe: "El juego ya se siente: suena, saltan chispas, la cámara tiembla al recibir un golpe, hay ayuda, ajustes y controles táctiles.",
-    publicada: true,
+    publicada: 7 <= JUEGO_3D_ABIERTAS,
   },
   {
     n: 8,
     titulo: "Release y defensa",
     corto: "Release y defensa",
     seVe: "Lo mismo que en la sesión 7, publicado como versión 1.0 con su documentación completa.",
-    publicada: true,
+    publicada: 8 <= JUEGO_3D_ABIERTAS,
   },
 ];
 
@@ -80,6 +82,45 @@ export const etiquetaGit = (n: number) => `sesion-0${n}`;
 
 const tarjetaEnlace =
   "rounded-xl border border-zinc-200 px-4 py-3 text-base font-semibold text-blue-700 hover:bg-zinc-50 dark:border-white/10 dark:text-blue-300 dark:hover:bg-white/5";
+
+/** ¿Está abierta la sesión n? Las páginas de sesión lo comprueban antes de pintar nada. */
+export const sesionAbierta = (n: number) => SESIONES[n - 1].publicada;
+
+/** Lo que se publica en la dirección de una sesión que todavía no está abierta. */
+export function SesionCerrada({ n }: { n: number }) {
+  const s = SESIONES[n - 1];
+  return (
+    <div className="mx-auto w-full max-w-6xl px-4 py-6">
+      <section className="max-w-[1100px]">
+        <Breadcrumbs
+          grande
+          items={[
+            { title: "Curso de Programación con IA", path: "/programacion-ia/" },
+            { title: "Juego 3D multijugador", path: "/programacion-ia/juego-3d/" },
+            { title: `Sesión ${n}`, path: hrefSesion(n) },
+          ]}
+        />
+        <Chip tono="gris">Proyecto 3 · Sesión {n} · Se abre próximamente</Chip>
+        <h1 className="mt-3 text-4xl font-extrabold tracking-tight">{s.titulo}</h1>
+        <div className={`mt-5 ${cls.suave}`}>
+          <p className="text-xl font-bold text-zinc-900 dark:text-zinc-100">Esta sesión todavía no está abierta.</p>
+          <p className={`mt-2 ${cls.texto}`}>
+            Las sesiones del proyecto se abren de una en una, según avanza el curso. Mientras tanto, lo que toca está en las
+            sesiones abiertas y en el laboratorio.
+          </p>
+        </div>
+        <nav className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Link href="/programacion-ia/juego-3d/" className={tarjetaEnlace}>
+            ← Portada del proyecto
+          </Link>
+          <Link href="/programacion-ia/juego-3d/laboratorio/" className={tarjetaEnlace}>
+            Laboratorio 3D
+          </Link>
+        </nav>
+      </section>
+    </div>
+  );
+}
 
 /** Portada de una sesión: migas, antetítulo con la etiqueta de git, título y lo que se ve al acabar. */
 export function CabeceraSesion({ n, chips }: { n: number; chips: string[] }) {
@@ -293,7 +334,7 @@ export function PieSesiones({ actual }: { actual: number }) {
                   <span className="text-base font-bold text-zinc-900 dark:text-zinc-100">{s.corto}</span>
                 </span>
                 <span className={`mt-1 block ${cls.tenue}`}>
-                  {s.n === actual ? "Estás aquí" : s.publicada ? "Publicada" : "En preparación"}
+                  {s.n === actual ? "Estás aquí" : s.publicada ? "Abierta" : "Se abre próximamente"}
                 </span>
               </>
             );

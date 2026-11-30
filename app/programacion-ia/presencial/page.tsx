@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import BotonProgramacion from "../_programacion-didactica/BotonProgramacion";
+import { SESIONES, hrefSesion } from "../juego-3d/sesiones";
 
 export const metadata: Metadata = {
   title: "Curso de Programación con IA · Presencial (1º DAM/DAW) – Aula en la nube",
   description:
-    "Grupo presencial del Curso de Programación con IA (IES Simarro): proyecto 2 CLI «tareas con IA» en marcha, en paralelo a la startup en grupo.",
+    "Grupo presencial del Curso de Programación con IA (IES Simarro): proyecto 3, un videojuego 3D multijugador, en marcha, en paralelo a la startup en grupo.",
 };
 
 const chip =
@@ -73,23 +74,67 @@ export default function CursoIAPresencial() {
 
         <Link
           href="/programacion-ia/cli/"
-          className="block rounded-2xl border-2 border-blue-300 dark:border-blue-500/50 bg-white dark:bg-slate-900 p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
+          className="block rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-slate-900 p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
         >
           <span className={`${tag} border-blue-200 dark:border-blue-500/30 bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-300`}>
-            Proyecto 2 · en marcha desde el 26 oct · presencial y semipresencial
+            Proyecto 2 · terminado
           </span>
           <h3 className="text-lg font-bold">CLI «tareas con IA»</h3>
           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
             Una aplicación de <b>terminal</b> que trabaja con tus propios ficheros con acciones que defines
             tú en <code className="font-mono">acciones.json</code> (ordenar, renombrar, resumir…), combinando
             sistema operativo e IA. Python + Typer, instalable con una orden en Linux, Windows y macOS. Se
-            construye de forma <b>agéntica con OpenCode</b> y los modelos de IA del centro. Va en las 4 horas de
-            línea individual, <b>en paralelo a la startup</b>.
+            construye de forma <b>agéntica con OpenCode</b> y los modelos de IA del centro.
           </p>
           <p className="mt-3 text-sm font-semibold text-blue-700 dark:text-blue-300">
-            Ver qué es una CLI, el plan de las dos primeras semanas y la rúbrica →
+            Ver el proyecto, sus 4 sesiones y la rúbrica →
           </p>
         </Link>
+
+        <section className="rounded-2xl border-2 border-blue-300 dark:border-blue-500/50 bg-white dark:bg-slate-900 p-5 shadow-sm">
+          <span className={`${tag} border-blue-200 dark:border-blue-500/30 bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-300`}>
+            Proyecto 3 · en marcha · presencial y semipresencial
+          </span>
+          <h3 className="text-lg font-bold">Videojuego 3D multijugador</h3>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            Un juego 3D en el navegador, <b>del género que tú elijas</b>, con multijugador en red, construido
+            dirigiendo a tu agente. <b>Chispa</b> es el juego de referencia: cada sesión cuenta qué se hizo, cómo se
+            le pidió al agente y qué falló, y tú lo aplicas a tu juego. Va en las horas de línea individual,{" "}
+            <b>en paralelo a la startup</b>.
+          </p>
+          <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
+            <Link href="/programacion-ia/juego-3d/" className="text-blue-700 dark:text-blue-300">Ver el proyecto →</Link>
+            <Link href="/programacion-ia/juego-3d/laboratorio/" className="text-blue-700 dark:text-blue-300">Laboratorio 3D: las 20 palabras →</Link>
+          </p>
+          <h4 className="mt-4 text-sm font-extrabold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+            Las sesiones, una a una
+          </h4>
+          <ol className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {SESIONES.map((x) => {
+              const dentro = (
+                <>
+                  <span className="font-bold">Sesión {x.n}.</span> {x.titulo}
+                  <span className={`mt-0.5 block text-xs font-semibold ${x.publicada ? "text-blue-700 dark:text-blue-300" : "text-zinc-500 dark:text-zinc-400"}`}>
+                    {x.publicada ? "Abrir la sesión →" : "Se abre próximamente"}
+                  </span>
+                </>
+              );
+              return (
+                <li key={x.n}>
+                  {x.publicada ? (
+                    <Link href={hrefSesion(x.n)} className="block h-full rounded-xl border border-zinc-200 p-3 text-sm text-zinc-800 transition hover:border-blue-300 dark:border-white/10 dark:text-zinc-200 dark:hover:border-blue-500/50">
+                      {dentro}
+                    </Link>
+                  ) : (
+                    <div className="h-full rounded-xl border border-dashed border-zinc-300 p-3 text-sm text-zinc-500 dark:border-white/15 dark:text-zinc-400">
+                      {dentro}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
 
         <Link
           href="/programacion-ia/opencode/"

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Visor3D from "../../_3d/Visor3D";
 import { Bloque, C, Checklist, Paso, Prompt, TONO, Tarjeta, cls } from "../../_video/piezas";
-import { CabeceraSesion, ConceptosLaboratorio, Decisiones, IndicePasos, PieSesiones, Tropiezos } from "../sesiones";
+import { CabeceraSesion, ConceptosLaboratorio, Decisiones, IndicePasos, PieSesiones, Tropiezos, SesionCerrada, sesionAbierta } from "../sesiones";
 
 export const metadata: Metadata = {
   title: "Sesión 3 · El protagonista: control, cámara y animación — Chispa, juego 3D multijugador",
@@ -29,6 +29,7 @@ const PROMPT_CAMARA = `Cámara en tercera persona con giro e inclinación; que W
 Todos los números, a src/config.ts.`;
 
 export default function ChispaSesion3() {
+  if (!sesionAbierta(3)) return <SesionCerrada n={3} />;
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6">
       <CabeceraSesion n={3} chips={["🤖 RobotExpressive · CC0", "🦴 Esqueleto y 14 animaciones", "🎮 Teclado, ratón y mando", "🎥 Tercera persona"]} />

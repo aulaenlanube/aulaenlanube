@@ -10,6 +10,8 @@ import {
   IndicePasos,
   PieSesiones,
   Tropiezos,
+  SesionCerrada,
+  sesionAbierta,
 } from "../sesiones";
 
 export const metadata: Metadata = {
@@ -65,6 +67,7 @@ const flecha = (
 );
 
 export default function ChispaSesion6() {
+  if (!sesionAbierta(6)) return <SesionCerrada n={6} />;
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6">
       <CabeceraSesion n={6} chips={["🎞 Interpolación · 100 ms", "⚖️ Un anfitrión que arbitra", "🗄 Ranking con permisos", "🧪 33 pruebas y 20 comprobaciones en red"]} />

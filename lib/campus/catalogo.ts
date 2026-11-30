@@ -35,6 +35,24 @@ export type CursoCatalogo = {
   proyectos: string[];
 };
 
+// PROYECTO 3 · Cuántas sesiones del juego 3D están ABIERTAS. Las ocho páginas
+// están escritas; las que quedan por encima de este número se compilan como
+// «se abre próximamente» (sin su contenido) y no salen en el aula ni enlazadas.
+// Para abrir la siguiente: subir este número, añadir su quincena en
+// app/programacion-ia/semipresencial/page.tsx (QUINCENAS_JUEGO) y desplegar.
+export const JUEGO_3D_ABIERTAS = 4;
+
+const JUEGO_3D_SESIONES: SesionCatalogo[] = [
+  { id: "s01", n: 1, titulo: "La idea, la escena y el bucle", resumen: "Tu juego en una página, el proyecto con Vite, TypeScript y Three.js, y la primera escena: un cubo que gira, con sombra y contador de fps.", href: "/programacion-ia/juego-3d/sesion-01/" },
+  { id: "s02", n: 2, titulo: "El mundo: geometría, materiales, texturas y luz", resumen: "El escenario completo hecho por guion, con sus materiales, texturas, luces y cielo.", href: "/programacion-ia/juego-3d/sesion-02/" },
+  { id: "s03", n: 3, titulo: "El protagonista: control, cámara y animación", resumen: "Un personaje con esqueleto y animaciones que corre y salta con teclado, ratón o mando, y la cámara detrás.", href: "/programacion-ia/juego-3d/sesion-03/" },
+  { id: "s04", n: 4, titulo: "Físicas y reglas (hito 1: ya es un juego)", resumen: "Colisiones con Rapier, las reglas, rivales del ordenador y una partida completa de principio a fin, con pruebas.", href: "/programacion-ia/juego-3d/sesion-04/" },
+  { id: "s05", n: 5, titulo: "Multijugador I: verse en la misma sala", resumen: "Salas con código, presencia y mensajes en tiempo real: todos se ven moverse.", href: "/programacion-ia/juego-3d/sesion-05/" },
+  { id: "s06", n: 6, titulo: "Multijugador II: fluido, justo y persistente", resumen: "Movimiento fluido de los demás, un anfitrión que arbitra y un ranking guardado.", href: "/programacion-ia/juego-3d/sesion-06/" },
+  { id: "s07", n: 7, titulo: "Juego completo: estados, interfaz, sonido y pruebas", resumen: "Menús, ayuda, ajustes, sonido, partículas, móvil y el playtest.", href: "/programacion-ia/juego-3d/sesion-07/" },
+  { id: "s08", n: 8, titulo: "Release y defensa", resumen: "La versión 1.0 con su documentación, la rúbrica y la defensa.", href: "/programacion-ia/juego-3d/sesion-08/" },
+];
+
 export const PROYECTOS: Record<string, ProyectoCatalogo> = {
   "web-marca": {
     id: "web-marca",
@@ -98,6 +116,14 @@ export const PROYECTOS: Record<string, ProyectoCatalogo> = {
       },
     ],
   },
+  "juego-3d": {
+    id: "juego-3d",
+    titulo: "Videojuego 3D multijugador",
+    resumen:
+      "Un juego 3D en el navegador, de género libre y con multijugador en red, construido dirigiendo a tu agente. «Chispa» es el juego de referencia: sus sesiones cuentan qué se hizo, cómo se pidió y qué falló. Three.js, Rapier y Supabase Realtime.",
+    href: "/programacion-ia/juego-3d/",
+    sesiones: JUEGO_3D_SESIONES.slice(0, JUEGO_3D_ABIERTAS),
+  },
   startup: {
     id: "startup",
     titulo: "Startup en grupo",
@@ -145,14 +171,14 @@ export const CURSOS: Record<CursoId, CursoCatalogo> = {
     nombre: "Programación con IA · Presencial",
     corto: "Presencial",
     descripcion: "1º DAM/DAW en el aula (1CFSD): kickoff, build y demo cada semana. Con proyecto final en grupo.",
-    proyectos: ["web-marca", "cli", "startup"],
+    proyectos: ["web-marca", "cli", "juego-3d", "startup"],
   },
   semipresencial: {
     id: "semipresencial",
     nombre: "Programación con IA · Semipresencial",
     corto: "Semipresencial",
     descripcion: "1º DAM semipresencial (1CFSDS): trabajo por QUINCENAS, solo proyectos individuales — sin proyecto en grupo. Entregas: proceso en git a mitad de quincena y proyecto completo al cierre.",
-    proyectos: ["web-marca", "cli"],
+    proyectos: ["web-marca", "cli", "juego-3d"],
   },
 };
 

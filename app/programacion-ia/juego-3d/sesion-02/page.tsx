@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Visor3D from "../../_3d/Visor3D";
 import { Bloque, C, Checklist, Codigo, Paso, Prompt, TONO, Tarjeta, cls } from "../../_video/piezas";
-import { CabeceraSesion, ConceptosLaboratorio, Decisiones, IndicePasos, PieSesiones, Tropiezos } from "../sesiones";
+import { CabeceraSesion, ConceptosLaboratorio, Decisiones, IndicePasos, PieSesiones, Tropiezos, SesionCerrada, sesionAbierta } from "../sesiones";
 
 export const metadata: Metadata = {
   title: "Sesión 2 · El mundo: geometría, materiales, texturas y luz — Chispa, juego 3D multijugador",
@@ -41,6 +41,7 @@ const COMPROBAR = `blender --background --python herramientas/blender/azotea.py 
 npm run dev`;
 
 export default function ChispaSesion2() {
+  if (!sesionAbierta(2)) return <SesionCerrada n={2} />;
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6">
       <CabeceraSesion n={2} chips={["🧊 Blender por guion", "📦 azotea.glb · 350 kB", "🎨 Texturas en canvas", "☁️ 48 nubes, 1 llamada"]} />

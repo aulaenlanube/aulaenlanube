@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Visor3D from "../../_3d/Visor3D";
 import { Bloque, C, Checklist, Codigo, Paso, Prompt, TONO, Tarjeta, cls } from "../../_video/piezas";
-import { CabeceraSesion, ConceptosLaboratorio, EnTuJuego, IndicePasos, PieSesiones, Tropiezos } from "../sesiones";
+import { CabeceraSesion, ConceptosLaboratorio, EnTuJuego, IndicePasos, PieSesiones, Tropiezos, SesionCerrada, sesionAbierta } from "../sesiones";
 
 export const metadata: Metadata = {
   title: "Sesión 8 · Release y defensa — Chispa, juego 3D multijugador",
@@ -126,6 +126,7 @@ git tag                  # sesion-01 … sesion-08, v1.0.0
 git checkout sesion-03   # el juego como estaba en cualquier sesión`;
 
 export default function ChispaSesion8() {
+  if (!sesionAbierta(8)) return <SesionCerrada n={8} />;
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6">
       <CabeceraSesion n={8} chips={["🏷 git tag v1.0.0", "⚖️ 2 MB comprimidos", "📄 README, créditos y licencia MIT", "🎓 Rúbrica y defensa"]} />

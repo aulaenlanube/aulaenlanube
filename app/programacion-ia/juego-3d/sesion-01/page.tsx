@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Visor3D from "../../_3d/Visor3D";
 import { Bloque, C, Checklist, Codigo, DosColumnas, Paso, Prompt, TONO, Tarjeta, cls } from "../../_video/piezas";
-import { CabeceraSesion, ConceptosLaboratorio, Decisiones, IndicePasos, PieSesiones, Tropiezos } from "../sesiones";
+import { CabeceraSesion, ConceptosLaboratorio, Decisiones, IndicePasos, PieSesiones, Tropiezos, SesionCerrada, sesionAbierta } from "../sesiones";
 
 export const metadata: Metadata = {
   title: "Sesión 1 · La idea, la escena y el bucle — Chispa, juego 3D multijugador",
@@ -38,6 +38,7 @@ const COMPROBAR = `npm run dev
 node herramientas/captura.mjs    # deja capturas/captura.png`;
 
 export default function ChispaSesion1() {
+  if (!sesionAbierta(1)) return <SesionCerrada n={1} />;
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6">
       <CabeceraSesion n={1} chips={["🧱 Vite · TypeScript · Three.js", "📄 docs/diseno.md", "🤖 AGENTS.md", "📸 Capturas sin pantalla"]} />

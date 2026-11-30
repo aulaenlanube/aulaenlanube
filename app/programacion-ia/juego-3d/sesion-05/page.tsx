@@ -10,6 +10,8 @@ import {
   IndicePasos,
   PieSesiones,
   Tropiezos,
+  SesionCerrada,
+  sesionAbierta,
 } from "../sesiones";
 
 export const metadata: Metadata = {
@@ -61,6 +63,7 @@ npm run dev
 node herramientas/dos-jugadores.mjs`;
 
 export default function ChispaSesion5() {
+  if (!sesionAbierta(5)) return <SesionCerrada n={5} />;
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6">
       <CabeceraSesion n={5} chips={["👥 Salas con código", "📡 Supabase Realtime", "🔢 Seis números, 15 veces por segundo", "🧪 Prueba con dos navegadores"]} />

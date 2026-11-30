@@ -10,6 +10,8 @@ import {
   IndicePasos,
   PieSesiones,
   Tropiezos,
+  SesionCerrada,
+  sesionAbierta,
 } from "../sesiones";
 
 export const metadata: Metadata = {
@@ -76,6 +78,7 @@ const COMPROBAR = `npm run pruebas
 npm run prueba:red`;
 
 export default function ChispaSesion7() {
+  if (!sesionAbierta(7)) return <SesionCerrada n={7} />;
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6">
       <CabeceraSesion n={7} chips={["🔊 15 efectos y música, sin ficheros", "✨ Partículas", "📉 De 117 mallas a 13", "📱 Móvil y tableta", "📝 Playtest"]} />

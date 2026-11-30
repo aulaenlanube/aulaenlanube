@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Visor3D from "../../_3d/Visor3D";
 import { Bloque, C, Checklist, Codigo, Paso, Prompt, TONO, Tarjeta, cls } from "../../_video/piezas";
-import { CabeceraSesion, ConceptosLaboratorio, Decisiones, IndicePasos, PieSesiones, Tropiezos } from "../sesiones";
+import { CabeceraSesion, ConceptosLaboratorio, Decisiones, IndicePasos, PieSesiones, Tropiezos, SesionCerrada, sesionAbierta } from "../sesiones";
 
 export const metadata: Metadata = {
   title: "Sesión 4 · Físicas y reglas (hito 1: ya es un juego) — Chispa, juego 3D multijugador",
@@ -42,6 +42,7 @@ const COMPROBAR = `npm run pruebas    # 22 pruebas de las reglas
 npm run dev`;
 
 export default function ChispaSesion4() {
+  if (!sesionAbierta(4)) return <SesionCerrada n={4} />;
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6">
       <CabeceraSesion n={4} chips={["⚙️ Rapier", "🧪 22 pruebas con Vitest", "🤖 Tres rivales del ordenador", "🏁 Hito 1: mínimo jugable"]} />

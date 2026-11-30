@@ -123,6 +123,18 @@ export const PROYECTOS: Record<string, ProyectoCatalogo> = {
         resumen: "3 nov · Entrega corta para organizaros: ficha v1 con números, roles y reglas, idea y stack, entrevistas y las 3 primeras issues del sprint 1. Y lo que se desarrolla a partir de ahora.",
         href: "/programacion-ia/proyecto-final-grupo/sesion-03/",
       },
+      {
+        id: "s04", n: 4,
+        titulo: "Rumbo a la demo: qué enseñaréis el 14 de diciembre",
+        resumen: "30 nov · La versión 0.1, la primera que se puede enseñar: el recorrido de la demo, qué se recorta, el tablero de dos semanas y un esqueleto que ya anda de punta a punta.",
+        href: "/programacion-ia/proyecto-final-grupo/sesion-04/",
+      },
+      {
+        id: "s05", n: 5,
+        titulo: "Ensayo general: publicar, probar y ensayar",
+        resumen: "7 dic · Se congela el alcance, datos de demo, la 0.1 publicada, prueba de pasillo con otro equipo, ensayo cronometrado y la entrega. El 14 de diciembre, la demo.",
+        href: "/programacion-ia/proyecto-final-grupo/sesion-05/",
+      },
     ],
   },
 };

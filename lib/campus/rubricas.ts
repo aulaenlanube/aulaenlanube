@@ -270,10 +270,101 @@ export const RUBRICA_STARTUP_ARRANQUE: Rubrica = {
   ],
 };
 
+// Startup en grupo (solo presencial) · revisión de la fase 1 (lunes 14-12-2026):
+// la versión 0.1, la primera que se puede ENSEÑAR. Se trabaja en las sesiones 4
+// (30 nov) y 5 (7 dic) y se evalúa con una demo en vivo de 5 minutos por equipo
+// más una defensa individual. Lo que manda es la demo: el recorrido principal
+// funcionando de verdad, con datos que se guardan; capturas, vídeos o diseños no
+// cuentan. Seis criterios son del equipo y uno, la parte de cada persona.
+export const RUBRICA_STARTUP_DEMO: Rubrica = {
+  id: "startup-demo",
+  titulo: "Rúbrica · Startup: demo de la versión 0.1 (revisión fase 1)",
+  niveles: NIVELES,
+  minimos: [
+    { id: "acceso", texto: "El profesor puede ver el repositorio del equipo: es público o la cuenta aulaenlanube tiene acceso." },
+    { id: "demo", texto: "El 14 de diciembre el equipo enseña en vivo el producto funcionando, no capturas, vídeos ni diseños: como mínimo, el recorrido principal, de entrar a conseguir lo que el cliente viene a buscar." },
+    { id: "explicacion", texto: "En el repo hay un docs/demo.md con el guion de la demo y la tabla de lo hecho, lo simulado y lo pendiente, y el README dice cómo arrancar el producto o dónde está publicado." },
+    { id: "aportacion", texto: "Hay al menos un PR tuyo, abierto con tu cuenta, fusionado en main desde el 30 de noviembre." },
+  ],
+  criterios: [
+    {
+      id: "demo", nombre: "La demo: el recorrido funciona en vivo", peso: 25,
+      qué: "Lo que se ve funcionar delante de todos, sin trampas.",
+      niveles: [
+        "No se enseña nada que funcione: capturas, diseños o pantallas sueltas sin conexión entre ellas.",
+        "Se ve parte del recorrido, pero se rompe, se salta pasos o los datos están escritos a mano en el código.",
+        "El recorrido principal funciona de punta a punta en vivo y lo que se crea queda guardado: se recarga la página y sigue ahí.",
+        "Además, alguien de fuera del equipo (el profe u otro equipo) lo completa solo desde una URL pública con HTTPS, sin que nadie le diga dónde pulsar.",
+      ],
+    },
+    {
+      id: "alcance", nombre: "Lo prometido frente a lo hecho", peso: 10,
+      qué: "Decir con claridad qué es real, qué es de mentira y qué falta.",
+      niveles: [
+        "No hay docs/demo.md, o no dice qué funciona.",
+        "Hay una lista de lo hecho, pero calla lo simulado o lo que falta.",
+        "Tabla honesta de las 3 funciones del MVP (hecho, simulado y cómo, o pendiente) que coincide con lo que se ve en la demo.",
+        "Además, cada recorte tiene su decisión con fecha y motivo en docs/decisiones.md, y está escrito qué se hace primero en el siguiente sprint.",
+      ],
+    },
+    {
+      id: "tecnica", nombre: "Base técnica: código, datos y arranque", peso: 15,
+      qué: "Que el producto no viva solo en el portátil de una persona.",
+      niveles: [
+        "No hay código propio del producto en el repo, o no arranca siguiendo el README.",
+        "Arranca, pero con pasos que solo conoce una persona, con claves en el código, o el dibujo de la arquitectura no se parece al código.",
+        "Cualquiera del equipo lo arranca desde cero siguiendo el README; .env.example sin claves reales; docs/arquitectura.md coincide con el código y la base de datos.",
+        "Además, se publica con una orden o un script documentado (o solo, al fusionar en main) y los datos de la demo se cargan con un script, no a mano.",
+      ],
+    },
+    {
+      id: "calidad", nombre: "Calidad: nada roto llega a main", peso: 10,
+      qué: "Cómo os aseguráis de que lo que entra funciona.",
+      niveles: [
+        "Todo se sube directo a main, sin revisión.",
+        "Hay PR, pero se fusionan sin revisar o main se rompe a menudo.",
+        "main protegida; cada PR lo revisa otra persona antes de fusionar, con comentarios reales, y la plantilla de PR trae la prueba manual del recorrido.",
+        "Además, hay al menos una prueba automática del recorrido principal (o de su pieza más delicada) que GitHub Actions ejecuta en cada PR.",
+      ],
+    },
+    {
+      id: "clientes", nombre: "Validación: la 0.1 ante un cliente", peso: 10,
+      qué: "Lo que pasa cuando alguien de fuera usa lo que habéis hecho.",
+      niveles: [
+        "Nadie de fuera del equipo ha usado el producto.",
+        "Lo ha visto alguien de fuera, pero no queda escrito qué hizo ni qué dijo.",
+        "Al menos un cliente potencial, de fuera del curso, ha usado la 0.1, y en docs/entrevistas/ queda qué hizo, dónde se atascó y qué dijo.",
+        "Dos o más, alguno de los que pagarían, y la ficha v2 (README) recoge qué cambia por ello, también en el modelo de ingresos.",
+      ],
+    },
+    {
+      id: "presentacion", nombre: "La presentación: 5 minutos", peso: 10,
+      qué: "Contar el producto como lo contaría una startup ante inversores.",
+      niveles: [
+        "No hay presentación preparada: se improvisa delante del ordenador.",
+        "Se enseña el producto, pero sin contar el problema, o pasándose mucho del tiempo.",
+        "En 5 minutos: el problema y el cliente, la demo en vivo, qué es real y qué falta, y el siguiente paso. Habla más de una persona.",
+        "Además, da los números (coste al mes y clientes necesarios) y tiene un plan B si falla la red o el servidor.",
+      ],
+    },
+    {
+      id: "aportacion", nombre: "Tu parte y tu defensa", peso: 20,
+      qué: "Lo que has hecho tú en estas dos semanas, y si lo sabes explicar. Este criterio es individual.",
+      niveles: [
+        "Ningún PR tuyo en estas dos semanas, o no sabes explicar qué hiciste.",
+        "Commits o PR menores, o una parte que no sabes explicar sin leerla.",
+        "Una pieza de la demo hecha por ti y entrada por un PR revisado; en la defensa explicas qué hace y por qué está hecha así.",
+        "Además, respondes a preguntas sobre tu código («¿qué pasa si…?», «¿por qué no…?») y distingues qué hizo la IA y qué decidiste tú.",
+      ],
+    },
+  ],
+};
+
 export const RUBRICAS: Record<string, Rubrica> = {
   [RUBRICA_WEB_MARCA.id]: RUBRICA_WEB_MARCA,
   [RUBRICA_CLI.id]: RUBRICA_CLI,
   [RUBRICA_STARTUP_ARRANQUE.id]: RUBRICA_STARTUP_ARRANQUE,
+  [RUBRICA_STARTUP_DEMO.id]: RUBRICA_STARTUP_DEMO,
 };
 
 /** Valoración de un criterio: nivel elegido (índice en Rubrica.niveles) y comentario opcional. */

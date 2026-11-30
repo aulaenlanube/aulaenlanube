@@ -196,14 +196,38 @@ export default function CursoIAFinalGrupo() {
 
       <Link
         href="/programacion-ia/proyecto-final-grupo/sesion-03/"
-        className="mt-3 block rounded-2xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 p-5 transition hover:-translate-y-0.5 hover:shadow-lg"
+        className="mt-3 block rounded-2xl border border-blue-200 dark:border-blue-500/30 bg-blue-50 dark:bg-blue-500/10 p-5 transition hover:-translate-y-0.5 hover:shadow-lg"
       >
-        <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Sesión 3 · martes 3 nov 2026 · HOY · se entrega hoy</span>
+        <span className="text-[11px] font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-300">Sesión 3 · martes 3 nov 2026</span>
         <h3 className="mt-1 text-lg font-bold">Punto de seguimiento: las bases de vuestra startup →</h3>
         <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
           Una entrega corta para organizaros (ficha v1 con números, roles y reglas, idea y stack, entrevistas y las
           3 primeras issues del sprint 1) y el resto de la sesión para avanzar. Más lo que se desarrolla a partir de
           ahora: recorrido, arquitectura, AGENTS.md y todo por PR.
+        </p>
+      </Link>
+
+      <Link
+        href="/programacion-ia/proyecto-final-grupo/sesion-04/"
+        className="mt-3 block rounded-2xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 p-5 transition hover:-translate-y-0.5 hover:shadow-lg"
+      >
+        <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Sesión 4 · lunes 30 nov 2026 · arranca la versión 0.1</span>
+        <h3 className="mt-1 text-lg font-bold">Rumbo a la demo: qué enseñaréis el 14 de diciembre →</h3>
+        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+          La primera versión que se puede enseñar: el recorrido de la demo, qué se recorta, el tablero de dos semanas, un
+          esqueleto que anda de punta a punta y la rúbrica con la que se evalúa la demo.
+        </p>
+      </Link>
+
+      <Link
+        href="/programacion-ia/proyecto-final-grupo/sesion-05/"
+        className="mt-3 block rounded-2xl border border-blue-200 dark:border-blue-500/30 bg-blue-50 dark:bg-blue-500/10 p-5 transition hover:-translate-y-0.5 hover:shadow-lg"
+      >
+        <span className="text-[11px] font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-300">Sesión 5 · lunes 7 dic 2026</span>
+        <h3 className="mt-1 text-lg font-bold">Ensayo general: publicar, probar y ensayar →</h3>
+        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+          Se congela el alcance, datos de demo, la 0.1 publicada, prueba de pasillo con otro equipo y ensayo cronometrado.
+          Entrega el domingo 13 y demo el lunes 14 de diciembre.
         </p>
       </Link>
 

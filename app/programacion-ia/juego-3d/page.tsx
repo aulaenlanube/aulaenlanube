@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 // Página para vídeo (docs/paginas-para-video.md): cada <Bloque> cabe en
 // 1100×620 y el hilo del proyecto va en la portada. Lo que cuenta sale de la
 // documentación del juego (docs/chispa/: README, diseño, postmortem y las 8
-// sesiones). Las sesiones con página están en ./sesiones.tsx.
+// sesiones). Las ocho sesiones tienen página: están en ./sesiones.tsx.
 
 const INDICE: [string, string][] = [
   ["jugar", "Jugar y aprender"],
@@ -60,7 +60,7 @@ const OTRA_VEZ = [
   "El panel de F3 con las llamadas de dibujo, desde la primera escena.",
 ];
 
-/** Tarjeta de una sesión: enlazada si tiene página; si no, documentada y en preparación. */
+/** Tarjeta de una sesión: enlazada si tiene página (hoy, las ocho); si no, documentada y en preparación. */
 function TarjetaSesion({ n }: { n: number }) {
   const s = SESIONES[n - 1];
   const dentro = (
@@ -252,7 +252,7 @@ export default function Juego3D() {
         </ol>
       </Bloque>
 
-      <Bloque titulo="Sesiones 5 a 8: red, juego completo y release" nivel={3} entradilla="Documentadas; sus páginas, en preparación para vídeo.">
+      <Bloque titulo="Sesiones 5 a 8: red, juego completo y release" nivel={3} entradilla="De verse en la misma sala a la versión 1.0, publicada con su documentación.">
         <ol className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {[5, 6, 7, 8].map((n) => (
             <li key={n}>

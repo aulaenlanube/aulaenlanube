@@ -17,7 +17,7 @@
 
 import Link from "@/components/Link";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Aviso,
   Bloque,
@@ -43,11 +43,18 @@ export default function RubricasDemo() {
   // `?v=` leída del location en vez de useSearchParams: el hook necesita un
   // límite de Suspense, y con él la página se exportaría como un esqueleto
   // vacío — que es justo lo contrario de «que se vea sin entrar en una sesión».
-  const [frag] = useState(() => (typeof window === "undefined" ? "" : window.location.hash.replace(/^#/, "")));
-  const v = varianteDe(frag);
-  const elegido = !!frag && frag in { web: 1, juego: 1 };
-  const juego = elegido && v.id === "juego";
-  const r = v.r;
+  // El fragmento (`#juego`) no cambia lo que hay en la página —las dos variantes
+  // se ven siempre—: marca cuál es la tuya y te lleva a sus criterios. Se usa
+  // fragmento porque con `output: export` la query del visitante no existe en el
+  // HTML estático y pintar aquí la general daría a entender que es «la buena».
+  const [frag, setFrag] = useState("");
+  useEffect(() => {
+    const leer = () => setFrag(window.location.hash.replace(/^#/, ""));
+    leer();
+    window.addEventListener("hashchange", leer);
+    return () => window.removeEventListener("hashchange", leer);
+  }, []);
+  const elegida = varianteDe(frag);
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6">
       <Breadcrumbs
@@ -74,11 +81,12 @@ export default function RubricasDemo() {
       >
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {LISTA_VARIANTES.map((x) => {
-            const activa = elegido && x.id === v.id;
+            const activa = elegida?.id === x.id;
             return (
               <Link
                 key={x.id}
-                href={`/programacion-ia/proyecto-final-grupo/rubricas/${x.id === "web" ? "" : "#juego"}`}
+                href={`/programacion-ia/proyecto-final-grupo/rubricas/${x.id === "web" ? "#criterios-web" : "#criterios-juego"}`}
+
                 className={`rounded-2xl border p-5 transition hover:-translate-y-0.5 hover:shadow-lg ${
                   activa
                     ? "border-blue-400 bg-blue-50/70 ring-2 ring-blue-500 dark:border-blue-400/60 dark:bg-blue-500/10"
@@ -116,7 +124,7 @@ export default function RubricasDemo() {
         entradilla="Sin ellos la entrega queda sin evaluar (NE), aunque se calcule cuánto sacaríais al arreglarlos. Son los mismos para todos los equipos; la línea de abajo dice qué significa cada uno cuando el producto es un juego."
       >
         <ul className="space-y-3">
-          {r.minimos.map((m) => (
+          {RUBRICA_STARTUP_DEMO.minimos.map((m) => (
             <li key={m.id} className={`${CAJA} p-4`}>
               <p className="text-[15px] font-semibold">
                 <span className={`mr-2 font-mono text-xs uppercase ${TENUE}`}>{m.id}</span>
@@ -153,9 +161,11 @@ export default function RubricasDemo() {
                     <td className="py-2.5 pr-3 font-semibold">{c.nombre}</td>
                     <td className="py-2.5 pr-3 text-sm">{c.id === "aportacion" ? "Individual" : "Equipo"}</td>
                     <td className="py-2.5 pr-3 text-right font-mono">{c.peso}</td>
-                    <td className={`py-2.5 pr-3 text-sm ${TENUE}`}>{c.qué}</td>
-                    <td className={`py-2.5 text-sm ${TENUE}`}>
-                      {POR_QUE_ADAPTADO[c.id] ? cj.qué : "Como la general."}
+                    <td className={`py-2.5 pr-3 text-sm ${TENUE} ${elegida?.id === "web" ? "bg-blue-50/60 font-medium dark:bg-blue-500/5" : ""}`}>
+                      {c.qué}
+                    </td>
+                    <td className={`py-2.5 text-sm ${TENUE} ${elegida?.id === "juego" ? "bg-blue-50/60 font-medium dark:bg-blue-500/5" : ""}`}>
+                      {cj.qué === c.qué ? "Como la general." : cj.qué}
                     </td>
                   </tr>
                 );

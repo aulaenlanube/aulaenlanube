@@ -45,10 +45,13 @@ export const VARIANTES: Record<VarianteId, Variante> = {
 
 export const LISTA_VARIANTES: Variante[] = [VARIANTES.web, VARIANTES.juego];
 
-/** La variante por clave de URL (`?v=`), con la general como por defecto. */
-export function varianteDe(clave: string | undefined | null): Variante {
-  return (clave && clave in VARIANTES ? VARIANTES[clave as VarianteId] : undefined) ?? VARIANTES.web;
+/** Clave del fragmento de URL (`#juego`) → variante; `null` si no trae ninguna. */
+export function varianteDe(clave: string | undefined | null): Variante | null {
+  return clave && clave in VARIANTES ? VARIANTES[clave as VarianteId] : null;
 }
+
+/** Las dos, en el orden en que se muestran (primero la general). */
+export const EN_ORDEN: VarianteId[] = ["web", "juego"];
 
 /**
  * Qué ha cambiado respecto a la rúbrica general, en una frase por criterio.
@@ -66,7 +69,8 @@ export const POR_QUE_ADAPTADO: Record<string, string> = {
     "El general habla de «cliente potencial»; en un juego el cliente es el jugador, y el cuello no es encontrarlo sino poder entregarle algo que arranque: de ahí que cuente el ejecutable.",
 };
 
-/** Los mínimos, que son los mismos para todas las variantes salvo el wording del demo. */
+/** Los mínimos: qué significa cada uno cuando el producto es un juego (no cambian
+ * los mínimos, cambia lo que hay que enseñar). */
 export const MINIMOS_COMMENTS: Record<string, string> = {
   acceso: "Idéntico en todas las variantes.",
   demo: "En un juego, «en vivo» es en el aula, sobre vuestra máquina o el ejecutable: no vale un vídeo de la partida.",

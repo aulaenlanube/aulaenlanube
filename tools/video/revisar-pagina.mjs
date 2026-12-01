@@ -81,7 +81,8 @@ function medir({ MAX_W, MAX_H, MIN_PX, PREFIJO, movil }) {
     }
     return true;
   };
-  const bloques = [...document.querySelectorAll("[data-bloque]")];
+  // En las páginas bilingües (data-idioma) la versión del otro idioma está oculta: no se mide.
+  const bloques = [...document.querySelectorAll("[data-bloque]")].filter((b) => b.getClientRects().length > 0);
   const titulo = (b) => norm(b.querySelector("h1,h2,h3,h4")?.textContent) || "(sin título)";
 
   // 1 · Tamaño de cada bloque
@@ -224,6 +225,7 @@ function medir({ MAX_W, MAX_H, MIN_PX, PREFIJO, movil }) {
 
   // 4c · Geometría de los SVG: textos dentro de su caja y sin pisarse.
   for (const svg of document.querySelectorAll("[data-bloque] svg")) {
+    if (!svg.getClientRects().length) continue; // oculto (el otro idioma)
     for (const g of svg.querySelectorAll("g[data-caja]")) {
       const marco = g.querySelector("rect")?.getBBox();
       if (!marco) continue;
@@ -336,7 +338,9 @@ for (const movil of [false, true]) {
   if (capturas) {
     const dir = path.join(capturas, movil ? "movil" : "escritorio");
     fs.mkdirSync(dir, { recursive: true });
-    const bloques = await pagina.$$("[data-bloque]");
+    // En las páginas bilingües, los bloques del otro idioma están ocultos: no se fotografían.
+    const bloques = [];
+    for (const b of await pagina.$$("[data-bloque]")) if (await b.isVisible()) bloques.push(b);
     for (const [i, b] of bloques.entries()) {
       const slug = (tam[i]?.titulo ?? "bloque")
         .normalize("NFD")

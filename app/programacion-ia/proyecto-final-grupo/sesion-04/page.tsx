@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { RUBRICA_STARTUP_DEMO } from "@/lib/campus/rubricas";
+import { RUBRICA_STARTUP_DEMO, RUBRICA_STARTUP_DEMO_JUEGO } from "@/lib/campus/rubricas";
 import {
   Aviso,
   Bloque,
@@ -154,6 +154,10 @@ export default function StartupSesion4() {
   const rubrica = (id: string) => {
     const c = RUBRICA_STARTUP_DEMO.criterios.find((x) => x.id === id)!;
     return <CriterioRubrica nombre={c.nombre} peso={c.peso} que={c.qué} niveles={RUBRICA_STARTUP_DEMO.niveles} descriptores={c.niveles} />;
+  };
+  const rubricaJuego = (id: string) => {
+    const c = RUBRICA_STARTUP_DEMO_JUEGO.criterios.find((x) => x.id === id)!;
+    return <CriterioRubrica nombre={c.nombre} peso={c.peso} que={c.qué} niveles={RUBRICA_STARTUP_DEMO_JUEGO.niveles} descriptores={c.niveles} />;
   };
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6">
@@ -522,11 +526,28 @@ export default function StartupSesion4() {
         entradilla={
           <>
             Con ella se corrige la revisión de la fase 1. Si falla un mínimo, la entrega queda sin evaluar (NE). Los criterios
-            dicen cuánto: seis son del equipo y uno, el último, es solo tuyo.
+            dicen cuánto: seis son del equipo y uno, el último, es solo tuyo. Son <b>los mismos mínimos y los mismos siete
+            criterios para todo el mundo</b>; lo que cambia es cómo se comprueba cada uno, porque un juego de GameMaker no se
+            publica en una URL ni se siembra desde un script.
           </>
         }
       >
-        <Checklist items={RUBRICA_STARTUP_DEMO.minimos.map((m) => ({ texto: m.texto }))} />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <Tarjeta titulo="Producto web" antetitulo="Rúbrica general · startup-demo" tono="azul">
+            Vale tal cual para quien monta una web con servidor y base de datos: es la que se escribió pensando en este proyecto.
+          </Tarjeta>
+          <Tarjeta titulo="Videojuego (GameMaker)" antetitulo="Variante del equipo del juego · startup-demo-juego" tono="verde">
+            La misma rúbrica traducida: mismos pesos y mismo listón, otros descriptores donde la general pide algo que la
+            licencia del centro no permite hacer.
+          </Tarjeta>
+        </div>
+        <Aviso titulo="¿Ni web ni juego?" tono="ambar">
+          Decidlo antes del viernes 5: se os valorará con la general y el profe escribirá la traducción de cada descriptor a
+          vuestro stack. Nadie se juega la nota en algo que su herramienta no puede hacer.
+        </Aviso>
+        <div className="mt-4">
+          <Checklist items={RUBRICA_STARTUP_DEMO.minimos.map((m) => ({ texto: m.texto }))} />
+        </div>
         <Link
           href="/programacion-ia/proyecto-final-grupo/rubricas/"
           className="mt-5 inline-flex items-center gap-2 rounded-xl bg-blue-700 px-5 py-2.5 text-base font-semibold text-white transition hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500"
@@ -559,6 +580,30 @@ export default function StartupSesion4() {
 
       <Bloque titulo="La rúbrica: tu parte y tu defensa" nivel={3} entradilla="Los seis criterios de arriba son del equipo; este es solo tuyo.">
         {rubrica("aportacion")}
+      </Bloque>
+
+      {/* ───────── RÚBRICA · VARIANTE PARA VIDEOJUEGO ───────── */}
+      <Bloque
+        titulo="Y la misma rúbrica, en versión videojuego"
+        nivel={3}
+        entradilla={
+          <>
+            Para el equipo que está montando el juego en GameMaker. Son los mismos siete criterios, los mismos pesos y el
+            mismo listón: solo cambia cómo se comprueba cada cosa donde el producto no es una web. Lo que aquí se pide es{" "}
+            <b>más difícil de fingir</b>, no más fácil: otro jugador que no sabe dónde pulsar, un ejecutable que se pueda
+            repartir y una partida reproducida por quien no escribió ese código.
+          </>
+        }
+      >
+        <div className="space-y-8">
+          {rubricaJuego("demo")}
+          {rubricaJuego("alcance")}
+          {rubricaJuego("tecnica")}
+          {rubricaJuego("calidad")}
+          {rubricaJuego("clientes")}
+          {rubricaJuego("presentacion")}
+          {rubricaJuego("aportacion")}
+        </div>
       </Bloque>
 
       <Aviso titulo="Las rúbricas completas, en su página" tono="azul">

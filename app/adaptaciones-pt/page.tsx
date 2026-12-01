@@ -70,6 +70,18 @@ export default function AdaptacionesPte() {
         )}
       </div>
 
+      <Link
+        href="/adaptaciones-pt/medidas-inclusion/"
+        className="group mt-6 block rounded-2xl border border-violet-200 bg-violet-50 p-5 transition hover:border-violet-400 dark:border-violet-500/30 dark:bg-violet-500/10 dark:hover:border-violet-400/60"
+      >
+        <div className="text-xs font-bold uppercase tracking-wide text-violet-700 dark:text-violet-300">Para el equipo docente · Valencià / Castellano</div>
+        <h2 className="mt-1 text-lg font-bold text-zinc-900 dark:text-zinc-100">Medidas de inclusión de nivel III y IV</h2>
+        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+          Qué prevé la Orden 20/2019, quién decide cada medida y cómo se lleva al aula, paso a paso, con ejemplos animados.
+        </p>
+        <div className="mt-2 text-xs font-bold uppercase tracking-wide text-violet-700 dark:text-violet-300">Ver la guía →</div>
+      </Link>
+
       <div className="mt-8 rounded-2xl border border-blue-200 dark:border-blue-500/30 bg-blue-50 dark:bg-blue-500/10 p-5 text-[15px] text-blue-900 dark:text-blue-200">
         <b>Cómo está pensado cada ejercicio:</b> una situación real y cercana (temperaturas,
         cuenta del banco, un mensaje de móvil, un cartel del mercado…) y, sobre ella, cuatro

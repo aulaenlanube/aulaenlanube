@@ -151,6 +151,10 @@ const HITOS: Hito[] = [
 ];
 
 export default function StartupSesion4() {
+  // Dos lecturas de la misma rúbrica: la general, para quien hace un producto
+  // web, y la del videojuego, que es esa misma rúbrica traducida a GameMaker.
+  // Los equipos no web se valoran con la general y el profe traduce los
+  // descriptores a su stack por escrito antes del 13.
   const rubrica = (id: string) => {
     const c = RUBRICA_STARTUP_DEMO.criterios.find((x) => x.id === id)!;
     return <CriterioRubrica nombre={c.nombre} peso={c.peso} que={c.qué} niveles={RUBRICA_STARTUP_DEMO.niveles} descriptores={c.niveles} />;
@@ -522,38 +526,35 @@ export default function StartupSesion4() {
         entradilla={
           <>
             Con ella se corrige la revisión de la fase 1. Si falla un mínimo, la entrega queda sin evaluar (NE). Los criterios
-            dicen cuánto: seis son del equipo y uno, el último, es solo tuyo.
+            dicen cuánto: seis son del equipo y uno, el último, es solo tuyo. Son <b>los mismos mínimos y los mismos siete
+            criterios para todo el mundo</b>; lo que cambia es cómo se comprueba cada uno, porque un juego de GameMaker no se
+            publica en una URL ni se siembra desde un script.
           </>
         }
       >
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <Tarjeta titulo="Producto web" antetitulo="Rúbrica general" tono="azul">
+            La que estáis leyendo: <code>startup-demo</code>. Vale tal cual para quien monta una web con servidor y base de datos.
+          </Tarjeta>
+          <Tarjeta titulo="Videojuego (GameMaker)" antetitulo="Variante del equipo del juego" tono="verde">
+            La misma rúbrica traducida: <code>startup-demo-juego</code>. Mismos pesos, otros descriptores donde el general
+            pide algo que la licencia del centro no permite hacer.
+          </Tarjeta>
+        </div>
+        <Aviso tono="ambar" titulo="Si vuestro producto no es una web ni un juego">
+          Decidlo antes del viernes 5: se os valorará con la general y el profe escribirá la traducción de cada descriptor a
+          vuestro stack. Nadie se juega la nota en algo que su herramienta no puede hacer.
+        </Aviso>
         <Checklist items={RUBRICA_STARTUP_DEMO.minimos.map((m) => ({ texto: m.texto }))} />
       </Bloque>
 
-      <Bloque titulo="La rúbrica: la demo y el alcance" nivel={3}>
-        <div className="space-y-8">
-          {rubrica("demo")}
-          {rubrica("alcance")}
-        </div>
-      </Bloque>
-
-      <Bloque titulo="La rúbrica: la base técnica" nivel={3}>
-        {rubrica("tecnica")}
-      </Bloque>
-
-      <Bloque titulo="La rúbrica: la calidad" nivel={3}>
-        {rubrica("calidad")}
-      </Bloque>
-
-      <Bloque titulo="La rúbrica: clientes y presentación" nivel={3}>
-        <div className="space-y-8">
-          {rubrica("clientes")}
-          {rubrica("presentacion")}
-        </div>
-      </Bloque>
-
-      <Bloque titulo="La rúbrica: tu parte y tu defensa" nivel={3} entradilla="Los seis criterios de arriba son del equipo; este es solo tuyo.">
-        {rubrica("aportacion")}
-      </Bloque>
+      <Aviso tono="azul" titulo="La rúbrica completa, en su página">
+          Los siete criterios nivel por nivel, la tabla de pesos y las dos variantes (web y videojuego GameMaker) están en
+          {" "}
+          <Link href="/programacion-ia/proyecto-final-grupo/rubricas/">/programacion-ia/proyecto-final-grupo/rubricas/</Link>
+          , a la que se llega desde la portada del proyecto. Aquí abajo solo quedan, repetidas, para quien viene siguiendo la
+          sesión.
+        </Aviso>
 
       <Bloque id="calendario" titulo="Las dos semanas, de un vistazo" entradilla="Las fechas de la entrega y de la demo no se mueven; lo que entra en la 0.1, sí.">
         <LineaTiempo hitos={HITOS} />

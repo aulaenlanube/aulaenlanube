@@ -220,6 +220,23 @@ export default function CursoIAFinalGrupo() {
       </Link>
 
       <Link
+        href="/programacion-ia/proyecto-final-grupo/rubricas/"
+        className="mt-3 block rounded-2xl border-2 border-amber-400 bg-amber-50 dark:border-amber-400/60 dark:bg-amber-500/10 p-5 transition hover:-translate-y-0.5 hover:shadow-lg"
+      >
+        <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">Aquí se corrige tu nota · demo del lunes 14 dic</span>
+        <h3 className="mt-1 text-lg font-bold">Las rúbricas de la demo →</h3>
+        <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">
+          Los cuatro mínimos y los siete criterios, nivel por nivel, sin tener que entrar en ninguna sesión. Con las dos
+          variantes publicadas: <b>producto web</b> (la general) y <b>videojuego en GameMaker</b>, que son los mismos
+          pesos y el mismo listón, traducidos a lo que cada stack sí puede hacer.
+        </p>
+        <p className="mt-2 flex flex-wrap gap-2 text-xs">
+          <span className="rounded-full border border-zinc-300 bg-white px-2.5 py-0.5 font-mono dark:border-white/20 dark:bg-white/10">startup-demo · web</span>
+          <span className="rounded-full border border-zinc-300 bg-white px-2.5 py-0.5 font-mono dark:border-white/20 dark:bg-white/10">startup-demo-juego · GameMaker</span>
+        </p>
+      </Link>
+
+      <Link
         href="/programacion-ia/proyecto-final-grupo/sesion-05/"
         className="mt-3 block rounded-2xl border border-blue-200 dark:border-blue-500/30 bg-blue-50 dark:bg-blue-500/10 p-5 transition hover:-translate-y-0.5 hover:shadow-lg"
       >

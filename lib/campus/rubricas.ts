@@ -360,11 +360,138 @@ export const RUBRICA_STARTUP_DEMO: Rubrica = {
   ],
 };
 
+// Startup en grupo · variante «proyecto de videojuego» (Edu, 30-11-2026).
+// La rúbrica general de la demo (startup-demo) está escrita para productos web:
+// habla de URL pública con HTTPS, de sembrar una base de datos y de una prueba
+// del recorrido en GitHub Actions. Un equipo del curso está construyendo su
+// startup sobre GameMaker (sala, personajes, diálogos y puerta, sin servidor ni
+// base de datos), y tres descriptores le son inalcanzables con la licencia del
+// centro: el HTML5 de GameMaker exige exportar y alojar fuera, el `igor` de
+// línea de comandos pide runtime con licencia, y no hay marco estándar para
+// lanzar un juego y jugarlo en un runner de Actions. Cobrarles por lo que la
+// herramienta no deja hacer sería castigarles por el stack que eligieron.
+//
+// Esta variante es la MISMA rúbrica: los mismos siete criterios y los mismos
+// pesos (25/10/15/10/10/10/20), con los descriptores adaptados al juego. Se
+// valora lo idéntico en espíritu: recorrido real, honestidad documental,
+// arranque en cualquier máquina, control de lo que entra en main, jugadores de
+// verdad, 5 minutos y la aportación individual. Lo que cambia es el cómo, y el
+// Excelente de tres criterios, que pasa a pedir algo más difícil de fingir que
+// lo que la herramienta no permite.
+//
+// Regla para el resto de equipos: si su producto tampoco es una web, se valoran
+// con startup-demo y el profesor traduce cada descriptor al equivalente de su
+// stack, por escrito, antes del 13. Esta rúbrica es ese criterio traducido por
+// adelantado y publicado, para que el equipo del juego no vaya adivinando.
+export const RUBRICA_STARTUP_DEMO_JUEGO: Rubrica = {
+  id: "startup-demo-juego",
+  titulo: "Rúbrica · Startup: demo de la versión 0.1 (proyecto de videojuego)",
+  niveles: NIVELES,
+  minimos: [
+    { id: "acceso", texto: "El profesor puede ver el repositorio del equipo: es público o la cuenta aulaenlanube tiene acceso." },
+    { id: "demo", texto: "El 14 de diciembre el equipo enseña en vivo el juego funcionando en el aula, no capturas, vídeos ni diseños: desde que arranca hasta que se consigue lo que el jugador viene a buscar, con lo que se guarda, guardado." },
+    { id: "explicacion", texto: "En el repo hay un docs/demo.md con el recorrido de la demo (qué se pulsa y en qué orden) y la tabla de lo hecho, lo simulado y lo pendiente, y el README dice qué hay que instalar y cómo se arranca el proyecto en una máquina limpia." },
+    { id: "aportacion", texto: "Hay al menos un PR tuyo, abierto con tu cuenta, fusionado en main desde el 30 de noviembre." },
+  ],
+  criterios: [
+    {
+      // startup-demo pide en el Excelente «URL pública con HTTPS». En GameMaker
+      // eso significa exportar a HTML5 y alojarlo fuera (itch.io), cosa que la
+      // licencia del centro no cubre, y no se puede exigir en dos semanas. El
+      // equivalente real y más exigente es que otro lo juegue solo, sin que le
+      // digáis dónde pulsar.
+      id: "demo", nombre: "La demo: el recorrido funciona en vivo", peso: 25,
+      qué: "Lo que se ve funcionar delante de todos, sin trampas: del menú a conseguir lo que el jugador viene a buscar.",
+      niveles: [
+        "No se enseña nada jugable: capturas, diseños o pantallas sueltas sin conexión entre ellas.",
+        "Se ve parte del recorrido, pero se rompe, faltan salas por las que prometéis pasar, o lo que debería guardarse no se guarda (saliste y ya no está).",
+        "El recorrido principal funciona de punta a punta en vivo y lo que se crea queda guardado: el personaje se mueve y choca donde debe, la puerta y el diálogo hacen lo que dicen, y al volver a entrar sigue ahí. Todas las salas del recorrido están subidas y se accede a ellas desde el juego.",
+        "Además, alguien de fuera del equipo (el profe u otro equipo) completa el recorrido entero sin que nadie le diga dónde pulsar, y el juego le resulta jugable a la primera: entiende qué hacer sin explicación oral.",
+      ],
+    },
+    {
+      id: "alcance", nombre: "Lo prometido frente a lo hecho", peso: 10,
+      qué: "Decir con claridad qué es real, qué es de mentira y qué falta.",
+      niveles: [
+        "No hay docs/demo.md, o no dice qué funciona.",
+        "Hay una lista de lo hecho, pero calla lo simulado o lo que falta, o hay casillas sin cerrar entre corchetes en el propio demo.md.",
+        "Tabla honesta de las 3 funciones del MVP (hecho, simulado y cómo, o pendiente) que coincide con lo que se ve en la demo, sin corchetes ni huecos, y las 3 funciones se corresponden una a una con las del README.",
+        "Además, cada recorte tiene su decisión nueva con fecha y motivo en docs/decisiones.md — y una decisión que se cambia NO se borra ni se reescribe: se añade la nueva diciendo que sustituye a la anterior — y está escrito el primer paso concreto del siguiente sprint.",
+      ],
+    },
+    {
+      // startup-demo pide en el Excelente «publicar con una orden o script» y
+      // «datos de la demo cargados con un script». La primera mitad se sustituye
+      // por entregar un ejecutable, que es lo que de verdad saca el juego del
+      // portátil de una persona; la segunda no aplica (no hay base de datos que
+      // sembrar) y no baja el nivel: se valora por lo que sí importa en un juego.
+      id: "tecnica", nombre: "Base técnica: código, datos y arranque", peso: 15,
+      qué: "Que el juego no viva solo en el portátil de una persona.",
+      niveles: [
+        "No hay código propio del juego en el repo, o no arranca siguiendo el README.",
+        "Arranca, pero con pasos que solo conoce una persona, con claves en el código, o el dibujo de la arquitectura no se parece al código (salas y objetos que existen en el editor pero no en el documento, o al revés).",
+        "Cualquiera del equipo lo abre y le da a F5 siguiendo el README, con la versión de GameMaker puesta por escrito; .env.example sin claves reales; docs/arquitectura.md coincide con las salas y los objetos del proyecto.",
+        "Además, entregáis un ejecutable para Windows generado desde main (Export → Windows, con la versión y la fecha en el README), de modo que se pueda jugar sin abrir GameMaker. No se pide el `igor` de línea de comandos ni publicar en HTML5: no aplican a este stack. Y los datos de la demo — textos y objetos colocados en la sala— salen de ficheros del proyecto, no de valores escritos a mano dentro de un Create.",
+      ],
+    },
+    {
+      // El Excelente general pide una prueba automática del recorrido en Actions.
+      // En GameMaker no hay marco de pruebas ni runtime con licencia en un runner
+      // de GitHub: es inalcanzable, así que el 100 % se gana con algo más difícil
+      // de fingir que un test: que otra persona, en el mismo commit, reproduzca la
+      // partida y no aparezca ni un fallo.
+      id: "calidad", nombre: "Calidad: nada roto llega a main", peso: 10,
+      qué: "Cómo os aseguráis de que lo que entra funciona.",
+      niveles: [
+        "Todo se sube directo a main, sin revisión.",
+        "Hay PR, pero se fusionan sin revisar, o los fusionan sus propios autores, o main se rompe a menudo.",
+        "main protegida; cada PR lo revisa otra persona antes de fusionar, con comentarios reales, y la plantilla de PR trae la prueba manual del recorrido, hecha y firmada por quien revisa.",
+        "Además, otra persona del equipo, que no escribió el código, reproduce el recorrido completo sobre el commit fusionado y no aparece ningún fallo: queda registrado en el PR con fecha, commit y nombre de quien lo probó. No se pide una Action que juegue al juego: no existe forma razonable de hacerla con esta licencia.",
+      ],
+    },
+    {
+      id: "clientes", nombre: "Validación: la 0.1 ante un jugador", peso: 10,
+      qué: "Lo que pasa cuando alguien de fuera usa lo que habéis hecho.",
+      niveles: [
+        "Nadie de fuera del equipo ha jugado.",
+        "Lo ha visto alguien de fuera, pero no queda escrito qué hizo ni qué dijo.",
+        "Al menos un jugador potencial, de fuera del curso, ha probado la 0.1 —con el ejecutable o en vuestra máquina— y en docs/entrevistas/ queda qué hizo, dónde se atascó y qué dijo.",
+        "Dos o más, alguno de los que pagaría por él, y la ficha v2 (README) recoge qué cambia por ello, también en el modelo de ingresos.",
+      ],
+    },
+    {
+      id: "presentacion", nombre: "La presentación: 5 minutos", peso: 10,
+      qué: "Contar el producto como lo contaría una startup ante inversores.",
+      niveles: [
+        "No hay presentación preparada: se improvisa delante del ordenador.",
+        "Se enseña el juego, pero sin contar el problema ni para quién es, o pasándose mucho del tiempo.",
+        "En 5 minutos: el problema y el jugador, la demo en vivo, qué es real y qué falta, y el siguiente paso. Habla más de una persona.",
+        "Además, da los números (precio, coste al mes, copias o jugadores necesarios) y tiene un plan B si falla lo que en un juego de sobremesa puede fallar: un segundo portátil con el repo clonado o el ejecutable en un USB.",
+      ],
+    },
+    {
+      // Como startup-demo, con una exigencia añadida en el nivel 2 que aquí es
+      // decisiva: con GameMaker el editor monta buena parte del andamiaje y una
+      // IA escribe los scripts, así que distinguir qué hizo cada cual no es un
+      // detalle, es la mitad de la nota individual.
+      id: "aportacion", nombre: "Tu parte y tu defensa", peso: 20,
+      qué: "Lo que has hecho tú en estas dos semanas, y si lo sabes explicar. Este criterio es individual.",
+      niveles: [
+        "Ningún PR tuyo en estas dos semanas, o no sabes explicar qué hiciste.",
+        "Commits o PR menores, o una parte que no sabes explicar sin leerla.",
+        "Una pieza de la demo hecha por ti y entrada por un PR revisado —con la sección «Qué hizo el agente y qué decidí yo» de la plantilla rellena—, y en la defensa explicas qué hace y por qué está hecha así. Un PR fusionado sin revisión visible cuenta como nivel 1 en este criterio.",
+        "Además, respondes a preguntas sobre tu código («¿qué pasa si…?», «¿por qué no…?») línea a línea, y distingues qué hizo la IA, qué decidiste tú y qué habrías hecho distinto.",
+      ],
+    },
+  ],
+};
+
 export const RUBRICAS: Record<string, Rubrica> = {
   [RUBRICA_WEB_MARCA.id]: RUBRICA_WEB_MARCA,
   [RUBRICA_CLI.id]: RUBRICA_CLI,
   [RUBRICA_STARTUP_ARRANQUE.id]: RUBRICA_STARTUP_ARRANQUE,
   [RUBRICA_STARTUP_DEMO.id]: RUBRICA_STARTUP_DEMO,
+  [RUBRICA_STARTUP_DEMO_JUEGO.id]: RUBRICA_STARTUP_DEMO_JUEGO,
 };
 
 /** Valoración de un criterio: nivel elegido (índice en Rubrica.niveles) y comentario opcional. */

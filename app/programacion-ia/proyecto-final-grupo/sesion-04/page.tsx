@@ -546,6 +546,12 @@ export default function StartupSesion4() {
           vuestro stack. Nadie se juega la nota en algo que su herramienta no puede hacer.
         </Aviso>
         <Checklist items={RUBRICA_STARTUP_DEMO.minimos.map((m) => ({ texto: m.texto }))} />
+        <Link
+          href="/programacion-ia/proyecto-final-grupo/rubricas/"
+          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-blue-700 px-5 py-2.5 text-base font-semibold text-white transition hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500"
+        >
+          Ver la rúbrica entera, criterio por criterio →
+        </Link>
       </Bloque>
 
       <Aviso tono="azul" titulo="La rúbrica completa, en su página">
@@ -555,6 +561,14 @@ export default function StartupSesion4() {
           , a la que se llega desde la portada del proyecto. Aquí abajo solo quedan, repetidas, para quien viene siguiendo la
           sesión.
         </Aviso>
+
+      <Aviso titulo="Las rúbricas completas, en su página" tono="azul">
+        Los siete criterios nivel por nivel, la tabla de pesos y las <b>dos variantes</b> —producto web y videojuego en
+        GameMaker— están en la página de rúbricas, a la que se llega desde la portada del proyecto sin entrar en ninguna
+        sesión:{" "}
+        <Link href="/programacion-ia/proyecto-final-grupo/rubricas/">/programacion-ia/proyecto-final-grupo/rubricas/</Link>.
+        Aquí abajo se repite solo lo esencial, para quien viene siguiendo la sesión.
+      </Aviso>
 
       <Bloque id="calendario" titulo="Las dos semanas, de un vistazo" entradilla="Las fechas de la entrega y de la demo no se mueven; lo que entra en la 0.1, sí.">
         <LineaTiempo hitos={HITOS} />

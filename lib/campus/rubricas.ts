@@ -360,32 +360,37 @@ export const RUBRICA_STARTUP_DEMO: Rubrica = {
   ],
 };
 
-// Startup en grupo · variante «proyecto de videojuego» (Edu, 30-11-2026).
+// Startup en grupo · variante «proyecto de videojuego» (Edu, 1-12-2026).
 // La rúbrica general de la demo (startup-demo) está escrita para productos web:
 // habla de URL pública con HTTPS, de sembrar una base de datos y de una prueba
-// del recorrido en GitHub Actions. Un equipo del curso está construyendo su
-// startup sobre GameMaker (sala, personajes, diálogos y puerta, sin servidor ni
-// base de datos), y tres descriptores le son inalcanzables con la licencia del
-// centro: el HTML5 de GameMaker exige exportar y alojar fuera, el `igor` de
-// línea de comandos pide runtime con licencia, y no hay marco estándar para
-// lanzar un juego y jugarlo en un runner de Actions. Cobrarles por lo que la
-// herramienta no deja hacer sería castigarles por el stack que eligieron.
+// del recorrido en GitHub Actions. Hay equipos del curso cuya startup es un
+// VIDEOJUEGO — unos lo montan en GameMaker, otros en Unity, otros en Godot o en
+// su propio motor—, y tres descriptores les son inalcanzables o directamente
+// falsos: publicar no consiste en subir un HTML a un servidor, no hay base de
+// datos que sembrar, y lanzar un juego y jugarlo dentro de un runner de Actions
+// no existe de forma razonable con una licencia de centro. Cobrarles por lo que
+// su herramienta no deja hacer sería castigarles por el stack que eligieron.
 //
 // Esta variante es la MISMA rúbrica: los mismos siete criterios y los mismos
-// pesos (25/10/15/10/10/10/20), con los descriptores adaptados al juego. Se
+// pesos (25/10/15/10/10/10/20), con los descriptores adaptados a un juego. Se
 // valora lo idéntico en espíritu: recorrido real, honestidad documental,
 // arranque en cualquier máquina, control de lo que entra en main, jugadores de
 // verdad, 5 minutos y la aportación individual. Lo que cambia es el cómo, y el
 // Excelente de tres criterios, que pasa a pedir algo más difícil de fingir que
 // lo que la herramienta no permite.
 //
-// Regla para el resto de equipos: si su producto tampoco es una web, se valoran
-// con startup-demo y el profesor traduce cada descriptor al equivalente de su
-// stack, por escrito, antes del 13. Esta rúbrica es ese criterio traducido por
-// adelantado y publicado, para que el equipo del juego no vaya adivinando.
+// Está escrita para que le sirva a CUALQUIER motor: donde dice «el editor» vale
+// para GameMaker, Unity, Godot o lo que uséis; donde dice «ejecutable» vale un
+// .exe, un .apk, un WebGL o un build de escritorio, lo que podáis repartir. La
+// única norma es la del espíritu del curso: no se pide nada que vuestra
+// herramienta o vuestra licencia no permita hacer, y lo que se pide, se enseña.
+//
+// Regla para el resto de equipos: si su producto tampoco es una web ni un juego,
+// se valoran con startup-demo y el profesor traduce cada descriptor al
+// equivalente de su stack, por escrito, antes del 13.
 export const RUBRICA_STARTUP_DEMO_JUEGO: Rubrica = {
   id: "startup-demo-juego",
-  titulo: "Rúbrica · Startup: demo de la versión 0.1 (proyecto de videojuego)",
+  titulo: "Rúbrica · Startup: demo de la versión 0.1 (proyecto de videojuego, cualquier motor)",
   niveles: NIVELES,
   minimos: [
     { id: "acceso", texto: "El profesor puede ver el repositorio del equipo: es público o la cuenta aulaenlanube tiene acceso." },
@@ -395,11 +400,11 @@ export const RUBRICA_STARTUP_DEMO_JUEGO: Rubrica = {
   ],
   criterios: [
     {
-      // startup-demo pide en el Excelente «URL pública con HTTPS». En GameMaker
-      // eso significa exportar a HTML5 y alojarlo fuera (itch.io), cosa que la
-      // licencia del centro no cubre, y no se puede exigir en dos semanas. El
-      // equivalente real y más exigente es que otro lo juegue solo, sin que le
-      // digáis dónde pulsar.
+      // startup-demo pide en el Excelente «URL pública con HTTPS». En un juego
+      // eso significa exportar y alojar fuera (itch.io, una web propia), y no es
+      // lo que hace que un juego funcione ni lo que se puede pedir en dos semanas
+      // con la licencia de un centro. El equivalente real y más exigente es que
+      // otro lo juegue solo, sin que le digáis dónde pulsar.
       id: "demo", nombre: "La demo: el recorrido funciona en vivo", peso: 25,
       qué: "Lo que se ve funcionar delante de todos, sin trampas: del menú a conseguir lo que el jugador viene a buscar.",
       niveles: [
@@ -429,24 +434,24 @@ export const RUBRICA_STARTUP_DEMO_JUEGO: Rubrica = {
       qué: "Que el juego no viva solo en el portátil de una persona.",
       niveles: [
         "No hay código propio del juego en el repo, o no arranca siguiendo el README.",
-        "Arranca, pero con pasos que solo conoce una persona, con claves en el código, o el dibujo de la arquitectura no se parece al código (salas y objetos que existen en el editor pero no en el documento, o al revés).",
-        "Cualquiera del equipo lo abre y le da a F5 siguiendo el README, con la versión de GameMaker puesta por escrito; .env.example sin claves reales; docs/arquitectura.md coincide con las salas y los objetos del proyecto.",
-        "Además, entregáis un ejecutable para Windows generado desde main (Export → Windows, con la versión y la fecha en el README), de modo que se pueda jugar sin abrir GameMaker. No se pide el `igor` de línea de comandos ni publicar en HTML5: no aplican a este stack. Y los datos de la demo — textos y objetos colocados en la sala— salen de ficheros del proyecto, no de valores escritos a mano dentro de un Create.",
+        "Arranca, pero con pasos que solo conoce una persona, con claves en el código, o el dibujo de la arquitectura no se parece al proyecto (escenas, salas u objetos que están en el editor pero no en el documento, o al revés).",
+        "Cualquiera del equipo lo abre y arranca una partida siguiendo el README, con la versión del motor puesta por escrito (GameMaker, Unity, Godot o el que sea); .env.example sin claves reales; docs/arquitectura.md coincide con las escenas, salas y objetos del proyecto.",
+        "Además, entregáis un ejecutable generado desde main, con su versión y su fecha en el README, de modo que se pueda jugar sin abrir el editor: .exe, .apk, WebGL o lo que vuestro motor permita repartir. Lo que no se pide en ningún caso: compilar por línea de comandos ni publicar en una URL con HTTPS, porque en este stack no aplican o la licencia del centro no los cubre. Y los datos de la demo — textos, niveles y objetos colocados en la escena— salen de ficheros del proyecto, no de valores escritos a mano dentro de un Create, un Start o un Awake.",
       ],
     },
     {
       // El Excelente general pide una prueba automática del recorrido en Actions.
-      // En GameMaker no hay marco de pruebas ni runtime con licencia en un runner
-      // de GitHub: es inalcanzable, así que el 100 % se gana con algo más difícil
-      // de fingir que un test: que otra persona, en el mismo commit, reproduzca la
-      // partida y no aparezca ni un fallo.
+      // Con un juego no hay forma razonable de lanzarlo y jugarlo dentro de un
+      // runner con licencia de centro, en ningún motor: es inalcanzable, así que
+      // el 100 % se gana con algo más difícil de fingir que un test: que otra
+      // persona, en el mismo commit, reproduzca la partida y no aparezca un fallo.
       id: "calidad", nombre: "Calidad: nada roto llega a main", peso: 10,
       qué: "Cómo os aseguráis de que lo que entra funciona.",
       niveles: [
         "Todo se sube directo a main, sin revisión.",
         "Hay PR, pero se fusionan sin revisar, o los fusionan sus propios autores, o main se rompe a menudo.",
         "main protegida; cada PR lo revisa otra persona antes de fusionar, con comentarios reales, y la plantilla de PR trae la prueba manual del recorrido, hecha y firmada por quien revisa.",
-        "Además, otra persona del equipo, que no escribió el código, reproduce el recorrido completo sobre el commit fusionado y no aparece ningún fallo: queda registrado en el PR con fecha, commit y nombre de quien lo probó. No se pide una Action que juegue al juego: no existe forma razonable de hacerla con esta licencia.",
+        "Además, otra persona del equipo, que no escribió el código, reproduce el recorrido completo sobre el commit fusionado y no aparece ningún fallo: queda registrado en el PR con fecha, commit y nombre de quien lo probó. No se pide una Action que juegue al juego: no existe forma razonable de hacerla con una licencia de centro, en ningún motor.",
       ],
     },
     {
@@ -471,9 +476,9 @@ export const RUBRICA_STARTUP_DEMO_JUEGO: Rubrica = {
     },
     {
       // Como startup-demo, con una exigencia añadida en el nivel 2 que aquí es
-      // decisiva: con GameMaker el editor monta buena parte del andamiaje y una
-      // IA escribe los scripts, así que distinguir qué hizo cada cual no es un
-      // detalle, es la mitad de la nota individual.
+      // decisiva: en un videojuego el editor monta buena parte del andamiaje —
+      // en GameMaker, en Unity o en Godot— y una IA escribe los scripts, así que
+      // distinguir qué hizo cada cual no es un detalle, es la mitad de la nota.
       id: "aportacion", nombre: "Tu parte y tu defensa", peso: 20,
       qué: "Lo que has hecho tú en estas dos semanas, y si lo sabes explicar. Este criterio es individual.",
       niveles: [

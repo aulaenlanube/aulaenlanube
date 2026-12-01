@@ -527,8 +527,8 @@ export default function StartupSesion4() {
           <>
             Con ella se corrige la revisión de la fase 1. Si falla un mínimo, la entrega queda sin evaluar (NE). Los criterios
             dicen cuánto: seis son del equipo y uno, el último, es solo tuyo. Son <b>los mismos mínimos y los mismos siete
-            criterios para todo el mundo</b>; lo que cambia es cómo se comprueba cada uno, porque un juego de GameMaker no se
-            publica en una URL ni se siembra desde un script.
+            criterios para todo el mundo</b>; lo que cambia es cómo se comprueba cada uno, porque un videojuego no se publica
+            en una URL ni se siembra desde un script — lo mismo si lo montáis en GameMaker, en Unity o en Godot.
           </>
         }
       >
@@ -536,7 +536,7 @@ export default function StartupSesion4() {
           <Tarjeta titulo="Producto web" antetitulo="Rúbrica general · startup-demo" tono="azul">
             Vale tal cual para quien monta una web con servidor y base de datos: es la que se escribió pensando en este proyecto.
           </Tarjeta>
-          <Tarjeta titulo="Videojuego (GameMaker)" antetitulo="Variante del equipo del juego · startup-demo-juego" tono="verde">
+          <Tarjeta titulo="Videojuego" antetitulo="Variante de los equipos de juego · startup-demo-juego" tono="verde">
             La misma rúbrica traducida: mismos pesos y mismo listón, otros descriptores donde la general pide algo que la
             licencia del centro no permite hacer.
           </Tarjeta>
@@ -588,7 +588,7 @@ export default function StartupSesion4() {
         nivel={3}
         entradilla={
           <>
-            Para el equipo que está montando el juego en GameMaker. Son los mismos siete criterios, los mismos pesos y el
+            Para los equipos cuyo producto es un videojuego, lo monten en GameMaker, en Unity, en Godot o en su propio motor. Son los mismos siete criterios, los mismos pesos y el
             mismo listón: solo cambia cómo se comprueba cada cosa donde el producto no es una web. Lo que aquí se pide es{" "}
             <b>más difícil de fingir</b>, no más fácil: otro jugador que no sabe dónde pulsar, un ejecutable que se pueda
             repartir y una partida reproducida por quien no escribió ese código.
@@ -608,7 +608,7 @@ export default function StartupSesion4() {
 
       <Aviso titulo="Las rúbricas completas, en su página" tono="azul">
         Los siete criterios nivel por nivel, la tabla de pesos y las <b>dos variantes</b> —producto web y videojuego en
-        GameMaker— están también en una página propia, a la que se llega desde la portada del proyecto sin entrar en ninguna
+        cualquier motor de juego— están también en una página propia, a la que se llega desde la portada del proyecto sin entrar en ninguna
         sesión: <Link href="/programacion-ia/proyecto-final-grupo/rubricas/">/programacion-ia/proyecto-final-grupo/rubricas/</Link>.
       </Aviso>
 

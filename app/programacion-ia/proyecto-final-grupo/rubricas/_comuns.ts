@@ -35,8 +35,8 @@ export const VARIANTES: Record<VarianteId, Variante> = {
   },
   juego: {
     id: "juego",
-    nombre: "Videojuego (GameMaker)",
-    para: "Mismos criterios y pesos; cambiados los descriptores que en un juego no se pueden cumplir así.",
+    nombre: "Videojuego",
+    para: "Vale para GameMaker, Unity, Godot o el motor que use el equipo. Mismos criterios y mismos pesos; cambiados los descriptores que en un juego no se pueden cumplir así.",
     rúbricaId: RUBRICA_STARTUP_DEMO_JUEGO.id,
     r: RUBRICA_STARTUP_DEMO_JUEGO,
     adaptados: ["demo", "tecnica", "calidad", "clientes"],
@@ -60,11 +60,11 @@ export const EN_ORDEN: VarianteId[] = ["web", "juego"];
  */
 export const POR_QUE_ADAPTADO: Record<string, string> = {
   demo:
-    "El general termina en «URL pública con HTTPS». En GameMaker eso es exportar a HTML5 y alojarlo fuera, y la licencia del centro no lo cubre: el Excelente pide que otro lo juegue entero sin que le digáis dónde pulsar.",
+    "El general termina en «URL pública con HTTPS». Un juego se publica exportándolo y alojándolo fuera, que no es lo que hace que un juego funcione ni algo que se pueda exigir con la licencia del centro: el Excelente pide que otro lo juegue entero sin que le digáis dónde pulsar.",
   tecnica:
-    "El general termina en «publicar con una orden o script» y «datos cargados con un script». Aquí no hay base de datos que sembrar ni `igor` con licencia: el Excelente pide un ejecutable desde main, para que el juego se pueda repartir sin abrir el editor.",
+    "El general termina en «publicar con una orden o script» y «datos cargados con un script». Aquí no hay base de datos que sembrar, y compilar por línea de comandos no está al alcance de todas las licencias: el Excelente pide un ejecutable generado desde main, lo que sea que vuestro motor permita repartir, para que el juego salga del portátil de una persona.",
   calidad:
-    "El general termina en «prueba automática del recorrido en Actions». No hay marco para lanzar un juego en un runner con esta licencia: el Excelente pide que otra persona reproduce la partida en el commit fusionado, sin un solo fallo, y queda firmado en el PR.",
+    "El general termina en «prueba automática del recorrido en Actions». Ningún motor permite lanzar el juego y jugarlo dentro de un runner con licencia de centro: el Excelente pide que otra persona que no escribió el código reproduzca la partida en el commit fusionado, sin un solo fallo, y quede firmado en el PR.",
   clientes:
     "El general habla de «cliente potencial»; en un juego el cliente es el jugador, y el cuello no es encontrarlo sino poder entregarle algo que arranque: de ahí que cuente el ejecutable.",
 };

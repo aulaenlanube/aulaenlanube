@@ -5,10 +5,12 @@
 // 30-11-2026). Quien entra ve primero qué variante le toca, luego los mínimos que
 // deciden el NE, la tabla de pesos y, abajo, los siete criterios nivel por nivel.
 //
-// La variante se elige con `?v=`, leída en cliente: con `output: export` del
-// sitio, tocar `searchParams` en el servidor obligaría a marcar la ruta dinámica
-// y el build no generaría el HTML estático. Así la página se exporta entera y lo
-// único que cambia con la query es qué tarjeta aparece como «elegida».
+// La variante se elige con el fragmento de la URL (`#web` / `#juego`), leída en
+// cliente. Se usa fragmento y no query a propósito: con `output: export` el HTML
+// estático no puede saber qué variante va a pedir cada visitante, y escribir en
+// el prerrender la general daría a entender que «la buena» es esa. Con fragmento
+// el HTML sale sin variante elegida — la cabecera y el índice sí, que son
+// idénticos para todos — y el contenido se pinta al hidratar.
 //
 // Las rúbricas no se copian aquí: vienen de lib/campus/rubricas.ts, la fuente de
 // verdad (la misma con la que el campus corrige la entrega).
@@ -30,6 +32,7 @@ import {
   POR_QUE_ADAPTADO,
   varianteDe,
 } from "./_comuns";
+import { RUBRICA_STARTUP_DEMO, RUBRICA_STARTUP_DEMO_JUEGO } from "@/lib/campus/rubricas";
 
 const CAJA = "rounded-2xl border border-zinc-200 bg-white dark:border-white/10 dark:bg-slate-900";
 const TENUE = "text-zinc-600 dark:text-zinc-400";
@@ -40,9 +43,10 @@ export default function RubricasDemo() {
   // `?v=` leída del location en vez de useSearchParams: el hook necesita un
   // límite de Suspense, y con él la página se exportaría como un esqueleto
   // vacío — que es justo lo contrario de «que se vea sin entrar en una sesión».
-  const [q] = useState(() => (typeof window === "undefined" ? "" : new URLSearchParams(window.location.search).get("v")));
-  const v = varianteDe(q);
-  const juego = v.id === "juego";
+  const [frag] = useState(() => (typeof window === "undefined" ? "" : window.location.hash.replace(/^#/, "")));
+  const v = varianteDe(frag);
+  const elegido = !!frag && frag in { web: 1, juego: 1 };
+  const juego = elegido && v.id === "juego";
   const r = v.r;
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6">
@@ -70,11 +74,11 @@ export default function RubricasDemo() {
       >
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {LISTA_VARIANTES.map((x) => {
-            const activa = x.id === v.id;
+            const activa = elegido && x.id === v.id;
             return (
               <Link
                 key={x.id}
-                href={`/programacion-ia/proyecto-final-grupo/rubricas/?v=${x.id}`}
+                href={`/programacion-ia/proyecto-final-grupo/rubricas/${x.id === "web" ? "" : "#juego"}`}
                 className={`rounded-2xl border p-5 transition hover:-translate-y-0.5 hover:shadow-lg ${
                   activa
                     ? "border-blue-400 bg-blue-50/70 ring-2 ring-blue-500 dark:border-blue-400/60 dark:bg-blue-500/10"
@@ -83,7 +87,8 @@ export default function RubricasDemo() {
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-lg font-bold">{x.nombre}</h3>
-                  {activa && <Chip tono="azul">elegida</Chip>}
+                  {activa && <Chip tono="azul">esta es la tuya</Chip>}
+                  {!activa && <Chip tono="gris">verla</Chip>}
                 </div>
                 <p className={`mt-2 text-sm ${TENUE}`}>{x.para}</p>
                 <p className={`mt-3 font-mono text-xs ${TENUE}`}>
@@ -107,8 +112,8 @@ export default function RubricasDemo() {
       {/* ─────────── MINIMOS ─────────── */}
       <Bloque
         id="minimos"
-        titulo={juego ? "Los mínimos · variante videojuego" : "Los mínimos"}
-        entradilla="Sin ellos la entrega queda sin evaluar (NE), aunque se calcule cuánto sacaríais al arreglarlos. Son cuatro, y son los mismos para todos los equipos: lo que cambia es lo que hay que enseñar."
+        titulo="Los cuatro mínimos"
+        entradilla="Sin ellos la entrega queda sin evaluar (NE), aunque se calcule cuánto sacaríais al arreglarlos. Son los mismos para todos los equipos; la línea de abajo dice qué significa cada uno cuando el producto es un juego."
       >
         <ul className="space-y-3">
           {r.minimos.map((m) => (
@@ -127,27 +132,34 @@ export default function RubricasDemo() {
       <Bloque
         id="pesos"
         titulo="Cuánto pesa cada cosa"
-        entradilla="Suma 100. La demo es un cuarto de la nota y tu parte individual, un quinto. En la variante de juego, la última columna dice en qué consiste el cambio."
+        entradilla="Suma 100, y los pesos son idénticos en las dos variantes: cambia solo cómo se comprueba cada criterio. La demo es un cuarto de la nota y tu parte individual, un quinto."
       >
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[620px] border-collapse text-[15px]">
+          <table className="w-full min-w-[900px] border-collapse text-[15px]">
             <thead>
               <tr className="border-b border-zinc-200 text-left text-xs uppercase tracking-wider text-zinc-600 dark:border-white/10 dark:text-zinc-400">
                 <th className="py-2 pr-3 font-bold">Criterio</th>
                 <th className="py-2 pr-3 font-bold">Quién</th>
                 <th className="py-2 pr-3 text-right font-bold">Peso</th>
-                <th className="py-2 font-bold">{juego ? "Qué cambia respecto a la general" : "Qué se comprueba"}</th>
+                <th className="py-2 pr-3 font-bold">Producto web</th>
+                <th className="py-2 font-bold">Videojuego (GameMaker)</th>
               </tr>
             </thead>
             <tbody>
-              {r.criterios.map((c) => (
-                <tr key={c.id} className="border-b border-zinc-200 dark:border-white/10">
-                  <td className="py-2.5 pr-3 font-semibold">{c.nombre}</td>
-                  <td className="py-2.5 pr-3 text-sm">{c.id === "aportacion" ? "Individual" : "Equipo"}</td>
-                  <td className="py-2.5 pr-3 text-right font-mono">{c.peso}</td>
-                  <td className={`py-2.5 text-sm ${TENUE}`}>{(juego && POR_QUE_ADAPTADO[c.id]) || c.qué}</td>
-                </tr>
-              ))}
+              {RUBRICA_STARTUP_DEMO.criterios.map((c, n) => {
+                const cj = RUBRICA_STARTUP_DEMO_JUEGO.criterios[n];
+                return (
+                  <tr key={c.id} className="border-b border-zinc-200 dark:border-white/10">
+                    <td className="py-2.5 pr-3 font-semibold">{c.nombre}</td>
+                    <td className="py-2.5 pr-3 text-sm">{c.id === "aportacion" ? "Individual" : "Equipo"}</td>
+                    <td className="py-2.5 pr-3 text-right font-mono">{c.peso}</td>
+                    <td className={`py-2.5 pr-3 text-sm ${TENUE}`}>{c.qué}</td>
+                    <td className={`py-2.5 text-sm ${TENUE}`}>
+                      {POR_QUE_ADAPTADO[c.id] ? cj.qué : "Como la general."}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -170,23 +182,36 @@ export default function RubricasDemo() {
       {/* ─────────── LOS SIETE CRITERIOS ─────────── */}
       <Bloque
         id="criterios"
-        titulo={juego ? "Los siete criterios, nivel por nivel · variante videojuego" : "Los siete criterios, nivel por nivel"}
-        entradilla="Cada criterio tiene cuatro niveles: Insuficiente (0 %), En desarrollo (50 %), Competente (80 %) y Excelente (100 %). La nota del criterio es su peso por ese porcentaje."
+        titulo="Los siete criterios, nivel por nivel"
+        entradilla="Cuatro niveles por criterio: Insuficiente (0 %), En desarrollo (50 %), Competente (80 %) y Excelente (100 %). La nota del criterio es su peso por ese porcentaje. Están aquí las dos versiones seguidas, para compararlas sin saltar de página."
       >
-        <div className="space-y-9">
-          {r.criterios.map((c) => (
-            <div key={c.id}>
-              {juego && POR_QUE_ADAPTADO[c.id] && (
-                <Aviso tono="gris" titulo="Adaptado">
-                  {POR_QUE_ADAPTADO[c.id]}
-                </Aviso>
-              )}
-              <div className={juego && POR_QUE_ADAPTADO[c.id] ? "mt-4" : ""}>
-                <CriterioRubrica nombre={c.nombre} peso={c.peso} que={c.qué} niveles={r.niveles} descriptores={c.niveles} />
-              </div>
+        {LISTA_VARIANTES.map((x) => (
+          <Bloque
+            key={x.id}
+            id={`criterios-${x.id}`}
+            titulo={x.id === "juego" ? "Variante · videojuego en GameMaker" : "Rúbrica general · producto web"}
+            nivel={3}
+            entradilla={x.para}
+          >
+            <div className="space-y-8">
+              {x.r.criterios.map((c) => {
+                const nota = x.adaptados.includes(c.id) ? POR_QUE_ADAPTADO[c.id] : undefined;
+                return (
+                  <div key={c.id}>
+                    {nota && (
+                      <Aviso titulo="Adaptado" tono="gris">
+                        {nota}
+                      </Aviso>
+                    )}
+                    <div className={nota ? "mt-4" : ""}>
+                      <CriterioRubrica nombre={c.nombre} peso={c.peso} que={c.qué} niveles={x.r.niveles} descriptores={c.niveles} />
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          ))}
-        </div>
+          </Bloque>
+        ))}
       </Bloque>
 
       {/* ─────────── EL RESTO DE FASES ─────────── */}

@@ -30,10 +30,10 @@ const CONTENIDOR = "medidas-inclusion";
 
 export default function MedidasInclusion() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-6">
+    <div className="da-contenido">
       <div id={CONTENIDOR} data-idioma="ca" suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: scriptIdioma(CONTENIDOR) }} />
-        <div className="sem-solo-web mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="sem-solo-web da-barra">
           <Breadcrumbs
             items={[
               { title: "Adaptaciones PT", path: "/adaptaciones-pt/" },

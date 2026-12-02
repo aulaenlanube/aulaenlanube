@@ -1,6 +1,5 @@
 import Link from "@/components/Link";
-import { Aviso, Bloque, Checklist, DosColumnas, Tarjeta } from "@/app/programacion-ia/_video/piezas";
-import { Ejemplo, Ficha, Pasos, TablaResumen } from "./_ui";
+import { Aviso, Bloque, Checklist, DosColumnas, Ejemplo, Ficha, Pasos, Pildora, TablaResumen, Tarjeta } from "./_ui";
 import { FiguraAnioPAP, FiguraCircuito, FiguraDesfase, FiguraDocenciaCompartida, FiguraNiveles, FiguraPDC } from "./figuras";
 import {
   EscenaACIS,
@@ -25,7 +24,7 @@ import {
 // Fuente: Orden 20/2019 (DOGV, texto bilingüe); cada medida cita su artículo.
 // ════════════════════════════════════════════════════════════════════════════
 
-const enlace = "font-semibold text-blue-700 underline underline-offset-2 dark:text-blue-300";
+const enlace = "da-enlace";
 
 export default function Guia({ l }: { l: L }) {
   const t = <T,>(es: T, ca: T): T => (l === "es" ? es : ca);
@@ -33,27 +32,29 @@ export default function Guia({ l }: { l: L }) {
   return (
     <div className={l === "ca" ? "solo-ca" : "solo-es"} lang={l}>
       {/* ── Portada ─────────────────────────────────────────────────────── */}
-      <section data-bloque className="max-w-[1100px]">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-4 dark:border-white/10">
+      <section data-bloque className="da-bloque !mt-0">
+        <div className="da-cabecera">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/branding/simarro/logo-simarro.webp" alt="IES Dr. Lluís Simarro · Xàtiva" width={300} height={120} className="h-auto w-[340px] dark:invert" />
-          <div className="text-right text-base leading-snug text-zinc-700 dark:text-zinc-300">
-            <p className="font-bold text-zinc-900 dark:text-zinc-100">{t("Documento para el equipo docente", "Document per a l'equip docent")}</p>
+          <img src="/branding/simarro/logo-simarro.webp" alt="IES Dr. Lluís Simarro · Xàtiva" width={300} height={120} className="h-auto w-[300px]" />
+          <div>
+            <p className="da-ft" style={{ fontWeight: 600, fontSize: 19 }}>
+              {t("Documento para el equipo docente", "Document per a l'equip docent")}
+            </p>
             <p>{t("Departamento de Orientación · Pedagogía Terapéutica", "Departament d'Orientació · Pedagogia Terapèutica")}</p>
             <p>{t("Curso 2026-2027", "Curs 2026-2027")}</p>
           </div>
         </div>
-        <p className="mt-5 text-base font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">
-          {t("Inclusión · ESO y Bachillerato · Orden 20/2019", "Inclusió · ESO i Batxillerat · Ordre 20/2019")}
-        </p>
-        <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl">{t("Medidas de nivel III y IV", "Mesures de nivell III i IV")}</h1>
-        <p className="mt-3 max-w-4xl text-xl leading-relaxed text-zinc-700 dark:text-zinc-300">
+        <div className="mt-9">
+          <Pildora c="#ff2d95">{t("Inclusión · ESO y Bachillerato · Orden 20/2019", "Inclusió · ESO i Batxillerat · Ordre 20/2019")}</Pildora>
+        </div>
+        <h1 className="da-h1 mt-5">{t("Medidas de nivel III y IV", "Mesures de nivell III i IV")}</h1>
+        <p className="da-entradilla mt-5" style={{ fontSize: 22 }}>
           {t("Qué medidas podemos aplicar, quién las decide y ", "Quines mesures podem aplicar, qui les decideix i ")}
-          <b>{t("cómo se llevan al aula mañana", "com es porten a l'aula demà")}</b>.
+          <span style={{ color: "#ffd23f" }}>{t("cómo se llevan al aula mañana", "com es porten a l'aula demà")}</span>.
         </p>
       </section>
 
-      <section data-bloque className="mt-10 max-w-[1100px]">
+      <section data-bloque className="da-bloque !mt-12">
         <EscenaEquipo l={l} />
       </section>
 
@@ -589,8 +590,8 @@ export default function Guia({ l }: { l: L }) {
           "Quan el que necessita un alumne és una altra organització del curs sencer.",
         )}
       >
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <div className="min-w-0 space-y-4">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div className="min-w-0 space-y-6">
             <Tarjeta titulo={t("Diversificación curricular (PDC)", "Diversificació curricular (PDC)")} tono="ambar" antetitulo={t("3.º y 4.º ESO", "3r i 4t ESO")}>
               {t(
                 "Currículo por ámbitos, en grupo reducido, orientado al título de la ESO. Con la LOMLOE ocupa el lugar del antiguo PMAR y del PR4 (arts. 25-26 de la Orden). Acceso con informe sociopsicopedagógico.",
@@ -1014,7 +1015,7 @@ export default function Guia({ l }: { l: L }) {
           "Quan l'emocional o la conducta necessiten més que l'aula i la tutoria (art. 38.4).",
         )}
       >
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           <Tarjeta titulo={t("Conducta grave", "Conducta greu")} tono="morado" antetitulo={t("Programa específico", "Programa específic")}>
             {t(
               "Para alteraciones graves de conducta, dentro del protocolo de convivencia: plan de apoyo conductual con orientación, PT y, si hace falta, agentes externos.",
@@ -1048,7 +1049,7 @@ export default function Guia({ l }: { l: L }) {
         titulo={t("Flexibilizar la etapa", "Flexibilitzar l'etapa")}
         entradilla={t("Medidas de tiempo y de calificación. En un IES, estas son las que más salen.", "Mesures de temps i de qualificació. En un IES, aquestes són les que més ixen.")}
       >
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <Tarjeta titulo={t("Prórroga en la ESO", "Pròrroga en l'ESO")} tono="morado" antetitulo="NEE · art. 34">
             {t(
               "Un año más de escolarización cuando ya ha agotado la repetición. Lo resuelve la dirección territorial.",
@@ -1152,7 +1153,7 @@ export default function Guia({ l }: { l: L }) {
       {/* ════════════════════ ERRORES Y RESUMEN ════════════════════ */}
 
       <Bloque etiqueta={t("Para no equivocarnos", "Per a no equivocar-nos")} titulo={t("Cinco ideas que hay que desmontar", "Cinc idees que cal desmuntar")}>
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <Tarjeta titulo={t("«ACIS es darle fichas de otro curso»", "«ACIS és donar-li fitxes d'un altre curs»")} tono="rosa">
             {t(
               "Se hace desde las unidades de su grupo y la evalúa el profesorado de la materia (art. 20.4).",
@@ -1229,12 +1230,14 @@ export default function Guia({ l }: { l: L }) {
         />
       </Bloque>
 
-      <section data-bloque className="mt-16 max-w-[1100px]">
+      <section data-bloque className="da-bloque">
         <EscenaCierre l={l} />
       </section>
 
-      <section className="mt-12 max-w-[1100px] rounded-2xl border border-zinc-200 bg-zinc-50 p-5 text-base leading-relaxed text-zinc-700 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300">
-        <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">{t("Normativa", "Normativa")}</h2>
+      <section className="da-panel da-panel--hondo mt-16 max-w-[1100px]" style={{ fontSize: 16, lineHeight: 1.55, color: "#c9bdf5" }}>
+        <h2 className="da-ft" style={{ fontSize: 22, fontWeight: 600, color: "#fff" }}>
+          {t("Normativa", "Normativa")}
+        </h2>
         <p className="mt-2">
           {t(
             "Decreto 104/2018, de 27 de julio, del Consell (principios de equidad e inclusión), art. 14 · Orden 20/2019, de 30 de abril, por la que se regula la organización de la respuesta educativa para la inclusión del alumnado (arts. 5-11, 14-22, 25-38 y 40-42) · Decreto 107/2022, de 5 de agosto (ESO), art. 18, para los programas de diversificación curricular.",

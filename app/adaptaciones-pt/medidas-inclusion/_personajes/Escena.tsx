@@ -91,8 +91,8 @@ export default function Escena({
   sufijo?: string;
 }) {
   const [f, setF] = useState(quieto);
-  // Los personajes se pintan solo en el navegador: sus cuentas trigonométricas
-  // difieren en el último decimal entre Node y Chrome y romperían la hidratación.
+  // La escena (personajes, fondo y frente) se pinta solo en el navegador: sus cuentas
+  // trigonométricas difieren en el último decimal entre Node y Chrome y romperían la hidratación.
   const montado = useSyncExternalStore(sinCambios, () => true, () => false);
   const caja = useRef<SVGSVGElement>(null);
 
@@ -138,7 +138,7 @@ export default function Escena({
       style={maxAncho ? { maxWidth: maxAncho } : undefined}
     >
       <Fotograma.Provider value={f}>
-        {fondo?.(f)}
+        {montado ? fondo?.(f) : null}
         <Suspense fallback={null}>
           {montado && actores.map((a, i) => {
             const P = REPARTO[a.id];
@@ -152,7 +152,7 @@ export default function Escena({
             );
           })}
         </Suspense>
-        {frente?.(f)}
+        {montado ? frente?.(f) : null}
       </Fotograma.Provider>
     </svg>
   );

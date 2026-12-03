@@ -81,8 +81,8 @@ export default function Guia({ l }: { l: L }) {
               t("Para un alumno o un grupo concreto, en lo curricular o en la participación.", "Per a un alumne o un grup concret, en el currículum o en la participació."),
               t("Con los recursos ordinarios del centro: el profesorado del grupo.", "Amb els recursos ordinaris del centre: el professorat del grup."),
               t(
-                "La mayoría las decide el equipo docente; los programas (PDC, enriquecimiento…) piden informe.",
-                "La majoria les decideix l'equip docent; els programes (PDC, enriquiment…) demanen informe.",
+                "La mayoría las decide el equipo docente; el enriquecimiento y los programas (PDC…) piden su propio informe.",
+                "La majoria les decideix l'equip docent; l'enriquiment i els programes (PDC…) demanen el seu propi informe.",
               ),
             ],
           }}
@@ -97,8 +97,8 @@ export default function Guia({ l }: { l: L }) {
                 "Amb suports especialitzats: PT, AL, educadora, fisio, intèrpret, mitjans singulars.",
               ),
               t(
-                "Siempre con informe sociopsicopedagógico y Plan de actuación personalizado (PAP).",
-                "Sempre amb informe sociopsicopedagògic i Pla d'actuació personalitzat (PAP).",
+                "La mayoría pide informe sociopsicopedagógico; con apoyo especializado, además, PAP.",
+                "La majoria demana informe sociopsicopedagògic; amb suport especialitzat, a més, PAP.",
               ),
             ],
           }}
@@ -121,8 +121,8 @@ export default function Guia({ l }: { l: L }) {
       <Aviso titulo={t("Nivel III: lo que hace el equipo docente", "Nivell III: el que fa l'equip docent")} tono="ambar">
         <p>
           {t(
-            "Siete medidas que dependen sobre todo de nosotros: cómo programamos, cómo hacemos accesible el aula, cómo reforzamos, cómo ampliamos, cómo acogemos y cómo acompañamos. En cada una: ",
-            "Set mesures que depenen sobretot de nosaltres: com programem, com fem accessible l'aula, com reforcem, com ampliem, com acollim i com acompanyem. En cadascuna: ",
+            "Las siete medidas principales dependen sobre todo de nosotros: cómo programamos, cómo hacemos accesible el aula, cómo reforzamos, cómo ampliamos, cómo acogemos y cómo acompañamos. En cada una: ",
+            "Les set mesures principals depenen sobretot de nosaltres: com programem, com fem accessible l'aula, com reforcem, com ampliem, com acollim i com acompanyem. En cadascuna: ",
           )}
           <b>{t("qué es, para quién, quién decide y cómo se hace en clase", "què és, per a qui, qui decideix i com es fa a classe")}</b>.
         </p>
@@ -432,7 +432,7 @@ export default function Guia({ l }: { l: L }) {
             },
             {
               t: t("Papeles", "Papers"),
-              d: t("Informe sociopsicopedagógico, autorización de la dirección y PAP.", "Informe sociopsicopedagògic, autorització de la direcció i PAP."),
+              d: t("Informe sociopsicopedagógico y autorización de la dirección. PAP, si intervienen especialistas o agentes externos.", "Informe sociopsicopedagògic i autorització de la direcció. PAP, si hi intervenen especialistes o agents externs."),
             },
           ]}
         />
@@ -594,14 +594,14 @@ export default function Guia({ l }: { l: L }) {
           <div className="min-w-0 space-y-6">
             <Tarjeta titulo={t("Diversificación curricular (PDC)", "Diversificació curricular (PDC)")} tono="ambar" antetitulo={t("3.º y 4.º ESO", "3r i 4t ESO")}>
               {t(
-                "Currículo por ámbitos, en grupo reducido, orientado al título de la ESO. Con la LOMLOE ocupa el lugar del antiguo PMAR y del PR4 (arts. 25-26 de la Orden). Acceso con informe sociopsicopedagógico.",
-                "Currículum per àmbits, en grup reduït, orientat al títol de l'ESO. Amb la LOMLOE ocupa el lloc de l'antic PMAR i del PR4 (arts. 25-26 de l'Ordre). Accés amb informe sociopsicopedagògic.",
+                "Currículo por ámbitos, en grupo reducido, orientado al título de la ESO. Con la LOMLOE ocupa el lugar del antiguo PMAR y del PR4 (art. 18 del Decreto 107/2022). Pide informe de idoneidad, con la conformidad de la familia.",
+                "Currículum per àmbits, en grup reduït, orientat al títol de l'ESO. Amb la LOMLOE ocupa el lloc de l'antic PMAR i del PR4 (art. 18 del Decret 107/2022). Demana informe d'idoneïtat, amb la conformitat de la família.",
               )}
             </Tarjeta>
             <Tarjeta titulo={t("Aula compartida (PAC)", "Aula compartida (PAC)")} tono="ambar" antetitulo={t("ESO · riesgo de abandono", "ESO · risc d'abandonament")}>
               {t(
-                "Para alumnado con absentismo, conductas disruptivas o riesgo de exclusión. Refuerza competencias clave y la vinculación al centro (art. 27). Con informe.",
-                "Per a alumnat amb absentisme, conductes disruptives o risc d'exclusió. Reforça competències clau i la vinculació al centre (art. 27). Amb informe.",
+                "Para alumnado con absentismo, conductas disruptivas o riesgo de exclusión. Refuerza competencias clave y la vinculación al centro (art. 19 del Decreto 107/2022). También pide informe de idoneidad.",
+                "Per a alumnat amb absentisme, conductes disruptives o risc d'exclusió. Reforça competències clau i la vinculació al centre (art. 19 del Decret 107/2022). També demana informe d'idoneïtat.",
               )}
             </Tarjeta>
           </div>
@@ -618,8 +618,8 @@ export default function Guia({ l }: { l: L }) {
             {
               t: t("Proponer a tiempo", "Proposar a temps"),
               d: t(
-                "El equipo docente lo propone en la evaluación, con la familia informada y el informe de orientación.",
-                "L'equip docent el proposa en l'avaluació, amb la família informada i l'informe d'orientació.",
+                "El equipo docente lo propone en la evaluación, con el informe de idoneidad y la conformidad de la familia.",
+                "L'equip docent el proposa en l'avaluació, amb l'informe d'idoneïtat i la conformitat de la família.",
               ),
             },
             {
@@ -733,16 +733,19 @@ export default function Guia({ l }: { l: L }) {
 
       {/* ════════════════════ NIVEL IV ════════════════════ */}
 
-      <Aviso titulo={t("Nivel IV: siempre con informe y PAP", "Nivell IV: sempre amb informe i PAP")} tono="morado">
+      <Aviso titulo={t("Nivel IV: apoyos especializados", "Nivell IV: suports especialitzats")} tono="morado">
         <p>
           {t(
-            "Aquí entran los apoyos especializados y los ajustes significativos. Todas las medidas de nivel IV piden ",
-            "Ací entren els suports especialitzats i els ajustos significatius. Totes les mesures de nivell IV demanen ",
+            "Aquí entran los apoyos especializados y los ajustes significativos. La mayoría de las medidas piden ",
+            "Ací entren els suports especialitzats i els ajustos significatius. La majoria de les mesures demanen ",
           )}
           <b>{t("evaluación sociopsicopedagógica", "avaluació sociopsicopedagògica")}</b>
-          {t(" (art. 5.3) y se organizan en el ", " (art. 5.3) i s'organitzen en el ")}
+          {t(" (art. 5.3). El ", " (art. 5.3). El ")}
           <b>{t("Plan de actuación personalizado", "Pla d'actuació personalitzat")}</b>
-          {t(", que redacta el equipo docente con el PT.", ", que redacta l'equip docent amb el PT.")}
+          {t(
+            " es obligatorio con apoyo especializado, si hay que coordinarse con agentes externos y en los programas de conducta grave, violencia o salud mental (art. 8.2).",
+            " és obligatori amb suport especialitzat, si cal coordinar-se amb agents externs i en els programes de conducta greu, violència o salut mental (art. 8.2).",
+          )}
         </p>
       </Aviso>
 
@@ -1064,14 +1067,14 @@ export default function Guia({ l }: { l: L }) {
           </Tarjeta>
           <Tarjeta titulo={t("Fraccionar el Bachillerato", "Fraccionar el Batxillerat")} tono="morado" antetitulo="NEE · art. 35">
             {t(
-              "Cada curso en dos años. Lo pide la familia y lo autoriza la dirección con informes favorables.",
-              "Cada curs en dos anys. Ho demana la família i ho autoritza la direcció amb informes favorables.",
+              "Las materias de un curso, en dos años. Lo pide la familia y lo autoriza la dirección con informes favorables.",
+              "Les matèries d'un curs, en dos anys. Ho demana la família i ho autoritza la direcció amb informes favorables.",
             )}
           </Tarjeta>
           <Tarjeta titulo={t("Adelantar curso", "Avançar curs")} tono="morado" antetitulo={t("Altas capacidades · art. 37", "Altes capacitats · art. 37")}>
             {t(
-              "Flexibilización de la etapa. El centro lo tramita del 1 al 30 de abril; resuelve la dirección territorial.",
-              "Flexibilització de l'etapa. El centre ho tramita de l'1 al 30 d'abril; resol la direcció territorial.",
+              "Flexibilización de la etapa. El centro la tramita antes de 15 días hábiles desde que se publican las vacantes; resuelve la dirección territorial.",
+              "Flexibilització de l'etapa. El centre la tramita abans de 15 dies hàbils des que es publiquen les vacants; resol la direcció territorial.",
             )}
           </Tarjeta>
         </div>
@@ -1107,10 +1110,10 @@ export default function Guia({ l }: { l: L }) {
 
       <Bloque
         etiqueta={t("El documento", "El document")}
-        titulo={t("Qué lleva el PAP", "Què porta el PAP")}
+        titulo={t("Qué conviene que lleve el PAP", "Què convé que porte el PAP")}
         entradilla={t(
-          "El Plan de actuación personalizado ordena todas las medidas de un alumno. Lo redacta el equipo docente, coordinado por la tutoría (art. 8).",
-          "El Pla d'actuació personalitzat ordena totes les mesures d'un alumne. El redacta l'equip docent, coordinat per la tutoria (art. 8).",
+          "Es un documento breve y práctico, con el modelo de la Conselleria (art. 8.3). Lo redacta el equipo docente, coordinado por la tutoría (art. 9.1). Esta lista ayuda a no olvidar nada.",
+          "És un document breu i pràctic, amb el model de la Conselleria (art. 8.3). El redacta l'equip docent, coordinat per la tutoria (art. 9.1). Aquesta llista ajuda a no oblidar res.",
         )}
       >
         <Checklist
@@ -1180,14 +1183,14 @@ export default function Guia({ l }: { l: L }) {
           </Tarjeta>
           <Tarjeta titulo={t("«Una medida es para siempre»", "«Una mesura és per a sempre»")} tono="rosa" className="md:col-span-2">
             {t(
-              "Cada medida tiene criterios de retirada en el PAP y se revisa cada trimestre (art. 9.3).",
-              "Cada mesura té criteris de retirada en el PAP i es revisa cada trimestre (art. 9.3).",
+              "Se revisa cada trimestre y, si está en el PAP, se retira según sus criterios (arts. 9.2 y 9.3).",
+              "Es revisa cada trimestre i, si és en el PAP, es retira segons els seus criteris (arts. 9.2 i 9.3).",
             )}
           </Tarjeta>
         </div>
       </Bloque>
 
-      <Bloque etiqueta={t("Resumen", "Resum")} titulo={t("Todas las medidas en una tabla", "Totes les mesures en una taula")}>
+      <Bloque etiqueta={t("Resumen", "Resum")} titulo={t("Las medidas principales en una tabla", "Les mesures principals en una taula")}>
         <TablaResumen
           cab={t(["Medida", "Nivel", "¿Informe?", "¿PAP?", "Decide o autoriza"], ["Mesura", "Nivell", "Informe?", "PAP?", "Decideix o autoritza"])}
           filas={[
@@ -1200,7 +1203,7 @@ export default function Guia({ l }: { l: L }) {
               pap: t("No (plan de refuerzo)", "No (pla de reforç)"),
               decide: t("Equipo docente y jefatura", "Equip docent i prefectura"),
             },
-            { medida: t("Enriquecimiento curricular", "Enriquiment curricular"), nivel: "III", informe: "Sí", pap: "Sí", decide: t("Dirección", "Direcció") },
+            { medida: t("Enriquecimiento curricular", "Enriquiment curricular"), nivel: "III", informe: "Sí", pap: t("Según el caso", "Segons el cas"), decide: t("Dirección", "Direcció") },
             {
               medida: t("Programa intensivo de lenguas", "Programa intensiu de llengües"),
               nivel: "III",
@@ -1208,17 +1211,18 @@ export default function Guia({ l }: { l: L }) {
               pap: "No",
               decide: t("Centro (proyecto lingüístico)", "Centre (projecte lingüístic)"),
             },
-            { medida: t("PDC y aula compartida", "PDC i aula compartida"), nivel: "III", informe: "Sí", pap: "No", decide: t("Según su normativa", "Segons la seua normativa") },
-            { medida: t("Participación (nivel III)", "Participació (nivell III)"), nivel: "III", informe: "No", pap: "No", decide: t("Equipo educativo", "Equip educatiu") },
-            { medida: "ACIS", nivel: "IV", informe: "Sí", pap: "Sí", decide: t("Dirección", "Direcció") },
+            { medida: t("PDC y aula compartida", "PDC i aula compartida"), nivel: "III", informe: t("De idoneidad", "D'idoneïtat"), pap: "No", decide: t("Equipo, familia y dirección", "Equip, família i direcció") },
+            { medida: t("Participación (nivel III)", "Participació (nivell III)"), nivel: "III", informe: "No", pap: t("Según el caso", "Segons el cas"), decide: t("Equipo educativo", "Equip educatiu") },
+            { medida: "ACIS", nivel: "IV", informe: "Sí", pap: t("Según el caso", "Segons el cas"), decide: t("Dirección", "Direcció") },
             {
               medida: t("Medios específicos o singulares", "Mitjans específics o singulars"),
               nivel: "IV",
               informe: "Sí",
-              pap: "Sí",
+              pap: t("Según el caso", "Segons el cas"),
               decide: t("Dirección (y Conselleria)", "Direcció (i Conselleria)"),
             },
             { medida: t("Apoyo de PT y AL", "Suport de PT i AL"), nivel: "IV", informe: "Sí", pap: "Sí", decide: t("Jefatura, según el PAP", "Prefectura, segons el PAP") },
+            { medida: t("Participación (nivel IV)", "Participació (nivell IV)"), nivel: "IV", informe: t("Según el caso", "Segons el cas"), pap: "Sí", decide: t("Según el protocolo", "Segons el protocol") },
             {
               medida: t("Prórroga y flexibilizaciones", "Pròrroga i flexibilitzacions"),
               nivel: "IV",
@@ -1240,8 +1244,8 @@ export default function Guia({ l }: { l: L }) {
         </h2>
         <p className="mt-2">
           {t(
-            "Decreto 104/2018, de 27 de julio, del Consell (principios de equidad e inclusión), art. 14 · Orden 20/2019, de 30 de abril, por la que se regula la organización de la respuesta educativa para la inclusión del alumnado (arts. 5-11, 14-22, 25-38 y 40-42) · Decreto 107/2022, de 5 de agosto (ESO), art. 18, para los programas de diversificación curricular.",
-            "Decret 104/2018, de 27 de juliol, del Consell (principis d'equitat i inclusió), art. 14 · Ordre 20/2019, de 30 d'abril, per la qual es regula l'organització de la resposta educativa per a la inclusió de l'alumnat (arts. 5-11, 14-22, 25-38 i 40-42) · Decret 107/2022, de 5 d'agost (ESO), art. 18, per als programes de diversificació curricular.",
+            "Decreto 104/2018, de 27 de julio, del Consell (principios de equidad e inclusión), art. 14 · Orden 20/2019, de 30 de abril, por la que se regula la organización de la respuesta educativa para la inclusión del alumnado (arts. 5-11, 14-22, 34-38 y 40-42), modificada por la Orden 10/2023 (informe, PAP y plazos) · Decreto 107/2022, de 5 de agosto (ESO), modificado por el Decreto 66/2024, arts. 18 y 19, para la diversificación curricular y el aula compartida · Orden 19/2023, que los desarrolla · Resolución de 23 de diciembre de 2021, sobre la detección de necesidades y el PAP · Instrucciones de inicio del curso 2026-2027 (Resolución de 15 de julio de 2026).",
+            "Decret 104/2018, de 27 de juliol, del Consell (principis d'equitat i inclusió), art. 14 · Ordre 20/2019, de 30 d'abril, per la qual es regula l'organització de la resposta educativa per a la inclusió de l'alumnat (arts. 5-11, 14-22, 34-38 i 40-42), modificada per l'Ordre 10/2023 (informe, PAP i terminis) · Decret 107/2022, de 5 d'agost (ESO), modificat pel Decret 66/2024, arts. 18 i 19, per a la diversificació curricular i l'aula compartida · Ordre 19/2023, que els desplega · Resolució de 23 de desembre de 2021, sobre la detecció de necessitats i el PAP · Instruccions d'inici del curs 2026-2027 (Resolució de 15 de juliol de 2026).",
           )}
         </p>
         <p className="mt-2">

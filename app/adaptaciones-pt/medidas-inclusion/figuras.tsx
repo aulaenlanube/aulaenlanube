@@ -136,7 +136,7 @@ export function FiguraCircuito({ l }: { l: L }) {
     { t: tr(l, "Evaluar", "Avaluar"), l: tr<[string, string]>(l, ["Orientación: informe", "sociopsicopedagógico"], ["Orientació: informe", "sociopsicopedagògic"]), c: P.amarillo },
     { t: tr(l, "Autorizar", "Autoritzar"), l: tr<[string, string]>(l, ["La dirección", "(o la territorial)"], ["La direcció", "(o la territorial)"]), c: P.naranja },
     { t: tr(l, "Plan (PAP)", "Pla (PAP)"), l: tr<[string, string]>(l, ["Equipo docente,", "PT, AL y familia"], ["Equip docent,", "PT, AL i família"]), c: P.lila },
-    { t: "Aplicar", l: tr<[string, string]>(l, ["En el aula, con", "los apoyos del PAP"], ["A l'aula, amb", "els suports del PAP"]), c: P.rosa },
+    { t: "Aplicar", l: tr<[string, string]>(l, ["En el aula, con", "los apoyos previstos"], ["A l'aula, amb", "els suports previstos"]), c: P.rosa },
     { t: "Revisar", l: tr<[string, string]>(l, ["Cada trimestre,", "en la evaluación"], ["Cada trimestre,", "en l'avaluació"]), c: P.magenta },
   ];
   const pos = (i: number) => (i < 4 ? { x: 10 + i * 270, y: 40 } : { x: 820 - (i - 4) * 270, y: 250 });
@@ -173,7 +173,7 @@ export function FiguraCircuito({ l }: { l: L }) {
         <Pastilla x={150} y={198} texto={tr(l, "¿No basta? Se vuelve a mirar", "No és prou? Es torna a mirar")} c={P.magenta} tam={16} ancla="izq" />
       </g>
       <text x={525} y={398} textAnchor="middle" fontSize={17} fontWeight={800} fill={P.suave} {...an("funde", 4.1)}>
-        {tr(l, "Las medidas ordinarias (III) las decide el equipo docente; aquí van las que piden informe.", "Les mesures ordinàries (III) les decideix l'equip docent; ací van les que demanen informe.")}
+        {tr(l, "Aquí van las que piden informe. El PAP se hace solo cuando la medida lo exige.", "Ací van les que demanen informe. El PAP es fa només quan la mesura ho exigeix.")}
       </text>
     </Lamina>
   );

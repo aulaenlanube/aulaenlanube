@@ -394,7 +394,7 @@ export function EscenaMedios({ l }: { l: L }) {
     { t: 110, x: 1230, y: 660, n: "atril", txt: tr(l, "Atril y lupa", "Faristol i lupa"), c: P.cian },
   ];
   return (
-    <Marco pie={tr(l, "Medios singulares: los propone el informe y los organiza el PAP.", "Mitjans singulars: els proposa l'informe i els organitza el PAP.")}>
+    <Marco pie={tr(l, "Medios singulares: los propone el informe de orientación.", "Mitjans singulars: els proposa l'informe d'orientació.")}>
       <Escena
         sufijo={l}
         ancho={1500}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Visor3D from "../../_3d/Visor3D";
-import { Bloque, C, Checklist, Codigo, DosColumnas, Paso, Prompt, TONO, Tarjeta, cls } from "../../_video/piezas";
+import { Aviso, Bloque, C, Checklist, Codigo, DosColumnas, Paso, Prompt, TONO, Tarjeta, cls } from "../../_video/piezas";
 import { CabeceraSesion, ConceptosLaboratorio, Decisiones, IndicePasos, PieSesiones, Tropiezos, SesionCerrada, sesionAbierta } from "../sesiones";
 
 export const metadata: Metadata = {
@@ -227,6 +227,18 @@ export default function ChispaSesion1() {
           </>
         }
       />
+
+      <Aviso titulo="Este paso es de Chispa, no tuyo" tono="ambar">
+        <p>
+          <C>npm run desplegar</C> copia el juego al servidor del centro con el acceso del profesor. Tú no tienes usuario en
+          ese servidor ni lo necesitas: <b>sáltate este paso</b>. No hacen falta claves y no cuenta para la entrega.
+        </p>
+        <p>
+          Lo que cuenta es tu repositorio de GitHub, con sus commits. Cuando llegue el multijugador (sesión 5), tu juego se
+          publicará en el servidor del centro a partir de ese repositorio. Si quieres verlo publicado antes, pídele a tu
+          agente que lo ponga en GitHub Pages: es opcional.
+        </p>
+      </Aviso>
 
       {/* ───────────── CÓMO SE PIDIÓ ───────────── */}
       <Bloque id="prompts" titulo="Cómo se pidió: la escena y el bucle" entradilla="Resumen de los prompts de la sesión.">

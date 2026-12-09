@@ -99,7 +99,8 @@ export const SESIONES: Sesion[] = [
       "El laboratorio final: OpenCode, un agente de IA gratuito, convierte tu encargo en la plataforma de tu módulo —currículo del BOE, unidades, calendario con festivos, rúbricas, cuaderno de evaluación, preguntas para Aules y prompts para Copilot— en un solo fichero que funciona sin internet. Plan, construir, probar hasta romperla, corregir y crecer pantalla a pantalla.",
     pieza: "Tu plataforma",
     piezaDetalle: "La plataforma de tu módulo, de un solo fichero, que junta todo lo del seminario y te ahorra horas cada semana.",
-    video: null,
+    video: "BQhUIZdFavc",
+    estreno: "2026-12-01T19:00:00+01:00",
   },
 ];
 
@@ -277,6 +278,21 @@ export const FUENTES = {
     t: "Reglamento (UE) 2026/1744 («ómnibus digital» del Reglamento de IA)",
     u: "https://www.boe.es/doue/2026/1744/L00001-00041.pdf",
     f: "DOUE de 24 de julio de 2026",
+  },
+  claudeCode: {
+    t: "Claude Code: instalación (app de escritorio y terminal) y planes que lo incluyen",
+    u: "https://code.claude.com/docs/en/setup",
+    f: "consultado el 9 de diciembre de 2026",
+  },
+  antigravity: {
+    t: "Google Antigravity: descarga para Windows, macOS y Linux",
+    u: "https://antigravity.google/download",
+    f: "versión 2.39, consultado el 9 de diciembre de 2026",
+  },
+  geminiEstudiantes: {
+    t: "Google: plan para estudiantes de 1 año de Google AI Plus a 0 €",
+    u: "https://gemini.google/es/students/",
+    f: "canjeable hasta el 31 de diciembre de 2026",
   },
   opencode: {
     t: "OpenCode: descarga de la app de escritorio",

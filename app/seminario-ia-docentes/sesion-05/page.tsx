@@ -65,6 +65,7 @@ const INDICE: [string, string][] = [
   ["versiones", "Versiones y repositorio"],
   ["compartir", "Compartirla"],
   ["plan-b", "Plan B sin instalar"],
+  ["otros-agentes", "Con Claude Code o Antigravity"],
 ];
 
 const PANTALLAS: [string, string, keyof typeof TONO][] = [
@@ -936,6 +937,125 @@ export default function Sesion5() {
           después, de una en una, pidiendo siempre el fichero completo.
         </p>
       </Bloque>
+
+      {/* ═══ 14 · Con Claude Code o Antigravity (Edu, 09-12-2026) ═══════════ */}
+      <Bloque
+        id="otros-agentes"
+        etiqueta="Otros agentes"
+        titulo="Tu plataforma con Claude Code o Antigravity"
+        entradilla={
+          <>
+            OpenCode no es el único agente que construye aplicaciones. Hay dos muy usados que hacen lo mismo, con el mismo
+            método: les das un encargo, te enseñan un plan, construyen en tu carpeta y prueban. Si ya los usas o te los
+            puedes permitir, este apartado te da <b>un solo prompt con el que sale la plataforma entera</b>.
+          </>
+        }
+      >
+        <DosColumnas
+          centro="o"
+          a={{
+            titulo: "Claude Code",
+            antetitulo: "Anthropic",
+            tono: "ambar",
+            puntos: [
+              <>El agente de programación de Anthropic, la empresa de Claude. Lee tu carpeta, crea y edita ficheros, ejecuta órdenes y te pide permiso antes de cada cambio.</>,
+              <>Tiene <b>app de escritorio</b> (Windows, macOS y Linux) y versión de terminal. También funciona dentro de Visual Studio Code.</>,
+              <>
+                <b>Es de pago</b>: va incluido en los planes Pro, Max, Team y Enterprise de Claude. El plan gratuito de
+                claude.ai no lo incluye.
+              </>,
+            ],
+          }}
+          b={{
+            titulo: "Google Antigravity",
+            antetitulo: "Google",
+            tono: "azul",
+            puntos: [
+              <>La plataforma de desarrollo con agentes de Google: un editor en el que uno o varios agentes construyen, prueban en su propio navegador y te enseñan lo que han hecho.</>,
+              <>App para <b>Windows 10 o posterior, macOS 13 o posterior y Linux</b>. Entras con tu cuenta de Google.</>,
+              <>
+                <b>Gratis para uso personal</b>, con una cuota de uso que se renueva. Con un plan de pago de Google tienes
+                más margen.
+              </>,
+            ],
+          }}
+        />
+      </Bloque>
+
+      <Bloque titulo="Dónde se descargan" nivel={3}>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <Tarjeta titulo="Descargar Claude Code" tono="ambar">
+            App de escritorio desde{" "}
+            <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer" className={cls.enlace}>
+              code.claude.com
+            </a>{" "}
+            (botones de Windows y macOS; Linux tiene su guía). Después, inicia sesión con tu cuenta de Claude de pago.
+          </Tarjeta>
+          <Tarjeta titulo="Descargar Antigravity" tono="azul">
+            Instalador desde{" "}
+            <a href="https://antigravity.google/download" target="_blank" rel="noopener noreferrer" className={cls.enlace}>
+              antigravity.google/download
+            </a>
+            : elige la App de tu sistema. Al abrirla, entra con tu cuenta de Google.
+          </Tarjeta>
+        </div>
+        <p className={`mt-5 ${cls.texto}`}>
+          Si prefieres la terminal, Claude Code se instala con una sola orden. En Windows, desde PowerShell:
+        </p>
+        <Codigo code="irm https://claude.ai/install.ps1 | iex" kind="sh" etiqueta="PowerShell · Windows" />
+        <p className={`mt-3 ${cls.texto}`}>Y en macOS o Linux:</p>
+        <Codigo code="curl -fsSL https://claude.ai/install.sh | bash" kind="sh" etiqueta="Terminal · macOS y Linux" />
+        <Fuente id="claudeCode">Instalación oficial de Claude Code</Fuente>
+        <Fuente id="antigravity">Descarga oficial de Antigravity</Fuente>
+      </Bloque>
+
+      <Bloque
+        titulo="Un prompt global para toda la app"
+        nivel={3}
+        entradilla={
+          <>
+            Con OpenCode y un modelo gratuito íbamos mensaje a mensaje. Estos agentes aguantan encargos largos: este prompt
+            junta el encargo, las reglas de <C>AGENTS.md</C> y el método de prueba, y les pide que <b>planifiquen antes de
+            construir</b>. Rellena los huecos en mayúsculas y pega tu currículo.
+          </>
+        }
+      >
+        <Prompt text={P["s5-prompt-global"].texto} etiqueta={`Prompt · ${P["s5-prompt-global"].donde}`} />
+      </Bloque>
+
+      <Bloque titulo="Cómo usar el prompt global" nivel={3}>
+        <Checklist
+          items={[
+            { texto: "Crea una carpeta vacía y ábrela", detalle: "En Claude Code: «Abrir carpeta». En Antigravity: «Open Folder» al empezar." },
+            { texto: "Activa el modo de planificación", detalle: "Plan mode en Claude Code; en Antigravity, el modo Planning del agente." },
+            { texto: "Pega el prompt global, ya rellenado", detalle: "Con tu currículo copiado del BOE o del DOGV al final." },
+            { texto: "Responde sus preguntas y revisa el plan", detalle: "No apruebes nada que no entiendas: pide que te lo explique." },
+            { texto: "Deja que construya por fases", detalle: "Lee cada permiso antes de aceptarlo, como con OpenCode." },
+            { texto: "Haz tú las tres comprobaciones", detalle: "El alumno trasto, la consola (F12) y una nota a mano." },
+          ]}
+        />
+        <p className={`mt-5 ${cls.texto}`}>
+          Aunque salga casi entera de una vez, no te fíes del primer resultado: un encargo grande tiene más sitios donde
+          equivocarse. Lo que cambia es la velocidad, no tu revisión. Y las reglas de datos siguen igual: nada de datos
+          reales de tu alumnado en una herramienta que no te ha dado tu centro.
+        </p>
+      </Bloque>
+
+      <Aviso titulo="Para tu alumnado: Google AI Plus, un año gratis" tono="verde">
+        <p>
+          Antigravity se puede usar gratis, y Google tiene además un <b>plan para estudiantes de 1 año de Google AI Plus a
+          0 €</b>, con más margen de uso de Gemini. Es una buena forma de que tu alumnado se construya sus propias
+          herramientas: un horario, un organizador de prácticas, un repaso con preguntas… con el mismo método que has
+          seguido tú.
+        </p>
+        <p>
+          La letra pequeña, tal como la da Google en España: es para <b>universitarios mayores de 18 años</b>, se canjea
+          hasta el <b>31 de diciembre de 2026</b>, pide una forma de pago al darse de alta (si no se cancela, después cuesta
+          4,99 € al mes) y hay que verificar cada año que se cumplen los requisitos. Antes de recomendarlo en clase,
+          comprueba en la página oficial si tu alumnado entra.
+        </p>
+        <Fuente id="geminiEstudiantes">La oferta oficial</Fuente>
+      </Aviso>
 
       <ParaAmpliar ids={["BPCe65apZTw", "n7zjADLSR5Y", "y_MC9m803sc", "WXqvGKKFOHw", "Zc2siCcNeHg", "NbXf8NyFLXg", "9778n1WTGXY"]} />
 

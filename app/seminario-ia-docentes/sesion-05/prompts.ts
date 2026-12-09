@@ -191,4 +191,43 @@ Arregla solo esto y dime qué has cambiado.`,
 Dame el fichero index.html COMPLETO en un único bloque de código, de principio a fin, sin resumir ni cortar nada y sin explicaciones entre medias.
 Si no cabe en una respuesta, dímelo antes de empezar y quita funciones hasta que quepa.`,
   },
+  {
+    id: "s5-prompt-global",
+    sesion: 5,
+    momento: "herramienta",
+    titulo: "La plataforma entera de un solo encargo",
+    para: "Un único prompt con el que un agente planifica, construye y prueba la plataforma de tu módulo entera.",
+    donde: "Claude Code o Google Antigravity, en una carpeta vacía",
+    texto: `Eres mi desarrollador. Vas a construir, en esta carpeta, una aplicación web para gestionar mi módulo o materia.
+
+## Quién soy y para qué la quiero
+Soy docente de [ETAPA: FP / ESO / BACHILLERATO], de [MÓDULO O MATERIA], curso [CURSO]. La usaré yo solo, en mi ordenador, para preparar y evaluar el curso. Nunca contendrá datos reales de alumnado mientras la pruebes: usa nombres inventados.
+
+## Lo que debe hacer (ocho pantallas)
+1. Inicio: el estado del módulo y los avisos (unidades sin fechas, CE sin evaluar).
+2. Currículo: pego el texto del BOE o del DOGV y extrae los RA y CE literales, con su peso.
+3. Unidades: horas y CE de cada unidad, y la cobertura de cada CE.
+4. Calendario: las fechas de cada unidad con los festivos de [COMUNIDAD AUTÓNOMA] del curso [CURSO].
+5. Rúbricas: un CE, cuatro niveles, lista para imprimir.
+6. Cuaderno: notas por CE, corrección con rúbrica y nota final según los pesos.
+7. Preguntas: banco por CE y exportación a GIFT para Moodle/Aules.
+8. Prompts: encargos para Copilot con mis datos dentro, para copiar y pegar.
+
+## Reglas que no se rompen
+- Un único fichero index.html, sin librerías, sin servidor y sin internet.
+- Los datos se guardan solo en el navegador (localStorage), con exportar e importar a un fichero JSON.
+- En castellano, accesible con teclado, con modo claro y oscuro y que se vea bien en el móvil.
+- Los cálculos de notas se muestran paso a paso, para que pueda comprobarlos con la calculadora.
+- No borres ficheros ni salgas de esta carpeta. Pregunta antes de cualquier cosa que no esté aquí.
+
+## Cómo quiero que trabajes
+1. Antes de escribir código, hazme las preguntas que necesites y enséñame un plan por fases. Espera a que lo apruebe.
+2. Construye por fases: primero Currículo, Unidades y Cuaderno; después el resto. Al acabar cada fase, dime cómo probarla.
+3. Escribe un AGENTS.md con estas reglas y un CHANGELOG.md con lo que cambia en cada fase.
+4. Pruébala tú: abre index.html en un navegador, revisa la consola, rellena datos absurdos (notas de 15, campos vacíos, textos larguísimos) y comprueba a mano una nota final. Corrige lo que falle y dime qué has comprobado.
+5. Al terminar, explícame en cinco líneas qué hace cada pantalla y qué limitaciones tiene.
+
+Mi currículo (pégalo tal cual del boletín):
+[PEGA AQUÍ LOS RA Y CE DE TU MÓDULO O MATERIA]`,
+  },
 ];

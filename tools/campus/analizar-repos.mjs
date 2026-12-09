@@ -68,6 +68,14 @@ async function cargarPlaywright() {
       candidatos.push(path.join(raiz, "node_modules", "playwright", "index.mjs"));
     }
   } catch {}
+  // mise ≥ 2026.12: el shim ya no lleva la versión (y sin `mise use` no responde a
+  // --version) y el paquete vive en node_modules/.mise/playwright@<ver>/node_modules/.
+  try {
+    const instal = `/home/${process.env.USER}/.local/share/mise/installs/npm-playwright`;
+    for (const ver of fs.readdirSync(instal).sort().reverse()) {
+      candidatos.push(path.join(instal, ver, "node_modules", ".mise", `playwright@${ver}`, "node_modules", "playwright", "index.mjs"));
+    }
+  } catch {}
   for (const c of candidatos) {
     try {
       const m = await import(c.startsWith("/") ? `file://${c}` : c);

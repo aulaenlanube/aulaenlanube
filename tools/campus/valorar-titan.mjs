@@ -54,9 +54,13 @@ function digest(clon, ev) {
     const p = path.join(clon, d);
     if (fs.existsSync(p) && fs.statSync(p).isDirectory()) for (const f of fs.readdirSync(p).slice(0, 6)) docs.push(`## ${d}/${f}\n${recorte(LEER(path.join(p, f), 3000), 3000)}`);
   }
-  const htmls = fich.filter((f) => f.endsWith(".html")).slice(0, 4).map((f) => recorte(LEER(path.join(clon, f), 12000), 12000));
-  const css = fich.filter((f) => /\.(css|scss)$/.test(f)).sort((a, b) => Number(b.match(/(\d+)B/)?.[1] ?? 0) - Number(a.match(/(\d+)B/)?.[1] ?? 0)).slice(0, 1);
-  const js = fich.filter((f) => f.endsWith(".js") && !f.includes("min.")).sort((a, b) => Number(b.match(/(\d+)B/)?.[1] ?? 0) - Number(a.match(/(\d+)B/)?.[1] ?? 0)).slice(0, 2);
+  // El listado es «ruta tamañoB»: separar la ruta (antes se filtraba la línea
+  // entera y ningún .html/.css/.js llegaba al modelo).
+  const rutas = fich.map((l) => ({ f: l.replace(/ \d+B$/, ""), b: Number(l.match(/ (\d+)B$/)?.[1] ?? 0) }));
+  const porTam = (a, b) => b.b - a.b;
+  const htmls = rutas.filter((r) => r.f.endsWith(".html")).slice(0, 4).map((r) => `[${r.f}]\n` + recorte(LEER(path.join(clon, r.f), 12000), 12000));
+  const css = rutas.filter((r) => /\.(css|scss)$/.test(r.f)).sort(porTam).slice(0, 1).map((r) => r.f);
+  const js = rutas.filter((r) => r.f.endsWith(".js") && !r.f.includes("min.")).sort(porTam).slice(0, 2).map((r) => r.f);
   return [
     `FICHEROS (${fich.length}):\n${fich.slice(0, 200).join("\n")}`,
     md ? `README:\n${recorte(LEER(md, 6000), 6000)}` : "SIN README",

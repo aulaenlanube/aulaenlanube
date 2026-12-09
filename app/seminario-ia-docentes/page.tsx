@@ -141,6 +141,47 @@ export default function SeminarioPortada() {
         </div>
       </Bloque>
 
+      {/* La app hecha en directo en la última sesión */}
+      <Bloque
+        id="en-directo"
+        etiqueta="Hecha en directo"
+        titulo="Diseña tu actividad 0-3"
+        entradilla={
+          <>
+            En la última sesión una persona voluntaria propuso qué construir y la hicimos en directo: una herramienta
+            bilingüe para que el alumnado del ciclo de Educación Infantil diseñe actividades para 0-3 años con el currículo
+            valenciano, con modelos por edades, tests, vídeos y rúbrica.
+          </>
+        }
+      >
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <a
+            href={`${RAIZ}herramientas/disena-actividad-0-3/index.html`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`block rounded-2xl border p-5 transition hover:-translate-y-0.5 hover:shadow-lg ${TONO.ambar.caja}`}
+          >
+            <span className={`block text-xl font-bold ${TONO.ambar.tinta}`}>Abrir la app →</span>
+            <span className={`mt-1 block ${cls.texto}`}>Tal como quedó al acabar la sesión.</span>
+          </a>
+          <a
+            href={`${RAIZ}herramientas/disena-actividad-0-3/disena-actividad-0-3.html`}
+            download="disena-actividad-0-3.html"
+            className={`block rounded-2xl border p-5 transition hover:-translate-y-0.5 hover:shadow-lg ${TONO.verde.caja}`}
+          >
+            <span className={`block text-xl font-bold ${TONO.verde.tinta}`}>Descargarla en un solo HTML ↓</span>
+            <span className={`mt-1 block ${cls.texto}`}>Para usarla en tus clases: se abre con doble clic.</span>
+          </a>
+          <Link
+            href={`${RAIZ}sesion-05/#en-directo`}
+            className={`block rounded-2xl border p-5 transition hover:-translate-y-0.5 hover:shadow-lg ${TONO.rosa.caja}`}
+          >
+            <span className={`block text-xl font-bold ${TONO.rosa.tinta}`}>Qué hace, en la sesión 5 →</span>
+            <span className={`mt-1 block ${cls.texto}`}>Lo que incluye y cómo se usa el fichero descargado.</span>
+          </Link>
+        </div>
+      </Bloque>
+
       {/* Tres reglas */}
       <Bloque
         id="reglas"

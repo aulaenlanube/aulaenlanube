@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diseña tu actividad 0-3</title>
+<meta name="claude:search" content="Herramienta bilingüe (castellano y valenciano) para que el alumnado de Educación Infantil diseñe paso a paso actividades para 0-3 años vinculadas al currículo valenciano, con revisión automática y documento descargable. Incluye actividades modelo por edades con escenas animadas, fichas completas, tests de autoevaluación, vídeos de YouTube por actividad, infografías, normativa con enlaces oficiales, rúbrica y guía docente. Modo claro, oscuro o automático. Parecido a un planificador de programación didáctica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool for future early-years educators: warm, orderly, clear
+   IDEA a tower of wooden building blocks: each finished section of the activity adds a block
+   PICTURE the live block tower in the header + the activity document assembling beside the form
+   COLOUR sunflower yellow band, deep ink, tomato accent for what matters, teal support; night = indigo
+   TYPE Baloo 2 (rounded, nursery lettering) + Nunito Sans
+   LAYOUT laptop: band with title and tower, tabs, form left + sticky document right; phone: title, tower, steps, form, document */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15132a);--ink:light-dark(#1d1a2f,#f1eefc);--sun:light-dark(#ffd23f,#2a2452);--sunink:light-dark(#1d1a2f,#ffe27a);--tom:light-dark(#d93a24,#ff7a63);--teal:light-dark(#0f7a80,#5fd0d6);--panel:light-dark(#f6f4fb,#1f1c36);--line:light-dark(#dedaea,#3a3558);--mut:light-dark(#57526e,#b1abcc);--ok:light-dark(#1d7a3e,#6fdc95);--paper:light-dark(#ffffff,#1a1830)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light}
+:root[data-mode=dark]{color-scheme:dark}
+html[lang=es] .l-va,html[lang=ca] .l-es{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Nunito Sans",sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);text-wrap:balance}
+h2{font-size:28px}
+h3{font-size:20px;margin:0 0 6px}
+a{color:var(--teal)}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--sun);color:var(--sunink);padding-bottom:0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.lead{max-width:60ch;margin:10px 0 18px;font-size:17px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.acts select{max-width:320px}
+.hb{border-color:var(--sunink);background:transparent;color:inherit}
+.prefs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.lang{display:inline-flex;border:2px solid var(--sunink);border-radius:12px;overflow:hidden}
+.lang svg{width:18px;height:18px;flex:none}
+.lang button{display:inline-flex;align-items:center;gap:6px}
+.lang button{border:0;border-radius:0;background:transparent;color:inherit;min-height:40px;padding:6px 14px}
+.lang button[aria-pressed=true]{background:var(--sunink);color:var(--sun)}
+#tower{width:220px;height:170px;display:block}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:8px}
+nav.tabs a{flex:none;padding:12px 18px;border-radius:14px 14px 0 0;color:inherit;text-decoration:none;font-weight:800}
+nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+button,.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--tom);border-color:var(--tom);color:#fff}
+button.ghost{border-color:var(--line)}
+button:hover{filter:brightness(1.06)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+header select{border-color:var(--sunink);min-height:44px}
+textarea{min-height:96px;resize:vertical}
+label.f,.fl{display:block;font-weight:800;margin:16px 0 6px}
+.hint{color:var(--mut);font-size:14px;margin:2px 0 6px}
+.view{display:none}
+.view.on{display:block}
+.design{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.steps button{min-height:40px;padding:6px 12px;border:2px solid var(--line);font-size:14px;display:flex;gap:6px;align-items:center}
+.steps button[aria-current=step]{border-color:var(--ink);background:var(--panel)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--line);flex:none}
+.dot.done{background:var(--ok)}
+.dot.half{background:var(--sun);box-shadow:inset 0 0 0 2px var(--ink)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:6px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:var(--paper);border:1px solid var(--line);cursor:pointer;font-size:15px}
+.checks input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--tom)}
+.cur .checks{grid-template-columns:1fr}
+.grp{margin:14px 0 4px;font-weight:800;color:var(--teal)}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0 14px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.msgs{margin-top:16px;display:grid;gap:6px}
+.msg{padding:10px 12px;border-radius:10px;font-size:15px;border-left:5px solid}
+.msg.err{border-color:var(--tom);background:color-mix(in srgb,var(--tom) 10%,transparent)}
+.msg.warn{border-color:#c98a00;background:color-mix(in srgb,#ffb400 14%,transparent)}
+.msg.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.tip{background:color-mix(in srgb,var(--teal) 10%,transparent);border-radius:12px;padding:12px 14px;font-size:15px;margin-top:10px}
+.ref{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;background:var(--paper)}
+.docwrap{position:sticky;top:12px}
+.dochead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.dochead div{display:flex;gap:6px;flex-wrap:wrap}
+.doc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:28px 28px 34px;box-shadow:0 10px 0 -4px var(--line);max-height:calc(100vh - 110px);overflow:auto;font-size:15px}
+.doc h2{font-size:26px;margin-bottom:4px}
+.doc h4{font-family:"Baloo 2",sans-serif;font-size:18px;margin:18px 0 4px;color:var(--teal);border-bottom:2px solid var(--line)}
+.doc p{margin:4px 0}
+.doc ul{margin:4px 0;padding-left:20px}
+.doc .meta{color:var(--mut);font-size:14px}
+.doc .empty{color:var(--mut);font-style:italic}
+.sample{font-size:13px;color:var(--mut);margin-top:6px}
+.normgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:14px}
+.norm{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--paper);display:flex;flex-direction:column;gap:6px}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);margin-right:4px}
+.tag.new{background:var(--tom);color:#fff;border-color:var(--tom)}
+.tag.gone{text-decoration:line-through}
+.tag.you{background:var(--teal);color:#fff;border-color:var(--teal)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filters input{max-width:340px}
+.rub{width:100%;border-collapse:collapse;font-size:15px}
+.rub th,.rub td{border:1px solid var(--line);padding:10px;vertical-align:top;text-align:left}
+.rub th{background:var(--panel)}
+.rub td.pick{cursor:pointer}
+.rub td.sel{background:color-mix(in srgb,var(--sun) 55%,transparent);outline:2px solid var(--ink);outline-offset:-2px}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.score{font-family:"Baloo 2",sans-serif;font-size:56px;line-height:1}
+.modal{position:fixed;inset:0;background:rgba(10,8,25,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}
+.modal .card{max-width:460px;background:var(--bg)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10}
+.toast.on{opacity:1}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
+.infsel{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.infsel button,.chips button{min-height:40px;padding:6px 14px;font-size:15px;border-color:var(--line)}
+.infsel button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.inf{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+.inffig{background:var(--paper);border-radius:14px;aspect-ratio:600/340;overflow:hidden}
+.inffig svg,.exfig svg{display:block;width:100%;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.exbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:30px 0 14px}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.ex{border:1px solid var(--line);border-radius:18px;background:var(--paper);overflow:hidden;display:flex;flex-direction:column}
+.exfig{aspect-ratio:400/260;background:var(--paper);border-bottom:1px solid var(--line)}
+.exb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.exb .anim{font-size:14px;color:var(--mut);margin:0}
+.ex details{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-size:15px}
+.ex summary{cursor:pointer;font-weight:800;min-height:36px;display:flex;align-items:center}
+.ex details h4{margin:12px 0 2px;font-size:15px;color:var(--teal)}
+.ex details p,.ex details ul{margin:2px 0}
+.ex details ul{padding-left:20px}
+.ex .warnbox{border-left:4px solid var(--tom);padding:6px 10px;background:color-mix(in srgb,var(--tom) 8%,transparent);border-radius:6px}
+.ex .use{margin-top:auto}
+.age0{background:#ffe1d6;color:#7a2412;border-color:#ffc4ae}
+.age1{background:#d7f1f2;color:#0b4d52;border-color:#a9dfe1}
+.age2{background:#dfe6ff;color:#1f3a8f;border-color:#bccbff}
+.ov{position:fixed;inset:0;background:rgba(10,8,25,.6);display:none;z-index:8;padding:max(2vh,10px) max(3vw,10px);overflow:auto}
+.ov.on{display:block}
+.ovp{max-width:920px;margin:0 auto;background:var(--bg);border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.ovh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--sun);color:var(--sunink)}
+.ovh h3{margin:0;font-size:22px}
+.ovh .btns{display:flex;flex-wrap:wrap;gap:6px}
+.ovh button{border-color:var(--sunink);background:transparent;color:inherit;min-height:40px;padding:6px 12px;font-size:15px}
+.ovh button.pri{background:var(--tom);border-color:var(--tom);color:#fff}
+.ovb{padding:18px}
+.ovb .doc{max-height:none;box-shadow:none}
+.okline{font-weight:800;color:var(--ok);margin:0 0 10px}
+.q{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:var(--panel)}
+.q .qq{font-weight:800;margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;border:2px solid var(--line);background:var(--paper);font-weight:600}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--paper))}
+.opt.no{border-color:var(--tom);background:color-mix(in srgb,var(--tom) 12%,var(--paper))}
+.opt:disabled{cursor:default}
+.fb{font-size:15px;margin:8px 0 0}
+.qres{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border-radius:14px;padding:14px 16px;background:var(--panel);border:2px solid var(--ink)}
+.vnote{border-left:4px solid var(--teal);background:var(--panel);border-radius:10px;padding:10px 14px;font-size:15px;max-width:900px}
+.vc{border:1px solid var(--line);border-radius:18px;background:var(--paper);overflow:hidden;display:flex;flex-direction:column}
+.vmedia{position:relative;aspect-ratio:16/9;background:#14121f}
+a.vthumb{color:inherit}
+.vthumb{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:0;background:linear-gradient(135deg,#2c2848,#0f7a80);cursor:pointer;display:block;min-height:0}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vthumb svg{position:absolute;left:50%;top:50%;width:68px;height:48px;transform:translate(-50%,-50%);transition:transform .15s}
+.vthumb:hover svg,.vthumb:focus-visible svg{transform:translate(-50%,-50%) scale(1.12)}
+.vthumb:focus-visible{outline:4px solid var(--sun);outline-offset:-4px}
+.vdur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.8);color:#fff;font-size:13px;font-weight:800;padding:1px 7px;border-radius:6px}
+.vframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vblock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;background:rgba(10,8,25,.86);color:#fff;font-size:15px}
+.vblock a{color:#fff;font-weight:800}
+.vb{padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.vb h4{margin:2px 0 0;font-size:17px;line-height:1.3}
+.vch{margin:0;font-size:14px;color:var(--mut)}
+.vb p.vd{margin:0}
+a.yt{display:inline-flex;align-items:center;gap:6px;justify-content:center;min-height:42px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;flex:1 1 auto}
+a.yt:hover{border-color:var(--ink)}
+.vact{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:2px solid var(--line);padding-bottom:6px;margin-top:4px}
+.vact h4{margin:0;font-size:18px}
+.vact button{min-height:38px;padding:4px 12px;font-size:14px}
+.exbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.exbtns button{flex:1 1 auto;min-height:42px;padding:6px 12px;font-size:15px}
+.tag.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+@media(max-width:900px){.inf{grid-template-columns:minmax(0,1fr)}.design,.two{grid-template-columns:minmax(0,1fr)}.docwrap{position:static}.doc{max-height:none}}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}#tower{width:180px;height:130px}.steps{flex-wrap:nowrap;overflow-x:auto}.steps button{flex:none}.doc{padding:18px}.rub{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{border:0;border-bottom:1px solid var(--line)}.stack td::before{content:attr(data-l);display:block;font-weight:800;font-size:13px;color:var(--mut)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>try{const m=JSON.parse(localStorage.getItem("didactica03:v1")||"null")?.mode;if(m==="light"||m==="dark")document.documentElement.dataset.mode=m}catch(e){}</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <div class="prefs">
+     <div class="lang" role="group" aria-label="Idioma / Llengua"><button id="lgEs" data-lg="es">Castellano</button><button id="lgVa" data-lg="va">Valencià</button></div>
+     <div class="lang" id="modeSel" role="group" aria-label="Tema">
+      <button data-md="auto"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><span class="l-es">Auto</span><span class="l-va">Auto</span></button>
+      <button data-md="light"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4"/></g></svg><span class="l-es">Claro</span><span class="l-va">Clar</span></button>
+      <button data-md="dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 13.2A7 7 0 0 1 6.8 4.5 7 7 0 1 0 15.5 13.2z" fill="currentColor"/></svg><span class="l-es">Oscuro</span><span class="l-va">Fosc</span></button>
+     </div>
+    </div>
+    <h1><span class="l-es">Diseña tu actividad para el primer ciclo (0-3 años)</span><span class="l-va">Dissenya la teua activitat per al primer cicle (0-3 anys)</span></h1>
+    <p class="lead"><span class="l-es">Didáctica de la Educación Infantil · CFGS Educación Infantil. Completa cada apartado: la herramienta comprueba la coherencia con el currículo valenciano y monta tu documento mientras escribes.</span><span class="l-va">Didàctica de l'Educació Infantil · CFGS Educació Infantil. Completa cada apartat: l'eina comprova la coherència amb el currículum valencià i munta el teu document mentre escrius.</span></p>
+    <div class="acts">
+     <label for="actSel" style="font-weight:800"><span class="l-es">Actividad</span><span class="l-va">Activitat</span></label>
+     <select id="actSel"></select>
+     <button id="bNew" class="hb"><span class="l-es">Nueva</span><span class="l-va">Nova</span></button>
+     <button id="bDup" class="hb"><span class="l-es">Duplicar</span><span class="l-va">Duplica</span></button>
+     <button id="bDel" class="hb"><span class="l-es">Eliminar</span><span class="l-va">Elimina</span></button>
+    </div>
+   </div>
+   <div style="text-align:center">
+    <svg id="tower" viewBox="0 0 220 170" role="img" aria-label="Progreso"></svg>
+    <div id="progTxt" style="font-weight:800;margin:-4px 0 14px"></div>
+   </div>
+  </div>
+  <nav class="tabs" aria-label="Secciones">
+   <a href="#disenar" data-v="disenar"><span class="l-es">Diseñar</span><span class="l-va">Dissenyar</span></a>
+   <a href="#ejemplos" data-v="ejemplos"><span class="l-es">Ejemplos</span><span class="l-va">Exemples</span></a>
+   <a href="#videos" data-v="videos"><span class="l-es">Vídeos</span><span class="l-va">Vídeos</span></a>
+   <a href="#normativa" data-v="normativa">Normativa</a>
+   <a href="#autoevaluacion" data-v="autoevaluacion"><span class="l-es">Autoevaluación</span><span class="l-va">Autoavaluació</span></a>
+   <a href="#docente" data-v="docente"><span class="l-es">Guía docente</span><span class="l-va">Guia docent</span></a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section id="v-disenar" class="view band">
+ <div class="wrap design">
+  <div>
+   <div class="steps" id="steps" role="tablist" aria-label="Apartados"></div>
+   <div class="card">
+    <div id="form"></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="nav2"><button id="bPrev" class="ghost">← Anterior</button><button id="bNext" class="pri"></button></div>
+   </div>
+   <p class="sample" id="sampleNote"><span class="l-es">La actividad «Juego heurístico» es un ejemplo para ver la herramienta funcionando: pulsa «Nueva» para empezar la tuya.</span><span class="l-va">L'activitat «Joc heurístic» és un exemple per a veure l'eina funcionant: prem «Nova» per a començar la teua.</span></p>
+  </div>
+  <div class="docwrap">
+   <div class="dochead"><strong><span class="l-es">Tu documento</span><span class="l-va">El teu document</span></strong><div>
+    <button id="bDoc" class="pri"></button>
+    <button id="bCopy" class="ghost"><span class="l-es">Copiar texto</span><span class="l-va">Copia el text</span></button>
+   </div></div>
+   <article class="doc" id="doc"></article>
+  </div>
+ </div>
+</section>
+
+<section id="v-ejemplos" class="view band">
+ <div class="wrap">
+  <h2><span class="l-es">Ejemplos y claves visuales</span><span class="l-va">Exemples i claus visuals</span></h2>
+  <p class="lead" style="margin-bottom:0"><span class="l-es">Primero, cinco claves animadas para entender cómo se construye una buena actividad. Después, actividades modelo por edades: mira la animación, abre la ficha completa y, si te sirve, úsala como base para la tuya.</span><span class="l-va">Primer, cinc claus animades per a entendre com es construeix una bona activitat. Després, activitats model per edats: mira l'animació, obri la fitxa completa i, si et serveix, usa-la com a base per a la teua.</span></p>
+  <div class="infsel" id="infSel" role="tablist"></div>
+  <div class="inf" id="inf"></div>
+  <div class="exbar">
+   <div class="chips" id="ageChips" role="group" aria-label="Edad / Edat"></div>
+   <div class="chips"><select id="exArea" aria-label="Área / Àrea" style="max-width:300px"></select><button id="bAll" class="ghost"></button><button id="bAnim" class="ghost"></button></div>
+  </div>
+  <div class="exgrid" id="exGrid"></div>
+  <p class="sample"><span class="l-es">Ejemplos orientativos elaborados para esta herramienta. Adáptalos siempre a tu grupo, revisa la seguridad y cita la normativa.</span><span class="l-va">Exemples orientatius elaborats per a aquesta eina. Adapta'ls sempre al teu grup, revisa la seguretat i cita la normativa.</span></p>
+ </div>
+</section>
+
+<section id="v-videos" class="view band">
+ <div class="wrap">
+  <h2><span class="l-es">Vídeos relacionados con las actividades</span><span class="l-va">Vídeos relacionats amb les activitats</span></h2>
+  <p class="lead" style="margin-bottom:10px"><span class="l-es">Vídeos de YouTube seleccionados para cada actividad modelo y para cada tramo de edad. Antes de verlos, lee qué conviene observar; después, compáralo con la ficha.</span><span class="l-va">Vídeos de YouTube seleccionats per a cada activitat model i per a cada tram d'edat. Abans de veure'ls, llig què convé observar; després, compara-ho amb la fitxa.</span></p>
+  <p class="vnote" id="vNote"><span class="l-es">Pulsa sobre la imagen para reproducir el vídeo aquí mismo. Si el sitio donde está abierta la herramienta no permite reproductores externos (por ejemplo, la vista previa de Claude), el vídeo se abre en YouTube.</span><span class="l-va">Prem sobre la imatge per a reproduir el vídeo ací mateix. Si el lloc on està oberta l'eina no permet reproductors externs (per exemple, la vista prèvia de Claude), el vídeo s'obri en YouTube.</span></p>
+  <div class="exbar">
+   <div class="chips" id="vidAge" role="group" aria-label="Edad / Edat"></div>
+   <div class="chips"><select id="vidAct" aria-label="Actividad / Activitat" style="max-width:340px"></select></div>
+  </div>
+  <div class="exgrid" id="vidGrid"></div>
+  <p class="sample"><span class="l-es">Vídeos de canales externos, enlazados desde YouTube. Su contenido es responsabilidad de sus autores: velo con mirada crítica y contrástalo con el Decreto 100/2022.</span><span class="l-va">Vídeos de canals externs, enllaçats des de YouTube. El seu contingut és responsabilitat dels seus autors: mira'l amb mirada crítica i contrasta'l amb el Decret 100/2022.</span></p>
+ </div>
+</section>
+
+<section id="v-normativa" class="view band">
+ <div class="wrap">
+  <h2><span class="l-es">Normativa de referencia para el primer ciclo</span><span class="l-va">Normativa de referència per al primer cicle</span></h2>
+  <p class="lead" style="margin-bottom:6px"><span class="l-es">Fichas con enlace a la fuente oficial (BOE, DOGV, Conselleria). Última comprobación de vigencia: 9 de diciembre de 2026. Las marcadas como «Búscala tú» forman parte de la práctica: localiza el texto oficial y cítalo en el apartado 10 de tu actividad.</span><span class="l-va">Fitxes amb enllaç a la font oficial (BOE, DOGV, Conselleria). Última comprovació de vigència: 9 de desembre de 2026. Les marcades com a «Busca-la tu» formen part de la pràctica: localitza el text oficial i cita'l en l'apartat 10 de la teua activitat.</span></p>
+  <div class="filters">
+   <input id="nq" type="search" aria-label="Buscar / Cercar">
+   <select id="nf" aria-label="Ámbito / Àmbit" style="max-width:240px"></select>
+  </div>
+  <div class="normgrid" id="normList"></div>
+  <div class="two" style="margin-top:28px">
+   <div class="card l-es">
+    <h3>Cómo comprobar que una norma está vigente</h3>
+    <ol>
+     <li>Busca en la fuente oficial: <a href="https://www.boe.es/buscar/legislacion.php">BOE · legislación consolidada</a> o <a href="https://dogv.gva.es/es/">DOGV</a>.</li>
+     <li>Abre el <strong>texto consolidado</strong>: incluye todas las modificaciones posteriores.</li>
+     <li>Mira el estado: «vigente», «derogada» o «modificada por…». Una norma derogada no se cita como marco actual.</li>
+     <li>Anota número, fecha, artículo concreto y enlace. Ejemplo: Decreto 100/2022, art. 14 (periodo de acogida).</li>
+     <li>Desconfía de blogs y apuntes: úsalos para orientarte, pero cita siempre la fuente oficial.</li>
+    </ol>
+   </div>
+   <div class="card l-va">
+    <h3>Com comprovar que una norma és vigent</h3>
+    <ol>
+     <li>Busca en la font oficial: <a href="https://www.boe.es/buscar/legislacion.php">BOE · legislació consolidada</a> o <a href="https://dogv.gva.es/va/">DOGV</a>.</li>
+     <li>Obri el <strong>text consolidat</strong>: inclou totes les modificacions posteriors.</li>
+     <li>Mira l'estat: «vigent», «derogada» o «modificada per…». Una norma derogada no es cita com a marc actual.</li>
+     <li>Anota el número, la data, l'article concret i l'enllaç. Exemple: Decret 100/2022, art. 14 (període d'acollida).</li>
+     <li>Desconfia de blogs i apunts: usa'ls per a orientar-te, però cita sempre la font oficial.</li>
+    </ol>
+   </div>
+   <div class="card l-es">
+    <h3>Novedades que debes conocer (2024-2026)</h3>
+    <ul>
+     <li><strong>Ley 1/2024 de libertad educativa</strong> (CV) deroga la Llei 4/2018 de plurilingüismo. La familia elige la lengua base.</li>
+     <li><strong>Ley 5/2026</strong> de la Generalitat modifica los artículos 6 y 8 y el anexo II del Decreto 100/2022: cita siempre la versión consolidada.</li>
+     <li><strong>Real Decreto 1052/2026</strong> (BOE 27/11/2026) modifica el RD 132/2010 e incorpora requisitos del primer ciclo: ratios más bajas con aplicación progresiva desde el curso 2027-2028.</li>
+     <li><strong>RD 500/2024</strong> modifica el RD 1394/2007 del título para adaptarlo a la nueva Ley de FP.</li>
+    </ul>
+   </div>
+   <div class="card l-va">
+    <h3>Novetats que has de conéixer (2024-2026)</h3>
+    <ul>
+     <li><strong>Llei 1/2024 de llibertat educativa</strong> (CV): deroga la Llei 4/2018 de plurilingüisme. La família tria la llengua base.</li>
+     <li><strong>Llei 5/2026</strong> de la Generalitat: modifica els articles 6 i 8 i l'annex II del Decret 100/2022. Cita sempre la versió consolidada.</li>
+     <li><strong>Reial decret 1052/2026</strong> (BOE 27/11/2026): modifica el RD 132/2010 i incorpora requisits del primer cicle, amb ràtios més baixes i aplicació progressiva des del curs 2027-2028.</li>
+     <li><strong>RD 500/2024</strong>: modifica el RD 1394/2007 del títol per a adaptar-lo a la nova Llei de FP.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="v-autoevaluacion" class="view band">
+ <div class="wrap">
+  <div class="two">
+   <div>
+    <h2><span class="l-es">Revisión automática</span><span class="l-va">Revisió automàtica</span></h2>
+    <p class="hint" style="font-size:16px"><span class="l-es">Lo que la herramienta puede comprobar de tu actividad actual.</span><span class="l-va">El que l'eina pot comprovar de la teua activitat actual.</span></p>
+    <div class="score" id="autoScore"></div>
+    <div class="msgs" id="autoList"></div>
+   </div>
+   <div>
+    <h2><span class="l-es">Rúbrica de autoevaluación</span><span class="l-va">Rúbrica d'autoavaluació</span></h2>
+    <p class="hint" style="font-size:16px"><span class="l-es">Lee tu documento y elige, con honestidad, el nivel que alcanza en cada criterio. Se incluye en el documento descargado.</span><span class="l-va">Llig el teu document i tria, amb honestedat, el nivell que assoleix en cada criteri. S'inclou en el document descarregat.</span></p>
+    <div class="score" id="rubScore"></div>
+    <div class="msgs" id="rubTips"></div>
+   </div>
+  </div>
+  <div class="scroll" style="margin-top:22px"><table class="rub stack" id="rub"></table></div>
+ </div>
+</section>
+
+<section id="v-docente" class="view band">
+ <div class="wrap two l-es">
+  <div>
+   <h2>Guía para el profesorado</h2>
+   <h3 style="margin-top:16px">Qué hace la herramienta</h3>
+   <ul>
+    <li>Guía al alumnado por los 10 apartados de una actividad para 0-3 años, alineados con el art. 18 del Decreto 100/2022 (elementos de la programación de aula).</li>
+    <li>Propone competencias específicas, criterios y saberes del primer ciclo de las tres áreas según el área elegida.</li>
+    <li>Avisa de errores frecuentes: ratios por encima del máximo, duración poco realista, materiales sin revisión de seguridad, objetivos sin infinitivo, evaluación con calificaciones, normativa derogada o fuentes no oficiales.</li>
+    <li>Genera un documento Word con la actividad y la autoevaluación del alumno o alumna, listo para subir a Aules.</li>
+    <li>Funciona en castellano y en valenciano: el selector de la cabecera cambia la interfaz, el currículo, la normativa y el documento generado. Lo que escribe el alumnado no se traduce.</li>
+   </ul>
+   <h3 style="margin-top:16px">Privacidad</h3>
+   <p>Todo se guarda solo en el navegador de cada estudiante. Nada se envía a ningún servidor. Para cambiar de ordenador: «Copia de seguridad» y «Recuperar copia» en el apartado 10.</p>
+  </div>
+  <div>
+   <h3>Propuesta de secuencia (modalidad semipresencial)</h3>
+   <ol>
+    <li><strong>Sesión presencial 1:</strong> presentación con el ejemplo del juego heurístico. Recorrido por la pestaña Normativa.</li>
+    <li><strong>Trabajo autónomo:</strong> apartados 1 a 5. Búsqueda de dos normas marcadas «Búscala tú».</li>
+    <li><strong>Sesión presencial 2:</strong> coevaluación en parejas con la rúbrica. Puesta en común de dudas sobre currículo.</li>
+    <li><strong>Trabajo autónomo:</strong> apartados 6 a 10, autoevaluación y entrega del documento en la tarea de Aules.</li>
+    <li><strong>Opcional:</strong> puesta en práctica simulada en el aula o en el centro de FCT, y reflexión posterior.</li>
+   </ol>
+   <div class="tip">Los textos del currículo están resumidos a partir del Decreto 100/2022 y traducidos para esta herramienta. Los criterios y saberes del primer ciclo son orientativos (art. 24). Ante cualquier duda, manda la versión consolidada del DOGV.</div>
+  </div>
+ </div>
+ <div class="wrap two l-va">
+  <div>
+   <h2>Guia per al professorat</h2>
+   <h3 style="margin-top:16px">Què fa l'eina</h3>
+   <ul>
+    <li>Guia l'alumnat pels 10 apartats d'una activitat per a 0-3 anys, alineats amb l'art. 18 del Decret 100/2022 (elements de la programació d'aula).</li>
+    <li>Proposa competències específiques, criteris i sabers del primer cicle de les tres àrees segons l'àrea triada.</li>
+    <li>Avisa d'errors freqüents: ràtios per damunt del màxim, durada poc realista, materials sense revisió de seguretat, objectius sense infinitiu, avaluació amb qualificacions, normativa derogada o fonts no oficials.</li>
+    <li>Genera un document Word amb l'activitat i l'autoavaluació de l'alumne o alumna, a punt per a pujar-lo a Aules.</li>
+    <li>Funciona en valencià i en castellà: el selector de la capçalera canvia la interfície, el currículum, la normativa i el document generat. El que escriu l'alumnat no es tradueix.</li>
+   </ul>
+   <h3 style="margin-top:16px">Privacitat</h3>
+   <p>Tot es guarda només en el navegador de cada estudiant. No s'envia res a cap servidor. Per a canviar d'ordinador: «Còpia de seguretat» i «Recupera la còpia» en l'apartat 10.</p>
+  </div>
+  <div>
+   <h3>Proposta de seqüència (modalitat semipresencial)</h3>
+   <ol>
+    <li><strong>Sessió presencial 1:</strong> presentació amb l'exemple del joc heurístic. Recorregut per la pestanya Normativa.</li>
+    <li><strong>Treball autònom:</strong> apartats 1 a 5. Cerca de dues normes marcades «Busca-la tu».</li>
+    <li><strong>Sessió presencial 2:</strong> coavaluació en parelles amb la rúbrica. Posada en comú de dubtes sobre el currículum.</li>
+    <li><strong>Treball autònom:</strong> apartats 6 a 10, autoavaluació i lliurament del document en la tasca d'Aules.</li>
+    <li><strong>Opcional:</strong> posada en pràctica simulada a l'aula o al centre de FCT, i reflexió posterior.</li>
+   </ol>
+   <div class="tip">Els textos del currículum estan resumits a partir del Decret 100/2022 i traduïts per a aquesta eina; no són el text oficial en valencià. Els criteris i sabers del primer cicle són orientatius (art. 24). Davant de qualsevol dubte, mana la versió consolidada del DOGV.</div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap"><span class="l-es">Herramienta didáctica · Currículo: Decreto 100/2022 (CV), modificado por Ley 5/2026. Vigencia de normativa revisada el 9/12/2026. Los datos se quedan en este navegador.</span><span class="l-va">Eina didàctica · Currículum: Decret 100/2022 (CV), modificat per la Llei 5/2026. Vigència de la normativa revisada el 9/12/2026. Les dades es queden en aquest navegador.</span></div></footer>
+
+<div class="modal" id="modal"><div class="card"><p id="mText" style="margin-top:0"></p><div class="nav2"><button id="mNo" class="ghost"></button><button id="mYes" class="pri"></button></div></div></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="ovp"><div class="ovh"><h3 id="ovT"></h3><div class="btns" id="ovBtns"></div></div><div class="ovb" id="ovb"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+<!--EJ:START-->
+<script src="ejemplos/infografias.js"></script>
+<script src="ejemplos/ej-0-1.js"></script>
+<script src="ejemplos/ej-1-2.js"></script>
+<script src="ejemplos/ej-2-3.js"></script>
+<script src="ejemplos/fichas-0-1.js"></script>
+<script src="ejemplos/fichas-1-2.js"></script>
+<script src="ejemplos/fichas-2-3.js"></script>
+<script src="ejemplos/tests-0-1.js"></script>
+<script src="ejemplos/tests-1-2.js"></script>
+<script src="ejemplos/tests-2-3.js"></script>
+<script src="ejemplos/videos-0-1.js"></script>
+<script src="ejemplos/videos-1-2.js"></script>
+<script src="ejemplos/videos-2-3.js"></script>
+<script src="ejemplos/vthumbs.js"></script>
+<!--EJ:END-->
+
+<script>
+{
+const AREAS=[
+{id:'I',n:'Crecimiento en armonía',
+ ce:['Explorar y experimentar las necesidades y posibilidades del cuerpo mediante el movimiento, con seguridad, respeto y confianza.','Expresar y compartir emociones, sentimientos, necesidades, intereses y pensamientos en la vida cotidiana.','Relacionarse con iguales y adultos del entorno cercano, valorando el cuidado, el respeto y la empatía.','Mostrar conductas de bienestar físico, mental, social y emocional, cuidado del entorno y consumo responsable.','Tomar la iniciativa, planificar y secuenciar la acción para afrontar retos y resolver tareas sencillas.'],
+ cr:[['1.1','Identificar las partes del cuerpo, sus posibilidades y características.'],['1.2','Mostrar aceptación y respeto por el propio cuerpo y el de los demás.'],['1.3','Explorar el entorno con interés y prudencia a través del movimiento libre.'],['1.4','Expresar necesidades básicas y preferencias a personas distintas del entorno familiar.'],['1.5','Manifestar e identificar emociones básicas.'],['1.6','Establecer relaciones de confianza con las personas cercanas.'],['1.7','Reproducir conductas y situaciones observadas en el entorno social próximo.'],['1.8','Llevar a cabo rutinas de cuidado personal y alimentación, con ayuda adulta cuando sea necesaria.'],['1.9','Afrontar pequeñas adversidades, tomar decisiones y pedir ayuda cuando haga falta.']],
+ sb:[['A','Identidad y autonomía en relación consigo mismo',['Partes del cuerpo, rasgos individuales y cambios físicos','Juego exploratorio, sensorial, simbólico y motor','Movimiento libre en la vida cotidiana','Control dinámico: desplazamientos y coordinación visomotriz con objetos','Inicio del control estático: respiración, relajación, tono','Alimentación, descanso e higiene','Estrategias para identificar y evitar riesgos','Ajuste emocional ante esperas y pequeñas frustraciones','Satisfacción por los progresos: seguridad y confianza','Resolver tareas sencillas y pedir ayuda','Pequeñas responsabilidades en juegos y actividades']],['B','Identidad y autonomía en relación con los otros',['Paso del grupo familiar al grupo social de la escuela','Interés por conocer a otras personas','Vínculo afectivo con las personas de referencia','Primeros grupos de pertenencia: familia, casa y escuela','Proponer, comunicar experiencias, participar y gestionar conflictos']]],
+ va:{n:'Creixement en harmonia',
+ ce:["Explorar i experimentar les necessitats i possibilitats del cos mitjançant el moviment, amb seguretat, respecte i confiança.","Expressar i compartir emocions, sentiments, necessitats, interessos i pensaments en la vida quotidiana.","Relacionar-se amb iguals i persones adultes de l'entorn proper, valorant la cura, el respecte i l'empatia.","Mostrar conductes de benestar físic, mental, social i emocional, cura de l'entorn i consum responsable.","Prendre la iniciativa, planificar i seqüenciar l'acció per a afrontar reptes i resoldre tasques senzilles."],
+ cr:["Identificar les parts del cos, les seues possibilitats i característiques.","Mostrar acceptació i respecte pel propi cos i pel de les altres persones.","Explorar l'entorn amb interés i prudència a través del moviment lliure.","Expressar necessitats bàsiques i preferències a persones diferents de l'entorn familiar.","Manifestar i identificar emocions bàsiques.","Establir relacions de confiança amb les persones properes.","Reproduir conductes i situacions observades en l'entorn social pròxim.","Dur a terme rutines de cura personal i alimentació, amb ajuda adulta quan calga.","Afrontar xicotetes adversitats, prendre decisions i demanar ajuda quan faça falta."],
+ sb:[["Identitat i autonomia en relació amb si mateix",["Parts del cos, trets individuals i canvis físics","Joc exploratori, sensorial, simbòlic i motor","Moviment lliure en la vida quotidiana","Control dinàmic: desplaçaments i coordinació visomotriu amb objectes","Inici del control estàtic: respiració, relaxació, to","Alimentació, descans i higiene","Estratègies per a identificar i evitar riscos","Ajust emocional davant d'esperes i xicotetes frustracions","Satisfacció pels progressos: seguretat i confiança","Resoldre tasques senzilles i demanar ajuda","Xicotetes responsabilitats en jocs i activitats"]],["Identitat i autonomia en relació amb els altres",["Pas del grup familiar al grup social de l'escola","Interés per conéixer altres persones","Vincle afectiu amb les persones de referència","Primers grups de pertinença: família, casa i escola","Proposar, comunicar experiències, participar i gestionar conflictes"]]]}},
+{id:'II',n:'Descubrimiento y exploración del entorno',
+ ce:['Identificar características, propiedades y atributos de materiales, objetos, fenómenos y seres vivos mediante la exploración sensorial.','Indagar de forma sencilla sobre objetos, seres vivos y fenómenos del entorno con habilidades elementales de lógica-matemática, ciencia y tecnología.','Identificar y actuar sobre acciones cotidianas que afectan a la sostenibilidad, cuidando el medio y el bienestar de las personas.'],
+ cr:[['2.1','Observar y manipular con curiosidad materiales y objetos del entorno.'],['2.2','Establecer relaciones sencillas entre objetos y materiales según sus cualidades y atributos.'],['2.3','Usar los cuantificadores básicos más significativos en juegos y experiencias cotidianas.'],['2.4','Localizar espacios habituales y aplicar nociones espaciales básicas respecto al propio cuerpo y los objetos.'],['2.5','Mostrar interés por actividades en contacto con la naturaleza y con elementos naturales.'],['2.6','Identificar características básicas de elementos y seres vivos del entorno natural, con respeto.'],['2.7','Proponer acciones para resolver problemas, tareas y retos sencillos.'],['2.8','Identificar y nombrar fenómenos atmosféricos habituales y relacionarlos con su vida cotidiana.']],
+ sb:[['A','Observación y experimentación del entorno físico y natural',['Exploración sensorial','Interés y curiosidad durante la exploración','Características elementales de objetos y materiales','Inicio de relaciones de orden, correspondencia, clasificación y comparación','Sensaciones de los elementos del entorno próximo','Nociones espaciales básicas respecto al cuerpo y los objetos','Cuantificadores básicos contextualizados','Necesidades de los seres vivos','Procesos y cambios perceptibles en el entorno','Elementos naturales: observación y experimentación']],['B','Curiosidad, pensamiento científico y razonamiento lógico',['Conexiones entre lo conocido y lo nuevo','Observación y experimentación con intencionalidad','Inicio en la planificación y la toma de decisiones','Inicio del sentido espacial y numérico','Observación y curiosidad ante lo que nos rodea']],['C','Valoración, respeto y cuidado del entorno',['Elementos y fenómenos naturales del entorno','Efecto de las acciones propias sobre el medio','Cuidado del entorno y de los seres vivos']]],
+ va:{n:"Descobriment i exploració de l'entorn",
+ ce:["Identificar característiques, propietats i atributs de materials, objectes, fenòmens i éssers vius mitjançant l'exploració sensorial.","Indagar de manera senzilla sobre objectes, éssers vius i fenòmens de l'entorn amb habilitats elementals de lògica matemàtica, ciència i tecnologia.","Identificar i actuar sobre accions quotidianes que afecten la sostenibilitat, tenint cura del medi i del benestar de les persones."],
+ cr:["Observar i manipular amb curiositat materials i objectes de l'entorn.","Establir relacions senzilles entre objectes i materials segons les seues qualitats i atributs.","Usar els quantificadors bàsics més significatius en jocs i experiències quotidianes.","Localitzar espais habituals i aplicar nocions espacials bàsiques respecte al propi cos i als objectes.","Mostrar interés per activitats en contacte amb la natura i amb elements naturals.","Identificar característiques bàsiques d'elements i éssers vius de l'entorn natural, amb respecte.","Proposar accions per a resoldre problemes, tasques i reptes senzills.","Identificar i anomenar fenòmens atmosfèrics habituals i relacionar-los amb la seua vida quotidiana."],
+ sb:[["Observació i experimentació de l'entorn físic i natural",["Exploració sensorial","Interés i curiositat durant l'exploració","Característiques elementals d'objectes i materials","Inici de relacions d'ordre, correspondència, classificació i comparació","Sensacions dels elements de l'entorn pròxim","Nocions espacials bàsiques respecte al cos i als objectes","Quantificadors bàsics contextualitzats","Necessitats dels éssers vius","Processos i canvis perceptibles en l'entorn","Elements naturals: observació i experimentació"]],["Curiositat, pensament científic i raonament lògic",["Connexions entre allò conegut i allò nou","Observació i experimentació amb intencionalitat","Inici en la planificació i la presa de decisions","Inici del sentit espacial i numèric","Observació i curiositat davant del que ens envolta"]],["Valoració, respecte i cura de l'entorn",["Elements i fenòmens naturals de l'entorn","Efecte de les accions pròpies sobre el medi","Cura de l'entorn i dels éssers vius"]]]}},
+{id:'III',n:'Comunicación y representación de la realidad',
+ ce:['Explorar y usar materiales, técnicas, instrumentos y códigos de los distintos lenguajes en situaciones cotidianas.','Comprender mensajes y representaciones sencillas de la vida diaria en varios lenguajes.','Expresar sentimientos, ideas y pensamientos con distintos lenguajes, de forma personal y creativa.','Interactuar en situaciones cotidianas en las dos lenguas oficiales y valorar esa riqueza.','Mostrar interés por participar en situaciones orales en las que se usa una lengua extranjera.','Identificar, valorar y participar en las manifestaciones culturales de la escuela y del entorno, respetando la diversidad.'],
+ cr:[['3.1','Explorar las posibilidades expresivas y comunicativas de los lenguajes y expresarse libremente.'],['3.2','Establecer y reforzar vínculos afectivos participando con interés en interacciones cotidianas.'],['3.3','Participar en situaciones comunicativas ajustando postura, gesto y movimiento a sus intenciones.'],['3.4','Tomar la iniciativa en la interacción social y disfrutarla con actitud respetuosa.'],['3.5','Usar el lenguaje oral para expresar sentimientos, deseos y vivencias, con curiosidad por otras lenguas.'],['3.6','Participar en actividades individuales o colectivas relacionadas con manifestaciones artísticas y culturales.']],
+ sb:[['A','Descubrimiento de los lenguajes',['Objetos compartidos como mediadores simbólicos','Posibilidades sonoras de la voz, el cuerpo, los objetos e instrumentos','La imagen y el sonido en el entorno','La escucha como descubrimiento y disfrute','Canciones de cuna y juegos de regazo','Gesto y movimiento libre; desplazamientos','Materiales, colores, texturas y técnicas plásticas','Juego simbólico como medio de expresión','Interés por participar en propuestas artísticas','Primeras representaciones gráficas en varios soportes']],['B','Lenguaje verbal: posibilidades comunicativas',['Escucha y comprensión de mensajes sencillos en las dos lenguas oficiales','Sonidos, articulación; juegos de imitación y percepción auditiva','Interés por participar en interacciones orales','Expresión oral de necesidades, emociones y vivencias','Intercambio: contacto visual, escucha y espera del turno','Interés por escuchar textos leídos por otras personas','Manipulación de textos e imágenes en varios formatos','Léxico de las lenguas oficiales ligado a lo cotidiano']],['C','Patrimonio y cultura',['Celebraciones, costumbres y tradiciones del entorno','Espacios letrados y culturales como fuente de disfrute','Literatura infantil y señas de identidad de la comunidad','Convivencia con la diversidad lingüística y cultural']]],
+ va:{n:'Comunicació i representació de la realitat',
+ ce:["Explorar i usar materials, tècniques, instruments i codis dels diferents llenguatges en situacions quotidianes.","Comprendre missatges i representacions senzilles de la vida diària en diversos llenguatges.","Expressar sentiments, idees i pensaments amb diferents llenguatges, de manera personal i creativa.","Interactuar en situacions quotidianes en les dues llengües oficials i valorar aquesta riquesa.","Mostrar interés per participar en situacions orals en què s'usa una llengua estrangera.","Identificar, valorar i participar en les manifestacions culturals de l'escola i de l'entorn, respectant la diversitat."],
+ cr:["Explorar les possibilitats expressives i comunicatives dels llenguatges i expressar-se lliurement.","Establir i reforçar vincles afectius participant amb interés en interaccions quotidianes.","Participar en situacions comunicatives ajustant postura, gest i moviment a les seues intencions.","Prendre la iniciativa en la interacció social i gaudir-ne amb actitud respectuosa.","Usar el llenguatge oral per a expressar sentiments, desitjos i vivències, amb curiositat per altres llengües.","Participar en activitats individuals o col·lectives relacionades amb manifestacions artístiques i culturals."],
+ sb:[["Descobriment dels llenguatges",["Objectes compartits com a mediadors simbòlics","Possibilitats sonores de la veu, el cos, els objectes i els instruments","La imatge i el so en l'entorn","L'escolta com a descobriment i gaudi","Cançons de bressol i jocs de falda","Gest i moviment lliure; desplaçaments","Materials, colors, textures i tècniques plàstiques","Joc simbòlic com a mitjà d'expressió","Interés per participar en propostes artístiques","Primeres representacions gràfiques en diversos suports"]],["Llenguatge verbal: possibilitats comunicatives",["Escolta i comprensió de missatges senzills en les dues llengües oficials","Sons, articulació; jocs d'imitació i percepció auditiva","Interés per participar en interaccions orals","Expressió oral de necessitats, emocions i vivències","Intercanvi: contacte visual, escolta i espera del torn","Interés per escoltar textos llegits per altres persones","Manipulació de textos i imatges en diversos formats","Lèxic de les llengües oficials lligat a allò quotidià"]],["Patrimoni i cultura",["Celebracions, costums i tradicions de l'entorn","Espais lletrats i culturals com a font de gaudi","Literatura infantil i senyals d'identitat de la comunitat","Convivència amb la diversitat lingüística i cultural"]]]}}];
+
+const OPT={
+ edad:['0-1 años','1-2 años','2-3 años'],
+ centro:['Escuela infantil pública de la Generalitat','Escuela infantil municipal','Centro privado autorizado','Aula 2-3 años en un CEIP','Centro de prácticas (FCT)','Centro ficticio descrito en el contexto'],
+ lengua:['Valenciano','Castellano','Valenciano y castellano'],
+ tipoSA:['Vivencia cotidiana o rutina','Situación espontánea aprovechada','Propuesta programada por la persona educadora'],
+ cc:['Comunicación lingüística','Plurilingüe','Matemática, ciencia, tecnología e ingeniería','Digital','Personal, social y de aprender a aprender','Ciudadana','Emprendedora','Conciencia y expresión culturales'],
+ principios:['Juego como eje de la actividad','Globalización (varias áreas a la vez)','Partir de lo cercano y significativo','Respeto a los ritmos individuales','Exploración y manipulación sensorial','Libertad de movimiento','Vínculo afectivo y seguridad emocional','Rutinas como momentos educativos','Interacción entre iguales','Mediación verbal de la persona adulta','Materiales sin estereotipos de género','Uso de entornos naturales'],
+ momento:['Acogida y entrada','Higiene y cambio','Alimentación','Descanso','Juego libre','Propuesta en el aula','Patio o exterior','Despedida'],
+ espacio:['Aula de referencia','Rincón o espacio de juego','Patio o exterior','Sala de psicomotricidad','Comedor','Salida al entorno próximo'],
+ agrup:['Individual','Parejas','Pequeño grupo (3-5)','Gran grupo','Libre circulación'],
+ seg:['Ningún objeto cabe en el cilindro de piezas pequeñas (3,17 cm, norma EN 71-1)','Materiales no tóxicos, limpios e higienizados','Revisión previa de bordes, astillas y roturas','Consulta de alergias e intolerancias (si hay alimentos o materiales naturales)','Supervisión visual constante de todo el grupo','Espacio despejado, suelo y mobiliario adecuados'],
+ duaI:['Elección entre materiales o propuestas','Se respeta quién no quiere participar o se retira','Entorno afectivo y seguro; adulto disponible','Parte de intereses observados en el grupo'],
+ duaR:['Estímulos multisensoriales (vista, tacto, oído…)','Apoyos visuales o pictogramas','Modelado y demostración de la persona adulta','Gestos y palabras en las lenguas del grupo'],
+ duaA:['Varias formas de participar (mirar, tocar, moverse)','Materiales de distinto tamaño, peso y agarre','Posturas y espacios accesibles (suelo, cojines, sillas)','Tiempo flexible para cada niño o niña'],
+ famModo:['Información previa (agenda, nota, app del centro)','Aportan materiales desde casa','Participan en el aula','Continuidad de la propuesta en casa','Devolución con documentación (fotos, panel)'],
+ tecnicas:['Observación sistemática','Observación espontánea','Escucha activa','Documentación pedagógica (fotos, vídeos, producciones)','Conversación con la familia','Análisis de producciones'],
+ instr:['Registro anecdótico','Lista de control','Escala de estimación cualitativa','Diario de aula','Panel o portafolio de documentación','Registro de rutinas'],
+ transv:['Igualdad y coeducación','Educación emocional','Sostenibilidad y ODS','Plurilingüismo e interculturalidad','Salud y hábitos saludables','Convivencia y paz','Exposición a pantallas evitada o limitada'],
+ ambito:['Estatal','Comunitat Valenciana','Formación Profesional','Otras'],
+ estado:['Vigente (consolidada)','Vigente','Vigente, modificado en 2026','Nuevo','Vigente, modificado por Ley 5/2026','Derogada','Vigente, modificado']};
+const OPT_VA={
+ edad:['0-1 anys','1-2 anys','2-3 anys'],
+ centro:['Escola infantil pública de la Generalitat','Escola infantil municipal','Centre privat autoritzat','Aula de 2-3 anys en un CEIP','Centre de pràctiques (FCT)','Centre fictici descrit en el context'],
+ lengua:['Valencià','Castellà','Valencià i castellà'],
+ tipoSA:['Vivència quotidiana o rutina','Situació espontània aprofitada','Proposta programada per la persona educadora'],
+ cc:['Comunicació lingüística','Plurilingüe','Matemàtica, ciència, tecnologia i enginyeria','Digital',"Personal, social i d'aprendre a aprendre",'Ciutadana','Emprenedora','Consciència i expressió culturals'],
+ principios:["Joc com a eix de l'activitat",'Globalització (diverses àrees alhora)','Partir del que és proper i significatiu','Respecte als ritmes individuals','Exploració i manipulació sensorial','Llibertat de moviment','Vincle afectiu i seguretat emocional','Rutines com a moments educatius','Interacció entre iguals','Mediació verbal de la persona adulta','Materials sense estereotips de gènere',"Ús d'entorns naturals"],
+ momento:['Acollida i entrada','Higiene i canvi','Alimentació','Descans','Joc lliure',"Proposta a l'aula",'Pati o exterior','Comiat'],
+ espacio:['Aula de referència','Racó o espai de joc','Pati o exterior','Sala de psicomotricitat','Menjador',"Eixida a l'entorn pròxim"],
+ agrup:['Individual','Parelles','Grup xicotet (3-5)','Gran grup','Lliure circulació'],
+ seg:['Cap objecte cap en el cilindre de peces xicotetes (3,17 cm, norma EN 71-1)','Materials no tòxics, nets i higienitzats','Revisió prèvia de vores, estelles i trencaments',"Consulta d'al·lèrgies i intoleràncies (si hi ha aliments o materials naturals)",'Supervisió visual constant de tot el grup',"Espai lliure d'obstacles, sòl i mobiliari adequats"],
+ duaI:['Elecció entre materials o propostes','Es respecta qui no vol participar o es retira','Entorn afectiu i segur; persona adulta disponible',"Parteix d'interessos observats en el grup"],
+ duaR:['Estímuls multisensorials (vista, tacte, oïda…)','Suports visuals o pictogrames','Modelatge i demostració de la persona adulta','Gestos i paraules en les llengües del grup'],
+ duaA:["Diverses formes de participar (mirar, tocar, moure's)",'Materials de diferent grandària, pes i agafada','Postures i espais accessibles (sòl, coixins, cadires)','Temps flexible per a cada xiquet o xiqueta'],
+ famModo:['Informació prèvia (agenda, nota, aplicació del centre)','Aporten materials des de casa',"Participen a l'aula",'Continuïtat de la proposta a casa','Devolució amb documentació (fotos, panell)'],
+ tecnicas:['Observació sistemàtica','Observació espontània','Escolta activa','Documentació pedagògica (fotos, vídeos, produccions)','Conversa amb la família','Anàlisi de produccions'],
+ instr:['Registre anecdòtic','Llista de control',"Escala d'estimació qualitativa","Diari d'aula",'Panell o portafolis de documentació','Registre de rutines'],
+ transv:['Igualtat i coeducació','Educació emocional','Sostenibilitat i ODS','Plurilingüisme i interculturalitat','Salut i hàbits saludables','Convivència i pau','Exposició a pantalles evitada o limitada'],
+ ambito:['Estatal','Comunitat Valenciana','Formació Professional','Altres'],
+ estado:['Vigent (consolidada)','Vigent','Vigent, modificat en 2026','Nou','Vigent, modificat per la Llei 5/2026','Derogada','Vigent, modificat']};
+const TR={};for(const k in OPT)OPT[k].forEach((x,i)=>TR[x]=OPT_VA[k][i]);
+
+const NORM=[
+ {a:'Estatal',s:'Vigente (consolidada)',u:'https://www.boe.es/buscar/act.php?id=BOE-A-2006-7899',t:['Ley Orgánica 2/2006, de Educación (LOE), modificada por la LOMLOE (LO 3/2020)','Llei orgànica 2/2006, d\'educació (LOE), modificada per la LOMLOE (LO 3/2020)'],r:['Marco del sistema educativo. Arts. 12 a 15: carácter, objetivos y ordenación de la Educación Infantil, incluido el primer ciclo.',"Marc del sistema educatiu. Arts. 12 a 15: caràcter, objectius i ordenació de l'Educació Infantil, inclòs el primer cicle."]},
+ {a:'Estatal',s:'Vigente',u:'https://www.boe.es/buscar/act.php?id=BOE-A-2022-1654',t:['Real Decreto 95/2022, ordenación y enseñanzas mínimas de Educación Infantil',"Reial decret 95/2022, d'ordenació i ensenyaments mínims d'Educació Infantil"],r:['Principios pedagógicos, objetivos y áreas comunes a todo el Estado. Base del currículo valenciano.',"Principis pedagògics, objectius i àrees comuns a tot l'Estat. Base del currículum valencià."]},
+ {a:'Estatal',s:'Vigente, modificado en 2026',u:'https://www.boe.es/buscar/act.php?id=BOE-A-2010-4132',t:['Real Decreto 132/2010, requisitos mínimos de los centros','Reial decret 132/2010, de requisits mínims dels centres'],r:['Instalaciones, espacios y ratios. Lo modifica el RD 1052/2026 para incluir el primer ciclo.','Instal·lacions, espais i ràtios. El modifica el RD 1052/2026 per a incloure el primer cicle.']},
+ {a:'Estatal',s:'Nuevo',n:1,u:'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24921',t:['Real Decreto 1052/2026, de 26 de noviembre','Reial decret 1052/2026, de 26 de novembre'],r:['Modifica el RD 132/2010 y el RD 659/2023. Reduce las ratios del primer ciclo (4, 6 y 8 según el Ministerio) con aplicación progresiva desde 2027-2028. Comprueba en el texto si se cuentan por unidad o por profesional.','Modifica el RD 132/2010 i el RD 659/2023. Redueix les ràtios del primer cicle (4, 6 i 8 segons el Ministeri) amb aplicació progressiva des de 2027-2028. Comprova en el text si es compten per unitat o per professional.']},
+ {a:'Estatal',s:'Vigente',u:'https://www.boe.es/buscar/act.php?id=BOE-A-2021-9347',t:['Ley Orgánica 8/2021, de protección integral a la infancia y la adolescencia frente a la violencia (LOPIVI)',"Llei orgànica 8/2021, de protecció integral a la infància i l'adolescència enfront de la violència (LOPIVI)"],r:['Obligaciones de los centros: protocolos, coordinador o coordinadora de bienestar y protección, entornos seguros.','Obligacions dels centres: protocols, coordinador o coordinadora de benestar i protecció, entorns segurs.']},
+ {a:'Comunitat Valenciana',s:'Vigente, modificado por Ley 5/2026',u:'https://dogv.gva.es/portal/es/eli/es-vc/d/2022/07/29/100/',t:['Decreto 100/2022, ordenación y currículo de Educación Infantil',"Decret 100/2022, d'ordenació i currículum d'Educació Infantil"],r:['La norma clave de tu actividad: competencias específicas, criterios y saberes del primer ciclo (anexo II), situaciones de aprendizaje (anexo III), periodo de acogida (art. 14), espacios (art. 15), programación de aula (art. 18), evaluación (arts. 24-27).',"La norma clau de la teua activitat: competències específiques, criteris i sabers del primer cicle (annex II), situacions d'aprenentatge (annex III), període d'acollida (art. 14), espais (art. 15), programació d'aula (art. 18), avaluació (arts. 24-27)."]},
+ {a:'Comunitat Valenciana',s:'Nuevo',n:1,y:1,u:'https://dogv.gva.es/es/',t:['Ley 5/2026, de 31 de julio, de medidas fiscales y de organización de la Generalitat',"Llei 5/2026, de 31 de juliol, de mesures fiscals i d'organització de la Generalitat"],r:['Modifica los arts. 6 y 8 y el anexo II del Decreto 100/2022. Por eso conviene citar siempre la versión consolidada del decreto.',"Modifica els arts. 6 i 8 i l'annex II del Decret 100/2022. Per això convé citar sempre la versió consolidada del decret."]},
+ {a:'Comunitat Valenciana',s:'Vigente',y:1,u:'https://dogv.gva.es/es/',t:['Decreto 2/2009, requisitos mínimos de los centros del primer ciclo','Decret 2/2009, de requisits mínims dels centres del primer cicle'],r:['Instalaciones, titulación del personal y número de niños y niñas por unidad en la Comunitat Valenciana.','Instal·lacions, titulació del personal i nombre de xiquets i xiquetes per unitat a la Comunitat Valenciana.']},
+ {a:'Comunitat Valenciana',s:'Vigente',u:'https://ceice.gva.es/va/web/ordenacion-academica/normativa-general-d-inclusio',t:['Decreto 104/2018, principios de equidad e inclusión',"Decret 104/2018, de principis d'equitat i d'inclusió"],r:['Inclusión educativa, detección temprana y niveles de respuesta. Fundamenta tu apartado de atención a la diversidad.',"Inclusió educativa, detecció primerenca i nivells de resposta. Fonamenta el teu apartat d'atenció a la diversitat."]},
+ {a:'Comunitat Valenciana',s:'Vigente',y:1,u:'https://dogv.gva.es/es/',t:['Orden 20/2019, organización de la respuesta educativa para la inclusión',"Ordre 20/2019, d'organització de la resposta educativa per a la inclusió"],r:['Desarrolla el Decreto 104/2018: medidas y procedimientos concretos.','Desplega el Decret 104/2018: mesures i procediments concrets.']},
+ {a:'Comunitat Valenciana',s:'Vigente',u:'https://www.boe.es/buscar/act.php?id=BOE-A-2024-16511',t:['Ley 1/2024, de 27 de junio, de libertad educativa','Llei 1/2024, de 27 de juny, de llibertat educativa'],r:['Regula la elección de la lengua base por las familias y el uso de las lenguas cooficiales. Deroga la Llei 4/2018.',"Regula l'elecció de la llengua base per les famílies i l'ús de les llengües cooficials. Deroga la Llei 4/2018."]},
+ {a:'Comunitat Valenciana',s:'Derogada',g:1,u:'https://www.boe.es/buscar/act.php?id=BOE-A-2018-3441',t:['Llei 4/2018, de plurilingüismo','Llei 4/2018, de plurilingüisme'],r:['Aparece en muchos apuntes, pero ya no se aplica: no la cites como marco actual.',"Apareix en molts apunts, però ja no s'aplica: no la cites com a marc actual."]},
+ {a:'Comunitat Valenciana',s:'Vigente',y:1,u:'https://dogv.gva.es/es/',t:['Ley 26/2018, de derechos y garantías de la infancia y la adolescencia',"Llei 26/2018, de drets i garanties de la infància i l'adolescència"],r:['Derechos de la infancia en la Comunitat Valenciana: participación, buen trato, protección.','Drets de la infància a la Comunitat Valenciana: participació, bon tracte, protecció.']},
+ {a:'Formación Profesional',s:'Vigente, modificado',u:'https://www.boe.es/boe/dias/2007/11/24/pdfs/A48140-48177.pdf',t:['Real Decreto 1394/2007, título de Técnico Superior en Educación Infantil','Reial decret 1394/2007, títol de Tècnic Superior en Educació Infantil'],r:['Define el perfil profesional y el módulo de Didáctica de la Educación Infantil (resultados de aprendizaje). Modificado por el RD 500/2024.',"Defineix el perfil professional i el mòdul de Didàctica de l'Educació Infantil (resultats d'aprenentatge). Modificat pel RD 500/2024."]},
+ {a:'Formación Profesional',s:'Vigente',u:'https://www.boe.es/buscar/act.php?id=BOE-A-2022-5139',t:['Ley Orgánica 3/2022 y Real Decreto 659/2023, ordenación de la FP',"Llei orgànica 3/2022 i Reial decret 659/2023, d'ordenació de la FP"],r:['Nuevo sistema de FP: formación en empresa, grados, evaluación. El RD 659/2023 también lo modifica el RD 1052/2026.','Nou sistema de FP: formació en empresa, graus, avaluació. El RD 659/2023 també el modifica el RD 1052/2026.']},
+ {a:'Otras',s:'Vigente',u:'https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32011R1169',t:['Reglamento (UE) 1169/2011, información alimentaria y alérgenos',"Reglament (UE) 1169/2011, d'informació alimentària i al·lèrgens"],r:['Úsalo si tu actividad incluye alimentos (talleres sensoriales, cocina): los 14 alérgenos de declaración obligatoria.',"Usa'l si la teua activitat inclou aliments (tallers sensorials, cuina): els 14 al·lèrgens de declaració obligatòria."]}];
+
+const RUB=[
+ [['Coherencia curricular','Los objetivos, criterios y saberes elegidos encajan entre sí y con lo que hacen los niños y niñas.'],['Coherència curricular','Els objectius, criteris i sabers triats encaixen entre si i amb el que fan els xiquets i xiquetes.']],
+ [['Adecuación a 0-3 años','Duración, materiales, ratio y propuesta respetan las características evolutivas de la edad.'],['Adequació a 0-3 anys',"Durada, materials, ràtio i proposta respecten les característiques evolutives de l'edat."]],
+ [['Juego y globalización','El juego es el eje y la actividad integra más de un área.'],['Joc i globalització',"El joc és l'eix i l'activitat integra més d'una àrea."]],
+ [['Organización y seguridad','Espacio, tiempo, agrupamiento y materiales están pensados y revisados.'],['Organització i seguretat','Espai, temps, agrupament i materials estan pensats i revisats.']],
+ [['Inclusión y familias','Hay medidas DUA concretas y la familia participa de forma realista.'],['Inclusió i famílies','Hi ha mesures DUA concretes i la família participa de manera realista.']],
+ [['Evaluación','Técnicas e indicadores observables, cualitativos y vinculados a los criterios.'],['Avaluació','Tècniques i indicadors observables, qualitatius i vinculats als criteris.']],
+ [['Uso de la normativa','Cita normas vigentes, con artículo y enlace oficial, y explica para qué las usa.'],['Ús de la normativa','Cita normes vigents, amb article i enllaç oficial, i explica per a què les usa.']]];
+const LV=[['Inicial','En desarrollo','Logrado','Excelente'],['Inicial','En desenvolupament','Assolit','Excel·lent']];
+const STEPS=[['datos','Datos y contexto','Dades i context'],['just','Justificación y objetivos','Justificació i objectius'],['curr','Currículo','Currículum'],['met','Metodología','Metodologia'],['org','Organización y materiales','Organització i materials'],['des','Desarrollo','Desenvolupament'],['div','Diversidad (DUA)','Diversitat (DUA)'],['fam','Familias','Famílies'],['eva','Evaluación','Avaluació'],['norm','Normativa y transversales','Normativa i transversals']];
+const PISTAS={'0-1 años':['0-1 años: exploración sensorial con la boca y las manos, juego de regazo, cesto de los tesoros, mucha atención individual. Respeta sueño y alimentación de cada bebé.',"0-1 anys: exploració sensorial amb la boca i les mans, jocs de falda, cistell dels tresors, molta atenció individual. Respecta la son i l'alimentació de cada nadó."],'1-2 años':['1-2 años: marcha y desplazamientos, juego heurístico, meter y sacar, imitación, primeras palabras. Mucho movimiento y propuestas cortas.','1-2 anys: marxa i desplaçaments, joc heurístic, ficar i traure, imitació, primeres paraules. Molt de moviment i propostes curtes.'],'2-3 años':['2-3 años: juego simbólico, explosión del lenguaje, autonomía en rutinas (control de esfínteres, comer solo), primeras normas y conflictos entre iguales.',"2-3 anys: joc simbòlic, explosió del llenguatge, autonomia en les rutines (control d'esfínters, menjar sense ajuda), primeres normes i conflictes entre iguals."]};
+const RATIO={'0-1 años':8,'1-2 años':13,'2-3 años':20};
+const DUR={'0-1 años':10,'1-2 años':15,'2-3 años':20};
+
+const KEY='didactica03:v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const blank=()=>({id:uid(),titulo:'',autor:'',edad:'',nninos:'',neduc:'',centro:'',lengua:'',contexto:'',just:'',objetivos:'',tipoSA:'',cc:[],areas:[],ce:[],cr:[],sb:[],principios:[],metodo:'',momento:'',espacio:'',agrup:'',duracion:'',materiales:'',seg:[],inicio:'',desarrollo:'',cierre:'',rol:'',duaI:[],duaR:[],duaA:[],medidas:'',famModo:[],familia:'',tecnicas:[],instr:'',indicadores:'',refs:[{norma:'',art:'',url:'',uso:''}],transv:[],reflexion:'',rub:{}});
+const SAMPLE_TX={
+ es:{titulo:'Juego heurístico: latas, cadenas y tapones',autor:'Ejemplo',contexto:'Aula de 1-2 años de una escuela infantil municipal de un barrio urbano. Grupo de 10 niños y niñas, la mayoría con marcha autónoma; dos acaban de incorporarse tras el periodo de acogida.',just:'Entre los 12 y los 24 meses los niños y niñas sienten una gran necesidad de explorar qué pueden hacer con los objetos: meter, sacar, llenar, vaciar, apilar. El juego heurístico (Elinor Goldschmied) ofrece materiales no estructurados y cotidianos que responden a esa curiosidad sin que el adulto dirija el juego. Favorece la concentración, la autonomía y las primeras relaciones lógico-matemáticas, y encaja con el principio de juego y experimentación del art. 6 del Decreto 100/2022.',objetivos:'Explorar libremente objetos de distintos materiales, tamaños y sonidos.\nDescubrir relaciones de continente-contenido metiendo y sacando objetos.\nMantener la atención en una acción elegida por iniciativa propia.\nColaborar en la recogida clasificando los objetos en sus bolsas.',metodo:'El adulto prepara el espacio y se sienta en una silla en un lateral: observa, no interviene salvo por seguridad o conflicto. No se proponen consignas: cada niño o niña decide qué hacer con los objetos.',materiales:'Unas 15 latas metálicas sin bordes cortantes, 10 cadenas de distintos grosores, 30 tapones grandes de rosca, rulos de pelo, piñas, bolsas de tela para guardar cada tipo de objeto.',inicio:'Con el aula despejada, la educadora distribuye los montones de objetos por el suelo antes de que entre el grupo. Recibe a los niños y niñas con una canción breve y les deja entrar sin explicar nada.',desarrollo:'Exploración libre durante unos 20 minutos. La educadora observa y registra: qué objetos eligen, qué combinaciones hacen, cuánto tiempo mantienen la atención. Si un niño o niña se bloquea, acerca algún objeto sin dirigir.',cierre:'Recogida cantando: la educadora sostiene la bolsa de cada material y nombra el objeto («ara les cadenes», «ahora las latas»). Los niños y niñas colaboran metiendo objetos en la bolsa correcta.',rol:'Preparar el espacio, observar en silencio, garantizar la seguridad y acompañar con la mirada. Verbaliza solo en la recogida.',medidas:'Para la niña con poca movilidad se acercan los montones a su zona y se ofrece un cojín de apoyo. Los niños y niñas recién incorporados pueden tener cerca su objeto de transición.',familia:'Se pide a las familias que aporten tapones grandes y latas limpias. Al final de la semana se cuelga un panel con fotografías y comentarios de la observación.',indicadores:'Observa si manipula con curiosidad distintos objetos.\nObserva si relaciona objetos según su tamaño o material.\nObserva si usa expresiones como «más» o «otro».',refs:[{norma:'Decreto 100/2022, del Consell',art:'Art. 6 y anexo II',url:'https://dogv.gva.es/portal/es/eli/es-vc/d/2022/07/29/100/',uso:'Principios pedagógicos y criterios del primer ciclo.'},{norma:'Real Decreto 95/2022',art:'Art. 6',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2022-1654',uso:'Principios pedagógicos estatales: juego y experimentación.'}],reflexion:'Reutilizar materiales cotidianos reduce el consumo y conecta con el ODS 12.'},
+ va:{titulo:'Joc heurístic: llandes, cadenes i taps',autor:'Exemple',contexto:"Aula d'1-2 anys d'una escola infantil municipal d'un barri urbà. Grup de 10 xiquets i xiquetes, la majoria amb marxa autònoma; dos acaben d'incorporar-se després del període d'acollida.",just:"Entre els 12 i els 24 mesos els xiquets i xiquetes senten una gran necessitat d'explorar què poden fer amb els objectes: ficar, traure, omplir, buidar, apilar. El joc heurístic (Elinor Goldschmied) ofereix materials no estructurats i quotidians que responen a aquesta curiositat sense que la persona adulta dirigisca el joc. Afavoreix la concentració, l'autonomia i les primeres relacions lògicomatemàtiques, i encaixa amb el principi de joc i experimentació de l'art. 6 del Decret 100/2022.",objetivos:"Explorar lliurement objectes de diferents materials, grandàries i sons.\nDescobrir relacions de continent-contingut ficant i traient objectes.\nMantindre l'atenció en una acció triada per iniciativa pròpia.\nCol·laborar en la recollida classificant els objectes en les seues bosses.",metodo:"La persona educadora prepara l'espai i se seu en una cadira en un lateral: observa i no intervé tret que siga per seguretat o conflicte. No es donen consignes: cada xiquet o xiqueta decideix què fa amb els objectes.",materiales:"Unes 15 llandes metàl·liques sense vores tallants, 10 cadenes de diferents gruixos, 30 taps grans de rosca, rul·los de cabell, pinyes, bosses de tela per a guardar cada tipus d'objecte.",inicio:"Amb l'aula lliure d'obstacles, l'educadora distribueix els munts d'objectes pel sòl abans que entre el grup. Rep els xiquets i xiquetes amb una cançó breu i els deixa entrar sense explicar res.",desarrollo:"Exploració lliure durant uns 20 minuts. L'educadora observa i registra: quins objectes trien, quines combinacions fan, quant de temps mantenen l'atenció. Si un xiquet o xiqueta es bloqueja, li acosta algun objecte sense dirigir.",cierre:"Recollida cantant: l'educadora sosté la bossa de cada material i anomena l'objecte («ara les cadenes», «ahora las latas»). Els xiquets i xiquetes col·laboren ficant els objectes en la bossa correcta.",rol:"Preparar l'espai, observar en silenci, garantir la seguretat i acompanyar amb la mirada. Verbalitza només en la recollida.",medidas:"Per a la xiqueta amb poca mobilitat s'acosten els munts a la seua zona i s'ofereix un coixí de suport. Els xiquets i xiquetes acabats d'incorporar poden tindre a prop el seu objecte de transició.",familia:"Es demana a les famílies que aporten taps grans i llandes netes. Al final de la setmana es penja un panell amb fotografies i comentaris de l'observació.",indicadores:"Observa si manipula amb curiositat diferents objectes.\nObserva si relaciona objectes segons la grandària o el material.\nObserva si usa expressions com «més» o «un altre».",refs:[{norma:'Decret 100/2022, del Consell',art:'Art. 6 i annex II',url:'https://dogv.gva.es/portal/va/eli/es-vc/d/2022/07/29/100/',uso:'Principis pedagògics i criteris del primer cicle.'},{norma:'Reial decret 95/2022',art:'Art. 6',url:'https://www.boe.es/buscar/act.php?id=BOE-A-2022-1654',uso:'Principis pedagògics estatals: joc i experimentació.'}],reflexion:"Reutilitzar materials quotidians redueix el consum i connecta amb l'ODS 12."}};
+const sample=lg=>Object.assign(blank(),{ex:true,edad:'1-2 años',nninos:'10',neduc:'1',centro:'Escuela infantil municipal',lengua:'Valenciano y castellano',tipoSA:'Propuesta programada por la persona educadora',cc:['Matemática, ciencia, tecnología e ingeniería','Personal, social y de aprender a aprender'],areas:['I','II'],ce:['I.1','II.1','II.2'],cr:['1.3','2.1','2.2','2.3'],sb:['I.A.2','I.A.4','II.A.1','II.A.3','II.A.4','II.B.4'],principios:['Juego como eje de la actividad','Exploración y manipulación sensorial','Respeto a los ritmos individuales','Libertad de movimiento','Globalización (varias áreas a la vez)'],momento:'Propuesta en el aula',espacio:'Aula de referencia',agrup:'Pequeño grupo (3-5)',duracion:'30',seg:['Ningún objeto cabe en el cilindro de piezas pequeñas (3,17 cm, norma EN 71-1)','Materiales no tóxicos, limpios e higienizados','Revisión previa de bordes, astillas y roturas','Supervisión visual constante de todo el grupo'],duaI:['Elección entre materiales o propuestas','Se respeta quién no quiere participar o se retira'],duaR:['Estímulos multisensoriales (vista, tacto, oído…)','Gestos y palabras en las lenguas del grupo'],duaA:['Varias formas de participar (mirar, tocar, moverse)','Materiales de distinto tamaño, peso y agarre'],famModo:['Aportan materiales desde casa','Devolución con documentación (fotos, panel)'],tecnicas:['Observación sistemática','Documentación pedagógica (fotos, vídeos, producciones)'],instr:'Registro anecdótico',transv:['Sostenibilidad y ODS','Exposición a pantallas evitada o limitada'],rub:{0:2,1:2}},JSON.parse(JSON.stringify(SAMPLE_TX[lg])));
+
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+const hot=window.claude?.hot?.data;
+if(hot&&hot.acts)S=hot;
+const navVa=/^(ca|va)/i.test(navigator.language||'');
+if(!S||!Array.isArray(S.acts)||!S.acts.length){const lg=navVa?'va':'es';const a=sample(lg);S={acts:[a],cur:a.id,step:0,lang:lg}}
+if(!S.lang)S.lang='es';
+S.acts.forEach(a=>{if(a.autor==='Ejemplo'&&a.ex===undefined)a.ex=true});
+const A=()=>S.acts.find(a=>a.id===S.cur)||S.acts[0];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+const VA=()=>S.lang==='va';
+const L=(e,v)=>VA()?v:e;
+const tr=x=>VA()?(TR[x]||x):x;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)};
+const ask=(txt,fn)=>{$('#mText').textContent=txt;$('#mNo').textContent=L('Cancelar','Cancel·la');$('#mYes').textContent=L('Sí, continuar','Sí, continua');$('#modal').classList.add('on');$('#mYes').onclick=()=>{$('#modal').classList.remove('on');fn()};$('#mNo').onclick=()=>$('#modal').classList.remove('on');$('#mYes').focus()};
+
+const arN=ar=>VA()?ar.va.n:ar.n;
+const ceRaw=(ar,i)=>VA()?ar.va.ce[i]:ar.ce[i];
+const crRaw=(ar,i)=>VA()?ar.va.cr[i]:ar.cr[i][1];
+const sbBlk=(ar,i)=>VA()?ar.va.sb[i]:[ar.sb[i][1],ar.sb[i][2]];
+const ceTxt=id=>{const[a,n]=id.split('.');const ar=AREAS.find(x=>x.id===a);return ar?`${L('Área','Àrea')} ${a}, CE${n}. ${ceRaw(ar,n-1)}`:id};
+const crTxt=id=>{for(const ar of AREAS){const i=ar.cr.findIndex(c=>c[0]===id);if(i>=0)return id+' '+crRaw(ar,i)}return id};
+const sbTxt=id=>{const[a,b,n]=id.split('.');const ar=AREAS.find(x=>x.id===a);const bi=ar?ar.sb.findIndex(x=>x[0]===b):-1;return bi>=0?`${L('Área','Àrea')} ${a}, ${b}${n}. ${sbBlk(ar,bi)[1][n-1]}`:id};
+const crArea=c=>['I','II','III'][c[0]-1];
+
+const fld=(...x)=>`<div>${fld0(...x)}</div>`;
+const fld0=(k,lab,type,hint,opts)=>{const a=A(),v=a[k];const h=hint?`<p class="hint">${hint}</p>`:'';
+ if(type==='ta')return`<label class="f" for="f_${k}">${lab}</label>${h}<textarea id="f_${k}" data-k="${k}">${esc(v)}</textarea>`;
+ if(type==='sel')return`<label class="f" for="f_${k}">${lab}</label>${h}<select id="f_${k}" data-k="${k}"><option value="">${L('Elige…','Tria…')}</option>${opts.map(o=>`<option value="${esc(o)}"${o===v?' selected':''}>${esc(tr(o))}</option>`).join('')}</select>`;
+ if(type==='chk')return`${lab?`<div class="fl">${lab}</div>`:''}${h}<div class="checks">${opts.map(o=>{const val=Array.isArray(o)?o[0]:o,tx=Array.isArray(o)?o[1]:tr(o);return`<label><input type="checkbox" data-a="${k}" value="${esc(val)}"${(v||[]).includes(val)?' checked':''}><span>${esc(tx)}</span></label>`}).join('')}</div>`;
+ return`<label class="f" for="f_${k}">${lab}</label>${h}<input id="f_${k}" data-k="${k}" type="${type==='num'?'number':'text'}"${type==='num'?' min="0" inputmode="numeric"':''} value="${esc(v)}">`};
+
+const FORMS={
+ datos:()=>`<h2>1. ${L('Datos y contexto','Dades i context')}</h2>${fld('titulo',L('Título de la actividad',"Títol de l'activitat"),'txt',L('Breve y descriptivo: qué harán los niños y niñas.','Breu i descriptiu: què faran els xiquets i xiquetes.'))}${fld('autor',L('Tu nombre','El teu nom'),'txt')}<div class="row2">${fld('edad',L('Tramo de edad',"Tram d'edat"),'sel','',OPT.edad)}${fld('nninos',L('Niños y niñas','Xiquets i xiquetes'),'num')}${fld('neduc',L('Personas educadoras','Persones educadores'),'num')}</div><div class="row2">${fld('centro',L('Tipo de centro','Tipus de centre'),'sel','',OPT.centro)}${fld('lengua',L('Lengua de la actividad',"Llengua de l'activitat"),'sel','',OPT.lengua)}</div>${fld('contexto',L('Contexto del grupo y del centro','Context del grup i del centre'),'ta',L('Características del grupo, incorporaciones recientes, necesidades conocidas, entorno.','Característiques del grup, incorporacions recents, necessitats conegudes, entorn.'))}${A().edad?`<div class="tip"><strong>${L('Pistas para la edad.',"Pistes per a l'edat.")}</strong> ${esc(PISTAS[A().edad][VA()?1:0])}</div>`:''}`,
+ just:()=>`<h2>2. ${L('Justificación y objetivos','Justificació i objectius')}</h2>${fld('just',L('Justificación','Justificació'),'ta',L('¿Por qué esta actividad, para esta edad y este grupo? Apóyate en el desarrollo evolutivo y en el currículo.',"Per què aquesta activitat, per a aquesta edat i aquest grup? Recolza't en el desenvolupament evolutiu i en el currículum."))}${fld('objetivos',L('Objetivos didácticos (uno por línea)','Objectius didàctics (un per línia)'),'ta',L('Empieza cada uno con un verbo en infinitivo: explorar, descubrir, expresar…','Comença cadascun amb un verb en infinitiu: explorar, descobrir, expressar…'))}${fld('tipoSA',L('Tipo de situación (Decreto 100/2022, anexo III)','Tipus de situació (Decret 100/2022, annex III)'),'sel','',OPT.tipoSA)}${fld('cc',L('Competencias clave a las que contribuye','Competències clau a les quals contribueix'),'chk','',OPT.cc)}`,
+ curr:()=>{const a=A();let h=`<h2>3. ${L('Vinculación curricular','Vinculació curricular')}</h2><p class="hint">${L('Decreto 100/2022, anexo II, primer ciclo. Los criterios y saberes del primer ciclo son orientativos (art. 24). Textos resumidos.','Decret 100/2022, annex II, primer cicle. Els criteris i sabers del primer cicle són orientatius (art. 24). Textos resumits i traduïts per a aquesta eina.')}</p>${fld('areas',L('Áreas implicadas','Àrees implicades'),'chk',L('Una situación de aprendizaje debería integrar varias áreas (anexo III).',"Una situació d'aprenentatge hauria d'integrar diverses àrees (annex III)."),AREAS.map(x=>[x.id,`${L('Área','Àrea')} ${x.id}. ${arN(x)}`]))}<div class="cur">`;
+  for(const ar of AREAS.filter(x=>a.areas.includes(x.id))){h+=`<h3 style="margin-top:20px">${L('Área','Àrea')} ${ar.id}. ${esc(arN(ar))}</h3>`;
+   h+=fld('ce',L('Competencias específicas','Competències específiques'),'chk','',ar.ce.map((t,i)=>[`${ar.id}.${i+1}`,`CE${i+1}. ${ceRaw(ar,i)}`]));
+   h+=fld('cr',L('Criterios de evaluación (primer ciclo)',"Criteris d'avaluació (primer cicle)"),'chk','',ar.cr.map((c,i)=>[c[0],`${c[0]} ${crRaw(ar,i)}`]));
+   ar.sb.forEach((b,bi)=>{const bl=sbBlk(ar,bi);h+=`<div class="grp">${L('Saberes básicos','Sabers bàsics')} · ${L('Bloque','Bloc')} ${b[0]}. ${esc(bl[0])}</div>`+fld('sb','','chk','',bl[1].map((t,i)=>[`${ar.id}.${b[0]}.${i+1}`,`${b[0]}${i+1}. ${t}`]))})}
+  return h+'</div>'},
+ met:()=>`<h2>4. ${L('Metodología','Metodologia')}</h2>${fld('principios',L('Principios metodológicos que aplicas','Principis metodològics que apliques'),'chk',L('Decreto 100/2022, art. 6 y anexo III. Elige los que de verdad se ven en tu actividad.','Decret 100/2022, art. 6 i annex III. Tria els que de veritat es veuen en la teua activitat.'),OPT.principios)}${fld('metodo',L('Explica cómo se aplican','Explica com s\'apliquen'),'ta',L('Concreta: qué hace el adulto, qué deciden los niños y niñas, cómo se respeta su ritmo.','Concreta: què fa la persona adulta, què decideixen els xiquets i xiquetes, com es respecta el seu ritme.'))}`,
+ org:()=>`<h2>5. ${L('Organización y materiales','Organització i materials')}</h2><div class="row2">${fld('espacio',L('Espacio','Espai'),'sel','',OPT.espacio)}${fld('momento',L('Momento de la jornada','Moment de la jornada'),'sel','',OPT.momento)}</div><div class="row2">${fld('agrup',L('Agrupamiento','Agrupament'),'sel','',OPT.agrup)}${fld('duracion',L('Duración (minutos)','Durada (minuts)'),'num')}</div>${fld('materiales',L('Materiales y recursos','Materials i recursos'),'ta',L('Cantidad, tamaño y tipo. Prefiere materiales naturales, cotidianos y no estereotipados (art. 15).','Quantitat, grandària i tipus. Prefereix materials naturals, quotidians i no estereotipats (art. 15).'))}${fld('seg',L('Revisión de seguridad','Revisió de seguretat'),'chk','',OPT.seg)}`,
+ des:()=>`<h2>6. ${L('Desarrollo de la actividad',"Desenvolupament de l'activitat")}</h2>${fld('inicio',L('Inicio: acogida y motivación','Inici: acollida i motivació'),'ta',L('Cómo se prepara el espacio y cómo se invita a participar.',"Com es prepara l'espai i com es convida a participar."))}${fld('desarrollo',L('Desarrollo','Desenvolupament'),'ta',L('Qué ocurre, paso a paso. Prevé variaciones si el grupo responde de otra forma.','Què passa, pas a pas. Preveu variacions si el grup respon d\'una altra manera.'))}${fld('cierre',L('Cierre','Tancament'),'ta',L('Cómo termina: recogida, verbalización, transición a la rutina siguiente.','Com acaba: recollida, verbalització, transició a la rutina següent.'))}${fld('rol',L('Papel de la persona educadora','Paper de la persona educadora'),'ta',L('Observar, acompañar, verbalizar, garantizar la seguridad…','Observar, acompanyar, verbalitzar, garantir la seguretat…'))}`,
+ div:()=>`<h2>7. ${L('Atención a la diversidad (DUA)','Atenció a la diversitat (DUA)')}</h2><p class="hint">${L('Decreto 104/2018 y Decreto 100/2022, art. 21. Diseño Universal para el Aprendizaje: elige al menos una pauta de cada principio.',"Decret 104/2018 i Decret 100/2022, art. 21. Disseny Universal per a l'Aprenentatge: tria almenys una pauta de cada principi.")}</p>${fld('duaI',L('Implicación (el porqué)','Implicació (el perquè)'),'chk','',OPT.duaI)}${fld('duaR',L('Representación (el qué)','Representació (el què)'),'chk','',OPT.duaR)}${fld('duaA',L('Acción y expresión (el cómo)','Acció i expressió (el com)'),'chk','',OPT.duaA)}${fld('medidas',L('Medidas concretas para tu grupo','Mesures concretes per al teu grup'),'ta',L('Ajustes para niños o niñas concretos del contexto: movilidad, lengua, incorporación reciente…','Ajustos per a xiquets o xiquetes concrets del context: mobilitat, llengua, incorporació recent…'))}`,
+ fam:()=>`<h2>8. ${L('Participación de las familias','Participació de les famílies')}</h2><p class="hint">${L('Decreto 100/2022, arts. 23 y 30. En el primer ciclo la colaboración con las familias es especialmente importante.','Decret 100/2022, arts. 23 i 30. En el primer cicle la col·laboració amb les famílies és especialment important.')}</p>${fld('famModo',L('Formas de participación','Formes de participació'),'chk','',OPT.famModo)}${fld('familia',L('Describe cómo participan','Descriu com participen'),'ta')}`,
+ eva:()=>`<h2>9. ${L('Evaluación','Avaluació')}</h2><p class="hint">${L('Global, continua, cualitativa y formativa, sin calificaciones (arts. 24-26). La observación y la documentación pedagógica son las herramientas básicas.',"Global, contínua, qualitativa i formativa, sense qualificacions (arts. 24-26). L'observació i la documentació pedagògica són les eines bàsiques.")}</p>${fld('tecnicas',L('Técnicas','Tècniques'),'chk','',OPT.tecnicas)}${fld('instr',L('Instrumento principal de registro','Instrument principal de registre'),'sel','',OPT.instr)}${fld('indicadores',L('Indicadores observables (uno por línea)','Indicadors observables (un per línia)'),'ta',L('Deben derivar de los criterios elegidos en el apartado 3.',"Han de derivar dels criteris triats en l'apartat 3."))}<button id="bGen" class="ghost" style="margin-top:8px">${L('Proponer indicadores a partir de mis criterios','Proposa indicadors a partir dels meus criteris')}</button><p class="hint" style="margin-top:14px">${L('Evalúa también tu práctica: ¿funcionó el espacio, el tiempo, tu papel? Puedes añadirlo en la reflexión del apartado 10.',"Avalua també la teua pràctica: va funcionar l'espai, el temps, el teu paper? Pots afegir-ho en la reflexió de l'apartat 10.")}</p>`,
+ norm:()=>{const a=A();return`<h2>10. ${L('Normativa y transversales','Normativa i transversals')}</h2><p class="hint">${L('Cita al menos dos normas vigentes con artículo y enlace a la fuente oficial (BOE, DOGV, Conselleria). Consulta la pestaña Normativa.',"Cita almenys dues normes vigents amb article i enllaç a la font oficial (BOE, DOGV, Conselleria). Consulta la pestanya Normativa.")}</p>${a.refs.map((r,i)=>`<div class="ref"><div class="row2"><div><label class="f" for="r${i}n" style="margin-top:4px">Norma</label><input id="r${i}n" data-r="${i}" data-rk="norma" value="${esc(r.norma)}" placeholder="${L('Decreto 100/2022','Decret 100/2022')}"></div><div><label class="f" for="r${i}a" style="margin-top:4px">${L('Artículo o anexo','Article o annex')}</label><input id="r${i}a" data-r="${i}" data-rk="art" value="${esc(r.art)}" placeholder="Art. 14"></div></div><label class="f" for="r${i}u">${L('Enlace oficial','Enllaç oficial')}</label><input id="r${i}u" data-r="${i}" data-rk="url" value="${esc(r.url)}" placeholder="https://www.boe.es/…"><label class="f" for="r${i}s">${L('Para qué la usas','Per a què la uses')}</label><input id="r${i}s" data-r="${i}" data-rk="uso" value="${esc(r.uso)}"><button class="ghost" data-del="${i}" style="margin-top:8px">${L('Quitar','Lleva')}</button></div>`).join('')}<button id="bAddRef" class="ghost" style="margin-top:10px">${L('Añadir norma','Afig una norma')}</button>${fld('transv',L('Elementos transversales','Elements transversals'),'chk','',OPT.transv)}${fld('reflexion',L('Reflexión final','Reflexió final'),'ta',L('¿Qué has aprendido al diseñarla? ¿Qué cambiarías tras ponerla en práctica?',"Què has après en dissenyar-la? Què canviaries després de posar-la en pràctica?"))}<div class="nav2" style="justify-content:flex-start"><button id="bBak" class="ghost">${L('Copia de seguridad','Còpia de seguretat')}</button><button id="bImp" class="ghost">${L('Recuperar copia','Recupera la còpia')}</button></div>`}};
+
+const isInf=l=>{const w=(l.trim().split(/\s+/)[0]||'').split(/[-'’]/)[0];return/(ar|er|ir|re)(se|lo|la|los|las|le)?$/i.test(w)};
+const official=u=>/^https:\/\/([\w-]+\.)*(boe\.es|gva\.es|gob\.es|europa\.eu)(\/|$)/i.test(u.trim());
+function check(a,k){const e=[],w=[],ok=[];const N=t=>(t||'').trim().length;
+ if(k==='datos'){if(!N(a.titulo))e.push(L('Falta el título.','Falta el títol.'));if(!a.edad)e.push(L('Elige el tramo de edad.',"Tria el tram d'edat."));if(N(a.contexto)<60)e.push(L('Describe el contexto del grupo (al menos un par de frases).','Descriu el context del grup (almenys un parell de frases).'));
+  const n=+a.nninos,ed=+a.neduc||1;if(a.edad&&n){const m=RATIO[a.edad];if(n>m)e.push(L(`Con ${a.edad} el máximo en la Comunitat Valenciana es de ${m} niños y niñas por unidad (Decreto 2/2009). Revisa el grupo.`,`Amb ${tr(a.edad)} el màxim a la Comunitat Valenciana és de ${m} xiquets i xiquetes per unitat (Decret 2/2009). Revisa el grup.`));else ok.push(L(`Ratio dentro del máximo actual (${m} por unidad).`,`Ràtio dins del màxim actual (${m} per unitat).`));if(n/ed>[4,6,8][OPT.edad.indexOf(a.edad)])w.push(L('El RD 1052/2026 rebajará las ratios del primer ciclo a partir de 2027-2028 (4, 6 y 8). Coméntalo en tu justificación si lo ves relevante.','El RD 1052/2026 rebaixarà les ràtios del primer cicle a partir de 2027-2028 (4, 6 i 8). Comenta-ho en la justificació si ho veus rellevant.'))}if(!n)e.push(L('Indica cuántos niños y niñas participan.','Indica quants xiquets i xiquetes participen.'))}
+ if(k==='just'){if(N(a.just)<200)e.push(L('La justificación es breve: explica por qué esta actividad para esta edad (mín. unas 4 líneas).','La justificació és breu: explica per què aquesta activitat per a aquesta edat (mín. unes 4 línies).'));const ob=(a.objetivos||'').split('\n').filter(x=>x.trim());if(ob.length<2)e.push(L('Escribe al menos dos objetivos didácticos.','Escriu almenys dos objectius didàctics.'));const bad=ob.filter(x=>!isInf(x));if(bad.length)w.push(L('Revisa que empiecen por infinitivo: ','Revisa que comencen per infinitiu: ')+`«${bad[0].trim().slice(0,40)}…»`);if(!a.tipoSA)e.push(L('Indica el tipo de situación.','Indica el tipus de situació.'));if(!a.cc.length)w.push(L('Señala a qué competencias clave contribuye.','Assenyala a quines competències clau contribueix.'))}
+ if(k==='curr'){if(!a.areas.length)e.push(L('Elige al menos un área.','Tria almenys una àrea.'));if(a.areas.length===1)w.push(L('Solo un área: en Infantil se trabaja de forma globalizada. ¿Qué otra área se ve en tu actividad?','Només una àrea: en Infantil es treballa de manera globalitzada. Quina altra àrea es veu en la teua activitat?'));const inA=id=>a.areas.includes(id.split('.')[0]);if(!a.ce.filter(inA).length)e.push(L('Selecciona al menos una competencia específica.','Selecciona almenys una competència específica.'));const crA=a.cr.filter(c=>a.areas.includes(crArea(c)));if(!crA.length)e.push(L('Selecciona al menos un criterio de evaluación.',"Selecciona almenys un criteri d'avaluació."));if(a.sb.filter(inA).length<2)e.push(L('Selecciona al menos dos saberes básicos.','Selecciona almenys dos sabers bàsics.'));if(crA.length>6)w.push(L('Muchos criterios para una sola actividad: quédate con los que realmente vas a observar.',"Molts criteris per a una sola activitat: queda't amb els que realment observaràs."))}
+ if(k==='met'){if(a.principios.length<3)e.push(L('Marca al menos tres principios metodológicos.','Marca almenys tres principis metodològics.'));if(N(a.metodo)<80)e.push(L('Explica cómo aplicas esos principios.','Explica com apliques aquests principis.'));if(!a.principios.includes(OPT.principios[0]))w.push(L('En el primer ciclo el juego es la base metodológica (art. 6). ¿Por qué no está marcado?','En el primer cicle el joc és la base metodològica (art. 6). Per què no està marcat?'))}
+ if(k==='org'){if(!a.espacio)e.push(L('Indica el espacio.',"Indica l'espai."));if(!a.momento)e.push(L('Indica el momento de la jornada.','Indica el moment de la jornada.'));if(!a.agrup)e.push(L('Indica el agrupamiento.',"Indica l'agrupament."));const d=+a.duracion;if(!d)e.push(L('Indica la duración en minutos.','Indica la durada en minuts.'));else if(a.edad&&d>DUR[a.edad]*2)w.push(L(`${d} minutos es mucho tiempo para una propuesta dirigida con ${a.edad}: asegúrate de que es juego autónomo y de que cada niño o niña puede retirarse.`,`${d} minuts és molt de temps per a una proposta dirigida amb ${tr(a.edad)}: assegura't que és joc autònom i que cada xiquet o xiqueta es pot retirar.`));if(N(a.materiales)<20)e.push(L('Describe los materiales.','Descriu els materials.'));const fal=OPT.seg.filter((s,i)=>i!==3&&!a.seg.includes(s));if(fal.length)e.push(L('Revisión de seguridad incompleta: ','Revisió de seguretat incompleta: ')+tr(fal[0]).split('(')[0].trim()+'.');if(/comida|aliment|fruta|fruita|harina|farina|pasta|legumbre|llegum|arroz|arròs|galleta|galeta|yogur|iogurt|menjar/i.test(a.materiales)&&!a.seg.includes(OPT.seg[3]))e.push(L('Hay alimentos en los materiales: consulta alergias e intolerancias (Reglamento UE 1169/2011).',"Hi ha aliments entre els materials: consulta al·lèrgies i intoleràncies (Reglament UE 1169/2011)."));if(/pantalla|tablet|tauleta|vídeo|video|móvil|mòbil|televis/i.test(a.materiales))w.push(L('En 0-3 se recomienda evitar la exposición a pantallas (Decreto 100/2022, área III).',"En 0-3 es recomana evitar l'exposició a pantalles (Decret 100/2022, àrea III)."))}
+ if(k==='des'){if(N(a.inicio)<40)e.push(L('Desarrolla el inicio.',"Desenvolupa l'inici."));if(N(a.desarrollo)<80)e.push(L('Desarrolla la parte central.','Desenvolupa la part central.'));if(N(a.cierre)<40)e.push(L('Desarrolla el cierre.','Desenvolupa el tancament.'));if(N(a.rol)<30)e.push(L('Describe el papel de la persona educadora.','Descriu el paper de la persona educadora.'))}
+ if(k==='div'){if(!a.duaI.length||!a.duaR.length||!a.duaA.length)e.push(L('Elige al menos una pauta de cada principio DUA.','Tria almenys una pauta de cada principi DUA.'));if(N(a.medidas)<40)e.push(L('Concreta medidas para tu grupo.','Concreta mesures per al teu grup.'))}
+ if(k==='fam'){if(!a.famModo.length)e.push(L('Marca al menos una forma de participación.','Marca almenys una forma de participació.'));if(N(a.familia)<40)e.push(L('Describe cómo participan las familias.','Descriu com participen les famílies.'))}
+ if(k==='eva'){if(!a.tecnicas.length)e.push(L('Elige al menos una técnica.','Tria almenys una tècnica.'));if(!a.instr)e.push(L('Elige el instrumento.',"Tria l'instrument."));const ind=(a.indicadores||'').split('\n').filter(x=>x.trim());if(ind.length<2)e.push(L('Escribe al menos dos indicadores.','Escriu almenys dos indicadors.'));if(/\b(nota|notas|notes|calificaci|qualificaci|suspend|susp[eé]s|aprob|aprovat|puntuaci|examen|sobresaliente)/i.test(a.indicadores))e.push(L('En Educación Infantil la evaluación es cualitativa: sin notas ni calificaciones (art. 25).',"En Educació Infantil l'avaluació és qualitativa: sense notes ni qualificacions (art. 25)."))}
+ if(k==='norm'){const rs=a.refs.filter(r=>N(r.norma));if(rs.length<2)e.push(L('Cita al menos dos normas.','Cita almenys dues normes.'));rs.forEach(r=>{if(!N(r.art))w.push(L(`Añade el artículo o anexo de «${r.norma}».`,`Afig l'article o l'annex de «${r.norma}».`));if(!r.url)e.push(L(`Falta el enlace de «${r.norma}».`,`Falta l'enllaç de «${r.norma}».`));else if(!official(r.url))w.push(L(`«${r.norma}»: el enlace no es de una fuente oficial (BOE, DOGV, gva.es).`,`«${r.norma}»: l'enllaç no és d'una font oficial (BOE, DOGV, gva.es).`));if(/4\/2018/.test(r.norma)&&/plurili|llei|ley/i.test(r.norma))e.push(L('La Llei 4/2018 de plurilingüismo está derogada por la Ley 1/2024.','La Llei 4/2018 de plurilingüisme està derogada per la Llei 1/2024.'));if(/37\/2008|38\/2008/.test(r.norma))e.push(L('Los Decretos 37/2008 y 38/2008 están derogados por el Decreto 100/2022.','Els decrets 37/2008 i 38/2008 estan derogats pel Decret 100/2022.'))});if(!a.transv.length)e.push(L('Marca al menos un elemento transversal.','Marca almenys un element transversal.'));if(N(a.reflexion)<40)w.push(L('Añade una reflexión final.','Afig una reflexió final.'))}
+ return{e,w,ok}}
+const touched=(a,k)=>{const m={datos:['titulo','edad','contexto'],just:['just','objetivos'],curr:['areas'],met:['principios','metodo'],org:['materiales','duracion','seg'],des:['inicio','desarrollo'],div:['duaI','medidas'],fam:['familia','famModo'],eva:['tecnicas','indicadores'],norm:['transv','reflexion']};return m[k].some(f=>Array.isArray(a[f])?a[f].length:(a[f]||'').trim())||(k==='norm'&&a.refs.some(r=>r.norma))};
+const status=a=>STEPS.map(s=>check(a,s[0]).e.length?(touched(a,s[0])?'half':''):'done');
+const stepName=i=>STEPS[i][VA()?2:1];
+
+function drawTower(st){const s=$('#tower');const n=st.filter(x=>x==='done').length;const cols=['var(--tom)','var(--teal)','#3f6bd8','#f08a24'];const rows=[4,3,2,1];let i=0,h='';const W=44,H=36;
+ h+=`<rect x="10" y="150" width="200" height="8" rx="4" fill="var(--sunink)" opacity=".25"/>`;
+ rows.forEach((c,r)=>{const x0=110-c*W/2;for(let j=0;j<c;j++){const x=x0+j*W,y=150-(r+1)*H,d=st[i]==='done',f=cols[i%4];
+  h+=d?`<g><rect x="${x+1}" y="${y+1}" width="${W-2}" height="${H-2}" rx="6" fill="${f}"/><rect x="${x+1}" y="${y+1}" width="${W-2}" height="8" rx="4" fill="#fff" opacity=".28"/><text x="${x+W/2}" y="${y+H/2+6}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="700" font-size="17" fill="#fff">${i+1}</text></g>`:`<rect x="${x+2}" y="${y+2}" width="${W-4}" height="${H-4}" rx="6" fill="none" stroke="var(--sunink)" stroke-width="2" stroke-dasharray="5 4" opacity=".55"/><text x="${x+W/2}" y="${y+H/2+6}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-size="15" fill="var(--sunink)" opacity=".6">${i+1}</text>`;i++}});
+ s.innerHTML=h;$('#progTxt').textContent=L(`${n} de 10 apartados completos`,`${n} de 10 apartats complets`)}
+
+function steps(){const st=status(A());$('#steps').innerHTML=STEPS.map((s,i)=>`<button role="tab" data-s="${i}"${i===S.step?' aria-current="step" aria-selected="true"':' aria-selected="false"'}><span class="dot ${st[i]}"></span>${i+1}. ${stepName(i)}</button>`).join('');drawTower(st)}
+function msgs(){const c=check(A(),STEPS[S.step][0]);$('#msgs').innerHTML=c.e.map(x=>`<div class="msg err">${esc(x)}</div>`).join('')+c.w.map(x=>`<div class="msg warn">${esc(x)}</div>`).join('')+(c.e.length?'':`<div class="msg ok">${L('Apartado completo.','Apartat complet.')}${c.ok.length?' '+esc(c.ok.join(' ')):''}</div>`)}
+function form(){$('#form').innerHTML=FORMS[STEPS[S.step][0]]();$('#bPrev').disabled=S.step===0;$('#bNext').textContent=S.step===9?L('Ir a autoevaluación →',"Ves a l'autoavaluació →"):L('Siguiente →','Següent →')}
+function acts(){$('#actSel').innerHTML=S.acts.map(a=>`<option value="${a.id}"${a.id===S.cur?' selected':''}>${esc(a.titulo||L('Actividad sin título','Activitat sense títol'))}</option>`).join('');$('#sampleNote').style.display=A().ex?'':'none'}
+
+const li=arr=>arr.length?`<ul>${arr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p class="empty">${L('Pendiente','Pendent')}</p>`;
+const par=t=>(t||'').trim()?t.split('\n').filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join(''):`<p class="empty">${L('Pendiente','Pendent')}</p>`;
+const lines=t=>(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const B=(es,va)=>`<strong>${L(es,va)}</strong>`;
+function docHTML(a,withRub){const inA=id=>a.areas.includes(id.split('.')[0]);const j=x=>esc(x.map(tr).join(', ')||'—');const one=x=>esc(x?tr(x):'—');
+ let h=`<h2>${esc(a.titulo||L('Actividad sin título','Activitat sense títol'))}</h2><p class="meta">${esc(a.autor||'Autor/a')} · ${one(a.edad)} · ${esc(a.nninos||'?')} ${L('niños y niñas','xiquets i xiquetes')}, ${esc(a.neduc||'?')} educador/a · ${one(a.centro)} · ${one(a.lengua)}</p>`;
+ h+=`<h4>1. ${L('Contexto','Context')}</h4>${par(a.contexto)}<h4>2. ${L('Justificación','Justificació')}</h4>${par(a.just)}<p>${B('Tipo de situación:','Tipus de situació:')} ${one(a.tipoSA)}</p><p>${B('Objetivos didácticos','Objectius didàctics')}</p>${li(lines(a.objetivos))}<p>${B('Competencias clave:','Competències clau:')} ${j(a.cc)}</p>`;
+ h+=`<h4>3. ${L('Vinculación curricular (Decreto 100/2022, primer ciclo)','Vinculació curricular (Decret 100/2022, primer cicle)')}</h4><p>${B('Áreas:','Àrees:')} ${esc(AREAS.filter(x=>a.areas.includes(x.id)).map(x=>x.id+'. '+arN(x)).join(' · ')||'—')}</p><p>${B('Competencias específicas','Competències específiques')}</p>${li(a.ce.filter(inA).map(ceTxt))}<p>${B('Criterios de evaluación',"Criteris d'avaluació")}</p>${li(a.cr.filter(c=>a.areas.includes(crArea(c))).map(crTxt))}<p>${B('Saberes básicos','Sabers bàsics')}</p>${li(a.sb.filter(inA).map(sbTxt))}`;
+ h+=`<h4>4. ${L('Metodología','Metodologia')}</h4>${li(a.principios.map(tr))}${par(a.metodo)}<h4>5. ${L('Organización','Organització')}</h4><p>${B('Espacio:','Espai:')} ${one(a.espacio)} · ${B('Momento:','Moment:')} ${one(a.momento)} · ${B('Agrupamiento:','Agrupament:')} ${one(a.agrup)} · ${B('Duración:','Durada:')} ${esc(a.duracion?a.duracion+' min':'—')}</p><p>${B('Materiales','Materials')}</p>${par(a.materiales)}<p>${B('Seguridad revisada','Seguretat revisada')}</p>${li(a.seg.map(tr))}`;
+ h+=`<h4>6. ${L('Desarrollo','Desenvolupament')}</h4><p>${B('Inicio','Inici')}</p>${par(a.inicio)}<p>${B('Desarrollo','Desenvolupament')}</p>${par(a.desarrollo)}<p>${B('Cierre','Tancament')}</p>${par(a.cierre)}<p>${B('Papel de la persona educadora','Paper de la persona educadora')}</p>${par(a.rol)}`;
+ h+=`<h4>7. ${L('Atención a la diversidad (DUA)','Atenció a la diversitat (DUA)')}</h4><p>${B('Implicación:','Implicació:')} ${esc(a.duaI.map(tr).join('; ')||'—')}</p><p>${B('Representación:','Representació:')} ${esc(a.duaR.map(tr).join('; ')||'—')}</p><p>${B('Acción y expresión:','Acció i expressió:')} ${esc(a.duaA.map(tr).join('; ')||'—')}</p>${par(a.medidas)}`;
+ h+=`<h4>8. ${L('Familias','Famílies')}</h4>${li(a.famModo.map(tr))}${par(a.familia)}<h4>9. ${L('Evaluación','Avaluació')}</h4><p>${B('Técnicas:','Tècniques:')} ${j(a.tecnicas)} · ${B('Instrumento:','Instrument:')} ${one(a.instr)}</p><p>${B('Indicadores','Indicadors')}</p>${li(lines(a.indicadores))}`;
+ const rs=a.refs.filter(r=>r.norma.trim());
+ h+=`<h4>10. Normativa</h4>${rs.length?`<ul>${rs.map(r=>`<li><strong>${esc(r.norma)}</strong>${r.art?', '+esc(r.art):''}. ${esc(r.uso)} ${/^https:\/\//.test(r.url)?`<a href="${esc(r.url)}">${esc(r.url)}</a>`:esc(r.url)}</li>`).join('')}</ul>`:`<p class="empty">${L('Pendiente','Pendent')}</p>`}<p>${B('Elementos transversales:','Elements transversals:')} ${j(a.transv)}</p><p>${B('Reflexión final','Reflexió final')}</p>${par(a.reflexion)}`;
+ if(withRub)h+=`<h4>${L('Autoevaluación','Autoavaluació')}</h4><ul>${RUB.map((r,i)=>`<li>${esc(r[VA()?1:0][0])}: ${a.rub[i]!=null?LV[VA()?1:0][a.rub[i]]:L('sin valorar','sense valorar')}</li>`).join('')}</ul>`;
+ return h}
+
+function langUI(){document.documentElement.lang=VA()?'ca':'es';document.title=L('Diseña tu actividad 0-3','Dissenya la teua activitat 0-3');$('#lgEs').setAttribute('aria-pressed',!VA());$('#lgVa').setAttribute('aria-pressed',VA());$('#nq').placeholder=L('Buscar: ratios, inclusión, lengua…','Cerca: ràtios, inclusió, llengua…');const f=$('#nf').value;$('#nf').innerHTML=`<option value="">${L('Todos los ámbitos','Tots els àmbits')}</option>`+OPT.ambito.map(x=>`<option value="${esc(x)}"${x===f?' selected':''}>${esc(tr(x))}</option>`).join('');$('#bDoc').textContent=DL===false?L('Copiar documento','Copia el document'):L('Descargar Word','Descarrega Word')}
+function applyMode(){const m=['light','dark'].includes(S.mode)?S.mode:'auto';if(m==='auto')delete document.documentElement.dataset.mode;else document.documentElement.dataset.mode=m;document.querySelectorAll('#modeSel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.md===m))}
+$('#modeSel').addEventListener('click',ev=>{const b=ev.target.closest('button[data-md]');if(!b)return;S.mode=b.dataset.md;applyMode();save();toast(b.dataset.md==='auto'?L('Tema automático: sigue al sistema','Tema automàtic: segueix el sistema'):b.dataset.md==='dark'?L('Modo oscuro','Mode fosc'):L('Modo claro','Mode clar'))});
+function refresh(){steps();msgs();$('#doc').innerHTML=docHTML(A(),false);save()}
+function all(){acts();form();refresh()}
+
+$('#form').addEventListener('input',ev=>{const t=ev.target,a=A();if(t.dataset.k){a[t.dataset.k]=t.value;a.ex=false;if(t.dataset.k==='titulo')acts();if(t.dataset.k==='edad')form();refresh()}else if(t.dataset.r){a.refs[+t.dataset.r][t.dataset.rk]=t.value;a.ex=false;refresh()}});
+$('#form').addEventListener('change',ev=>{const t=ev.target,a=A();if(t.dataset.a){const k=t.dataset.a;const arr=new Set(a[k]);t.checked?arr.add(t.value):arr.delete(t.value);a[k]=[...arr];a.ex=false;if(k==='areas')form();refresh()}});
+$('#form').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;const a=A();
+ if(t.id==='bAddRef'){a.refs.push({norma:'',art:'',url:'',uso:''});form();refresh()}
+ if(t.dataset.del!=null){a.refs.splice(+t.dataset.del,1);if(!a.refs.length)a.refs.push({norma:'',art:'',url:'',uso:''});form();refresh()}
+ if(t.id==='bGen'){const cr=a.cr.filter(c=>a.areas.includes(crArea(c)));if(!cr.length){toast(L('Primero elige criterios en el apartado 3',"Primer tria criteris en l'apartat 3"));return}const ind=cr.map(id=>{const tx=crTxt(id).replace(/^\S+\s/,'').replace(/\.$/,'');return L('¿Consigue ','Aconsegueix ')+tx.charAt(0).toLowerCase()+tx.slice(1)+`? (${id})`});a.indicadores=[...lines(a.indicadores),...ind].join('\n');a.ex=false;form();refresh();toast(L('Indicadores añadidos: revísalos y concrétalos','Indicadors afegits: revisa\'ls i concreta\'ls'))}
+ if(t.id==='bBak')backup();if(t.id==='bImp')$('#fileIn').click()});
+$('#steps').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;S.step=+b.dataset.s;form();refresh()});
+$('#bPrev').onclick=()=>{if(S.step>0){S.step--;form();refresh();$('#form').scrollIntoView({block:'nearest'})}};
+$('#bNext').onclick=()=>{if(S.step<9){S.step++;form();refresh();$('#steps').scrollIntoView({block:'nearest'})}else location.hash='autoevaluacion'};
+$('#actSel').onchange=e=>{S.cur=e.target.value;S.step=0;all()};
+$('#bNew').onclick=()=>{const a=blank();S.acts.push(a);S.cur=a.id;S.step=0;all();toast(L('Nueva actividad creada','Nova activitat creada'))};
+$('#bDup').onclick=()=>{const a=JSON.parse(JSON.stringify(A()));a.id=uid();a.titulo=(a.titulo||L('Actividad','Activitat'))+L(' (copia)',' (còpia)');if(a.ex){a.autor='';a.ex=false}S.acts.push(a);S.cur=a.id;all();toast(L('Copia creada','Còpia creada'))};
+$('#bDel').onclick=()=>ask(L(`¿Eliminar «${A().titulo||'Actividad sin título'}»? Se borrará de este navegador.`,`Vols eliminar «${A().titulo||'Activitat sense títol'}»? S'esborrarà d'aquest navegador.`),()=>{S.acts=S.acts.filter(a=>a.id!==S.cur);if(!S.acts.length)S.acts.push(blank());S.cur=S.acts[0].id;S.step=0;all();toast(L('Actividad eliminada','Activitat eliminada'))});
+document.querySelector('.lang').addEventListener('click',ev=>{const b=ev.target.closest('button[data-lg]');if(!b||b.dataset.lg===S.lang)return;S.lang=b.dataset.lg;S.acts=S.acts.map(a=>{if(!a.ex)return a;const n=sample(S.lang);n.id=a.id;n.rub=a.rub;return n});langUI();route()});
+
+const plain=a=>{const d=document.createElement('div');d.innerHTML=docHTML(a,true).replace(/<\/(p|h2|h4|li)>/g,'</$1>\n').replace(/<li>/g,'<li>• ').replace(/<h4>/g,'<h4>\n');return d.textContent.replace(/\n{3,}/g,'\n\n').trim()};
+const copyDoc=async()=>{try{await navigator.clipboard.writeText(plain(A()));toast(L('Texto copiado: pégalo en tu documento','Text copiat: apega\'l en el teu document'))}catch(e){toast(L('No se pudo copiar en este navegador',"No s'ha pogut copiar en aquest navegador"))}};
+$('#bCopy').onclick=copyDoc;
+let DL=null;
+const fname=a=>(a.titulo||'actividad').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase().slice(0,50)||'actividad';
+const wordHTML=(body,title)=>`<html lang="${VA()?'ca':'es'}"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.4}h2{font-size:18pt;color:#1d1a2f}h4{font-size:13pt;color:#0f7a80;border-bottom:1px solid #ccc;margin-top:16pt}.meta{color:#555}.empty{color:#999;font-style:italic}</style></head><body>${body}<p class="meta">${L('Generado con «Diseña tu actividad 0-3». Currículo: Decreto 100/2022 (CV).','Generat amb «Dissenya la teua activitat 0-3». Currículum: Decret 100/2022 (CV).')}</p></body></html>`;
+const saveWord=async(body,title,file)=>{if(!DL){try{const d=document.createElement('div');d.innerHTML=body.replace(/<\/(p|h2|h4|li)>/g,'</$1>\n');await navigator.clipboard.writeText(d.textContent.replace(/\n{3,}/g,'\n\n').trim());toast(L('Descarga no disponible: texto copiado','Descàrrega no disponible: text copiat'))}catch(e){toast(L('No se pudo copiar en este navegador',"No s'ha pogut copiar en aquest navegador"))}return}try{await DL.save({filename:file,data:new Blob(['﻿'+wordHTML(body,title)],{type:'application/msword'})});toast(L('Documento descargado','Document descarregat'))}catch(e){toast(L('Descarga cancelada','Descàrrega cancel·lada'))}};
+$('#bDoc').onclick=()=>{const a=A();if(!DL){copyDoc();return}saveWord(docHTML(a,true),a.titulo,fname(a)+'.doc')};
+async function backup(){const txt=JSON.stringify({app:'didactica03',v:1,acts:S.acts},null,1);if(DL){try{await DL.save({filename:'actividades-0-3.json',data:new Blob([txt],{type:'application/json'})});toast(L('Copia descargada','Còpia descarregada'));return}catch(e){}}try{await navigator.clipboard.writeText(txt);toast(L('Copia guardada en el portapapeles','Còpia guardada en el porta-retalls'))}catch(e){toast(L('No se pudo guardar la copia',"No s'ha pogut guardar la còpia"))}}
+$('#fileIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());const list=(d.acts||[]).filter(x=>x&&typeof x==='object');if(!list.length)throw 0;for(const x of list){const a=Object.assign(blank(),x);a.id=uid();a.ex=false;S.acts.push(a);S.cur=a.id}S.step=0;all();toast(L(`${list.length} actividad(es) recuperada(s)`,`${list.length} activitat(s) recuperada(es)`))}catch(err){toast(L('El archivo no es una copia válida',"El fitxer no és una còpia vàlida"))}e.target.value=''};
+
+function norm(){const q=($('#nq').value||'').toLowerCase(),f=$('#nf').value,k=VA()?1:0;$('#normList').innerHTML=NORM.filter(n=>(!f||n.a===f)&&(!q||(n.t[k]+n.r[k]+tr(n.s)).toLowerCase().includes(q))).map(n=>`<div class="norm"><div><span class="tag">${esc(tr(n.a))}</span><span class="tag ${n.n?'new':''} ${n.g?'gone':''}">${esc(tr(n.s))}</span>${n.y?`<span class="tag you">${L('Búscala tú','Busca-la tu')}</span>`:''}</div><h3>${esc(n.t[k])}</h3><p style="margin:0">${esc(n.r[k])}</p><p style="margin:auto 0 0"><a href="${esc(n.u)}">${n.y?L('Ir al buscador del DOGV','Ves al cercador del DOGV'):L('Abrir texto oficial','Obri el text oficial')}</a>${n.g?'':` · <button class="ghost" data-cite="${esc(n.t[k])}" data-url="${n.y?'':esc(n.u)}" style="min-height:36px;padding:4px 10px;font-size:14px">${L('Citar en mi actividad','Cita-la en la meua activitat')}</button>`}</p></div>`).join('')||`<p>${L('No hay resultados.','No hi ha resultats.')}</p>`}
+$('#nq').oninput=norm;$('#nf').onchange=norm;
+$('#normList').addEventListener('click',ev=>{const b=ev.target.closest('button[data-cite]');if(!b)return;const a=A();const r={norma:b.dataset.cite.split(',')[0],art:'',url:b.dataset.url,uso:''};const i=a.refs.findIndex(x=>!x.norma.trim());if(i>=0)a.refs[i]=r;else a.refs.push(r);a.ex=false;S.step=9;save();toast(L('Añadida al apartado 10: completa artículo y uso',"Afegida a l'apartat 10: completa l'article i l'ús")+(r.url?'':L(' y busca el enlace oficial'," i busca l'enllaç oficial")))});
+
+function auto(){const a=A(),k=VA()?1:0;const st=status(a);const n=st.filter(x=>x==='done').length;$('#autoScore').textContent=`${n}/10`;
+ $('#autoList').innerHTML=STEPS.map((s,i)=>{const c=check(a,s[0]);return c.e.length?`<div class="msg err"><strong>${i+1}. ${stepName(i)}:</strong> ${esc(c.e[0])}${c.e.length>1?L(` (y ${c.e.length-1} más)`,` (i ${c.e.length-1} més)`):''}</div>`:c.w.length?`<div class="msg warn"><strong>${i+1}. ${stepName(i)}:</strong> ${esc(c.w[0])}</div>`:`<div class="msg ok"><strong>${i+1}. ${stepName(i)}</strong> ${L('completo','complet')}</div>`}).join('');
+ $('#rub').innerHTML=`<thead><tr><th>${L('Criterio','Criteri')}</th>${LV[k].map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${RUB.map((r,i)=>`<tr><td><strong>${esc(r[k][0])}</strong><br><span class="hint">${esc(r[k][1])}</span></td>${LV[k].map((l,j)=>`<td class="pick${a.rub[i]===j?' sel':''}" data-i="${i}" data-j="${j}" tabindex="0" role="button" aria-pressed="${a.rub[i]===j}">${esc(l)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+ const v=Object.values(a.rub);$('#rubScore').textContent=v.length?L(`${v.length}/7 valorados`,`${v.length}/7 valorats`):L('Sin valorar','Sense valorar');
+ const low=RUB.filter((r,i)=>a.rub[i]!=null&&a.rub[i]<2).map(r=>r[k][0]);$('#rubTips').innerHTML=low.length?`<div class="msg warn">${L('Para mejorar: ','Per a millorar: ')}${esc(low.join(', '))}. ${L('Vuelve a esos apartados antes de entregar.','Torna a aquests apartats abans de lliurar.')}</div>`:(v.length===7?`<div class="msg ok">${L('Rúbrica completa. Descarga el documento y entrégalo en Aules.',"Rúbrica completa. Descarrega el document i lliura'l a Aules.")}</div>`:'')}
+const pick=ev=>{const c=ev.target.closest('td.pick');if(!c)return;const a=A();a.rub[c.dataset.i]=+c.dataset.j;save();auto()};
+$('#rub').addEventListener('click',pick);$('#rub').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
+
+const EJ=window.EJEMPLOS||[],INF=window.INFOGRAFIAS||[],FIC=window.FICHAS||{},TESTS=window.TESTS||{},VID=(window.VIDEOS||[]).filter(v=>/^[\w-]{11}$/.test(v.yt)).map((v,i)=>({...v,k:'v'+i})),VTH=window.VTHUMBS||{};
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let animOn=!RM.matches;
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>{for(const e of es){const s=e.target;if(!s.pauseAnimations)continue;(e.isIntersecting&&animOn)?s.unpauseAnimations():s.pauseAnimations()}},{rootMargin:'100px'}):null;
+const watch=root=>root.querySelectorAll('svg').forEach(s=>{if(!animOn&&s.pauseAnimations)s.pauseAnimations();io?.observe(s)});
+const AGES=['0-1 años','1-2 años','2-3 años'];
+function infView(){if(!INF.length){$('#inf').innerHTML=`<p>${L('Las infografías no se han cargado.',"Les infografies no s'han carregat.")}</p>`;$('#infSel').innerHTML='';return}const k=VA()?'va':'es';let i=INF.findIndex(x=>x.id===S.inf);if(i<0)i=0;
+ $('#infSel').innerHTML=INF.map((g,j)=>`<button role="tab" data-g="${j}" aria-pressed="${j===i}" aria-selected="${j===i}">${j+1}. ${esc(g[k].t)}</button>`).join('');
+ const g=INF[i];$('#inf').innerHTML=`<div class="inffig">${g.svg}</div><div><h3>${esc(g[k].t)}</h3><p style="margin:0">${esc(g[k].d)}</p></div>`;watch($('#inf'))}
+function exCard(ex){const k=VA()?'va':'es',d=ex[k];const ai=AGES.indexOf(ex.edad);
+ const cur=[...ex.ce.map(ceTxt),...ex.cr.map(crTxt),...ex.sb.map(sbTxt)];
+ return`<article class="ex"><div class="exfig">${ex.svg}</div><div class="exb"><div><span class="tag age${ai}">${esc(tr(ex.edad))}</span><span class="tag">${esc(ex.dur)} min</span><span class="tag">${esc(tr(ex.espacio))}</span>${S.tests?.[ex.id]?`<span class="tag done">Test ${S.tests[ex.id].best}/5</span>`:''}</div><h3>${esc(d.t)}</h3><p style="margin:0">${esc(d.r)}</p><p class="anim">${L('En la animación: ',"En l'animació: ")}${esc(d.anim)}</p>
+ <details><summary>${L('Ver la actividad completa',"Veure l'activitat completa")}</summary>
+ <h4>${L('Objetivos','Objectius')}</h4><ul>${d.obj.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <h4>${L('Materiales','Materials')}</h4><p>${esc(d.mat)}</p>
+ <h4>${L('Inicio','Inici')}</h4><p>${esc(d.pasos[0])}</p><h4>${L('Desarrollo','Desenvolupament')}</h4><p>${esc(d.pasos[1])}</p><h4>${L('Cierre','Tancament')}</h4><p>${esc(d.pasos[2])}</p>
+ <h4>${L('Papel de la persona educadora','Paper de la persona educadora')}</h4><p>${esc(d.rol)}</p>
+ <h4>${L('Seguridad','Seguretat')}</h4><p class="warnbox">${esc(d.seg)}</p>
+ <h4>${L('Evaluación: indicadores','Avaluació: indicadors')}</h4><ul>${d.eval.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p>${esc(tr(ex.instr))} · ${esc(ex.tecnicas.map(tr).join(', '))}</p>
+ <h4>${L('Familias','Famílies')}</h4><p>${esc(d.fam)}</p>
+ <h4>${L('Variación y DUA','Variació i DUA')}</h4><p>${esc(d.var)}</p>
+ <h4>${L('Currículo (Decreto 100/2022)','Currículum (Decret 100/2022)')}</h4><ul>${cur.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <h4>${L('Principios metodológicos','Principis metodològics')}</h4><p>${esc(ex.principios.map(tr).join(' · '))}</p>
+ </details><div class="exbtns"><button class="pri" data-ficha="${esc(ex.id)}">${L('Ver ficha completa','Veure la fitxa completa')}</button>${TESTS[ex.id]?`<button class="ghost" data-test="${esc(ex.id)}">${L('Test · 5 preguntas','Test · 5 preguntes')}</button>`:''}<button class="ghost" data-use="${esc(ex.id)}">${L('Usar como base','Usa-la com a base')}</button>${VID.some(v=>v.act===ex.id)?`<button class="ghost" data-vids="${esc(ex.id)}">${L('Vídeos','Vídeos')} (${VID.filter(v=>v.act===ex.id).length})</button>`:''}</div></div></article>`}
+function exView(){infView();const age=S.exAge||'',area=S.exArea||'';
+ $('#ageChips').innerHTML=[['',L('Todas las edades','Totes les edats')],...AGES.map(a=>[a,tr(a)])].map(([v,t])=>`<button data-age="${v}" aria-pressed="${v===age}">${esc(t)}</button>`).join('');
+ $('#exArea').innerHTML=`<option value="">${L('Todas las áreas','Totes les àrees')}</option>`+AREAS.map(a=>`<option value="${a.id}"${a.id===area?' selected':''}>${L('Área','Àrea')} ${a.id}. ${esc(arN(a))}</option>`).join('');
+ $('#bAnim').textContent=animOn?L('Pausar animaciones','Pausa les animacions'):L('Reanudar animaciones','Reprén les animacions');$('#bAll').textContent=L('Descargar estas fichas (Word)','Descarrega aquestes fitxes (Word)');
+ const list=EJ.filter(e=>(!age||e.edad===age)&&(!area||e.areas.includes(area)));
+ $('#exGrid').innerHTML=list.length?AGES.filter(a=>list.some(e=>e.edad===a)).map(a=>`<h3 style="grid-column:1/-1;margin-top:8px">${esc(tr(a))}</h3>`+list.filter(e=>e.edad===a).map(exCard).join('')).join(''):`<p>${EJ.length?L('No hay ejemplos con estos filtros.','No hi ha exemples amb aquests filtres.'):L('Los ejemplos no se han cargado.',"Els exemples no s'han carregat.")}</p>`;
+ watch($('#exGrid'))}
+$('#infSel').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;S.inf=INF[+b.dataset.g].id;save();infView()});
+$('#ageChips').addEventListener('click',e=>{const b=e.target.closest('button[data-age]');if(!b)return;S.exAge=b.dataset.age;save();exView()});
+$('#exArea').onchange=e=>{S.exArea=e.target.value;save();exView()};
+$('#bAnim').onclick=()=>{animOn=!animOn;document.querySelectorAll('#v-ejemplos svg').forEach(s=>s.pauseAnimations&&(animOn?s.unpauseAnimations():s.pauseAnimations()));$('#bAnim').textContent=animOn?L('Pausar animaciones','Pausa les animacions'):L('Reanudar animaciones','Reprén les animacions')};
+$('#exGrid').addEventListener('click',e=>{const vv=e.target.closest('button[data-vids]');if(vv){goVids(vv.dataset.vids);return}const f=e.target.closest('button[data-ficha]');if(f){showFicha(f.dataset.ficha);return}const t=e.target.closest('button[data-test]');if(t){showTest(t.dataset.test);return}const b=e.target.closest('button[data-use]');if(!b)return;const ex=EJ.find(x=>x.id===b.dataset.use);if(!ex)return;const a=baseAct(ex);
+ S.acts.push(a);S.cur=a.id;S.step=0;save();location.hash='disenar';toast(L('Actividad creada desde el ejemplo: completa contexto, justificación, seguridad y normativa','Activitat creada a partir de l\'exemple: completa el context, la justificació, la seguretat i la normativa'))});
+
+function baseAct(ex){const d=ex[VA()?'va':'es'];const a=blank();Object.assign(a,{titulo:d.t,edad:ex.edad,duracion:ex.dur,espacio:ex.espacio,momento:ex.momento,agrup:ex.agrup,tipoSA:'Propuesta programada por la persona educadora',areas:[...ex.areas],ce:[...ex.ce],cr:[...ex.cr],sb:[...ex.sb],principios:[...ex.principios],tecnicas:[...ex.tecnicas],instr:ex.instr,objetivos:d.obj.join('\n'),materiales:d.mat,inicio:d.pasos[0],desarrollo:d.pasos[1],cierre:d.pasos[2],rol:d.rol,indicadores:d.eval.join('\n'),familia:d.fam,medidas:d.var});return a}
+function fichaAct(ex){const a=baseAct(ex),F=FIC[ex.id];if(!F)return a;const f=F[VA()?'va':'es'];Object.assign(a,{autor:L('Ficha modelo','Fitxa model'),nninos:F.nninos,neduc:F.neduc,centro:F.centro,lengua:F.lengua,tipoSA:F.tipoSA,cc:[...F.cc],seg:[...F.seg],duaI:[...F.duaI],duaR:[...F.duaR],duaA:[...F.duaA],famModo:[...F.famModo],transv:[...F.transv],contexto:f.contexto,just:f.just,metodo:f.metodo,reflexion:f.reflexion,refs:f.refs.map(r=>({...r}))});return a}
+let ovLast=null;
+function ovOpen(title,btns,body){ovLast=document.activeElement;$('#ovT').textContent=title;$('#ovBtns').innerHTML=btns+`<button data-ov="close">${L('Cerrar','Tanca')}</button>`;$('#ovb').innerHTML=body;$('#ov').classList.add('on');$('#ov').scrollTop=0;document.body.style.overflow='hidden';$('#ovBtns [data-ov=close]').focus()}
+function ovClose(){$('#ov').classList.remove('on');document.body.style.overflow='';if(location.hash==='#ejemplos')exView()}
+function showFicha(id){const ex=EJ.find(x=>x.id===id);if(!ex)return;const a=fichaAct(ex);const n=status(a).filter(x=>x==='done').length;
+ ovOpen(a.titulo,`<button class="pri" data-ov="dl" data-id="${esc(id)}">${L('Descargar Word','Descarrega Word')}</button>${TESTS[id]?`<button data-ov="test" data-id="${esc(id)}">${L('Hacer el test','Fes el test')}</button>`:''}<button data-ov="edit" data-id="${esc(id)}">${L('Editar una copia','Edita una còpia')}</button>${VID.some(v=>v.act===id)?`<button data-ov="vids" data-id="${esc(id)}">${L('Vídeos','Vídeos')}</button>`:''}`,
+ `<p class="okline">${L(`Ficha modelo · ${n} de 10 apartados completos`,`Fitxa model · ${n} de 10 apartats complets`)}</p><article class="doc">${docHTML(a,false)}</article>`)}
+function showTest(id){const T=TESTS[id],ex=EJ.find(x=>x.id===id);if(!T||!ex)return;const k=VA()?'va':'es';const ans={};
+ const draw=()=>{const done=Object.keys(ans).length,ok=T.filter((q,i)=>ans[i]===q.c).length;
+  $('#ovb').innerHTML=`<p class="hint" style="font-size:16px;margin-top:0">${L('Elige una respuesta en cada pregunta: verás al momento si es correcta y por qué.','Tria una resposta en cada pregunta: veuràs al moment si és correcta i per què.')}</p>`+T.map((q,i)=>{const a=ans[i];return`<div class="q"><p class="qq">${i+1}. ${esc(q[k].q)}</p>${q[k].o.map((o,j)=>`<button class="opt${a!=null&&j===q.c?' ok':''}${a===j&&j!==q.c?' no':''}" data-q="${i}" data-o="${j}"${a!=null?' disabled':''}>${'ABCD'[j]}. ${esc(o)}</button>`).join('')}${a!=null?`<p class="fb"><strong>${a===q.c?L('Correcto.','Correcte.'):L('No es correcto.','No és correcte.')}</strong> ${esc(q[k].fb)}</p>`:''}</div>`}).join('')+
+  (done===T.length?`<div class="qres"><div><div class="score" style="font-size:44px">${ok}/${T.length}</div><div>${ok===T.length?L('¡Perfecto! Dominas esta actividad.','Perfecte! Domines aquesta activitat.'):ok>=3?L('Bien. Repasa la ficha en los puntos que has fallado.','Bé. Repassa la fitxa en els punts que has fallat.'):L('Vuelve a leer la ficha completa y repite el test.','Torna a llegir la fitxa completa i repeteix el test.')}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="ghost" data-ov="retry" data-id="${esc(id)}">${L('Repetir','Repeteix')}</button><button class="ghost" data-ov="ficha" data-id="${esc(id)}">${L('Ver la ficha','Veure la fitxa')}</button></div></div>`:`<p class="hint">${done}/${T.length} ${L('respondidas','respostes')}</p>`);
+  if(done===T.length){S.tests=S.tests||{};const prev=S.tests[id];S.tests[id]={best:Math.max(ok,prev?.best||0),last:ok};save()}};
+ ovOpen('Test: '+ex[k].t,`<button data-ov="ficha" data-id="${esc(id)}">${L('Ver la ficha','Veure la fitxa')}</button>`,'');draw();
+ $('#ovb').onclick=e=>{const b=e.target.closest('button.opt');if(!b||b.disabled)return;ans[+b.dataset.q]=+b.dataset.o;draw()}}
+$('#ov').addEventListener('click',e=>{if(e.target===$('#ov')){ovClose();return}const b=e.target.closest('button[data-ov]');if(!b)return;const id=b.dataset.id,ex=EJ.find(x=>x.id===id);
+ if(b.dataset.ov==='close')ovClose();
+ if(b.dataset.ov==='dl'&&ex){const a=fichaAct(ex);saveWord(docHTML(a,false),a.titulo,'ficha-'+fname(a)+'.doc')}
+ if(b.dataset.ov==='test'||b.dataset.ov==='retry')showTest(id);
+ if(b.dataset.ov==='ficha')showFicha(id);
+ if(b.dataset.ov==='vids'){$('#ov').classList.remove('on');document.body.style.overflow='';goVids(id)}
+ if(b.dataset.ov==='edit'&&ex){const a=fichaAct(ex);a.id=uid();a.autor='';a.titulo+=L(' (mi versión)',' (la meua versió)');S.acts.push(a);S.cur=a.id;S.step=0;save();$('#ov').classList.remove('on');document.body.style.overflow='';location.hash='disenar';toast(L('Copia creada: adáptala a tu grupo','Còpia creada: adapta-la al teu grup'))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on'))ovClose()});
+$('#bAll').onclick=()=>{const age=S.exAge||'',area=S.exArea||'';const list=EJ.filter(e=>(!age||e.edad===age)&&(!area||e.areas.includes(area)));if(!list.length)return;const body=list.map((ex,i)=>(i?'<br style="page-break-before:always">':'')+docHTML(fichaAct(ex),false)).join('');saveWord(body,L('Fichas modelo 0-3','Fitxes model 0-3'),L('fichas-modelo-0-3.doc','fitxes-model-0-3.doc'))};
+
+const PLAY='<svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3S12.8.3 7.5 1.7a8.5 8.5 0 0 0-6 6C0 13 0 24 0 24s0 11 1.5 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C68 35 68 24 68 24s0-11-1.5-16.3z" fill="#e1251b"/><path d="M27 34V14l18 10z" fill="#fff"/></svg>';
+const IDI={es:['Castellano','Castellà'],ca:['Valenciano / catalán','Valencià / català'],en:['Inglés','Anglés'],fr:['Francés','Francés'],'sin palabras':['Sin palabras','Sense paraules']};
+const ytURL=id=>'https://www.youtube.com/watch?v='+id;
+let ytBlocked=false;
+function vCard(v){const d=v[VA()?'va':'es']||v.es||{};const ai=AGES.indexOf(v.edad);const idi=IDI[v.idioma];
+ return`<article class="vc"><div class="vmedia" id="vm-${v.k}" data-yt="${v.yt}">${v.emb===false?`<a class="vthumb" href="${ytURL(v.yt)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(L('Ver en YouTube: ','Veure en YouTube: ')+v.titulo)}">`:`<button class="vthumb" data-play="${v.k}" aria-label="${esc(L('Reproducir: ','Reprodueix: ')+v.titulo)}">`}${VTH[v.yt]?`<img alt="" loading="lazy" src="${VTH[v.yt]}">`:''}${PLAY}${v.dur?`<span class="vdur">${esc(v.dur)}</span>`:''}${v.emb===false?'</a>':'</button>'}</div>
+ <div class="vb"><div><span class="tag age${ai}">${esc(tr(v.edad))}</span>${idi?`<span class="tag">${esc(L(idi[0],idi[1]))}</span>`:''}${v.emb===false?`<span class="tag">${L('Solo en YouTube','Només en YouTube')}</span>`:''}</div><h4>${esc(v.titulo)}</h4><p class="vch">${esc(v.canal)}</p><p class="vd">${esc(d.d||'')}</p>
+ <div class="exbtns"><a class="yt" href="${ytURL(v.yt)}" target="_blank" rel="noopener noreferrer">${L('Abrir en YouTube','Obri en YouTube')} ↗</a></div></div></article>`}
+function vBlock(m,id){if(!m)return;m.insertAdjacentHTML('beforeend',`<div class="vblock"><p style="margin:0">${L('Este visor no permite reproducir vídeos de YouTube dentro de la página.','Aquest visor no permet reproduir vídeos de YouTube dins de la pàgina.')}</p><a href="${ytURL(id)}" target="_blank" rel="noopener noreferrer">${L('Ver el vídeo en YouTube','Veure el vídeo en YouTube')} ↗</a></div>`);m.querySelector('iframe')?.remove()}
+document.addEventListener('securitypolicyviolation',e=>{if(!/youtube/.test(e.blockedURI||''))return;ytBlocked=true;document.querySelectorAll('.vmedia iframe').forEach(f=>{const m=f.closest('.vmedia');vBlock(m,m.dataset.yt)})});
+function playVid(k){const m=document.getElementById('vm-'+k);if(!m)return;const v=VID.find(x=>x.k===k),id=v.yt;document.querySelectorAll('.vmedia iframe').forEach(f=>{const o=f.closest('.vmedia');if(o!==m){const w=VID.find(x=>x.k===o.id.slice(3));if(w)o.outerHTML=vCard(w).match(/<div class="vmedia"[\s\S]*?<\/button><\/div>/)[0]}});
+ if(ytBlocked){if(!m.querySelector('.vblock'))vBlock(m,id);return}
+ m.insertAdjacentHTML('beforeend',`<iframe class="vframe" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&hl=${VA()?'ca':'es'}" title="${esc(v?.titulo||'YouTube')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`)}
+function vidView(){const age=S.vidAge||'',act=S.vidAct||'';
+ $('#vidAge').innerHTML=[['',L('Todas las edades','Totes les edats')],...AGES.map(a=>[a,tr(a)])].map(([v,t])=>`<button data-age="${v}" aria-pressed="${v===age}">${esc(t)}</button>`).join('');
+ const acts=EJ.filter(e=>(!age||e.edad===age)&&VID.some(v=>v.act===e.id));
+ $('#vidAct').innerHTML=`<option value="">${L('Todas las actividades','Totes les activitats')}</option>`+acts.map(e=>`<option value="${esc(e.id)}"${e.id===act?' selected':''}>${esc(e[VA()?'va':'es'].t)}</option>`).join('');
+ if(act&&!acts.some(e=>e.id===act)){S.vidAct='';return vidView()}
+ let h='';for(const a of AGES){if(age&&a!==age)continue;const ex=EJ.filter(e=>e.edad===a&&(!act||e.id===act));let g='';
+  for(const e of ex){const vs=VID.filter(v=>v.act===e.id);if(!vs.length)continue;g+=`<div class="vact"><h4>${esc(e[VA()?'va':'es'].t)}</h4><button class="ghost" data-ficha="${esc(e.id)}">${L('Ver la ficha','Veure la fitxa')}</button></div>`+vs.map(vCard).join('')}
+  if(!act){const gen=VID.filter(v=>!v.act&&v.edad===a);if(gen.length)g+=`<div class="vact"><h4>${L('Vídeos generales del tramo','Vídeos generals del tram')}</h4></div>`+gen.map(vCard).join('')}
+  if(g)h+=`<h3 style="grid-column:1/-1;margin:10px 0 0">${esc(tr(a))}</h3>`+g}
+ $('#vidGrid').innerHTML=h||`<p>${VID.length?L('No hay vídeos con estos filtros.','No hi ha vídeos amb aquests filtres.'):L('Los vídeos no se han cargado.',"Els vídeos no s'han carregat.")}</p>`}
+function goVids(id){const e=EJ.find(x=>x.id===id);S.vidAct=id;S.vidAge=e?e.edad:'';save();if(location.hash==='#videos')vidView();else location.hash='videos';window.scrollTo(0,0)}
+$('#vidAge').addEventListener('click',e=>{const b=e.target.closest('button[data-age]');if(!b)return;S.vidAge=b.dataset.age;save();vidView()});
+$('#vidAct').addEventListener('change',e=>{S.vidAct=e.target.value;save();vidView()});
+$('#vidGrid').addEventListener('click',e=>{const p=e.target.closest('button[data-play]');if(p){playVid(p.dataset.play);return}const f=e.target.closest('button[data-ficha]');if(f)showFicha(f.dataset.ficha)});
+
+const VIEWS=['disenar','ejemplos','videos','normativa','autoevaluacion','docente'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'disenar';VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(v==='autoevaluacion')auto();if(v==='normativa')norm();if(v==='ejemplos')exView();if(v==='videos')vidView();if(v==='disenar')all()}
+window.addEventListener('hashchange',route);
+applyMode();langUI();acts();route();
+const dlP=window.claude?.use?.('downloads');
+if(dlP)dlP.then(d=>{DL=d||false;langUI()}).catch(()=>{DL=false;langUI()});else{DL=false;langUI()}
+}
+</script>
+</body>
+</html>

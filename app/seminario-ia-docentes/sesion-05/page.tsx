@@ -49,6 +49,8 @@ export const metadata: Metadata = {
 const P = Object.fromEntries(PROMPTS_S5.map((p) => [p.id, p]));
 const RUTA = `${RAIZ}herramientas/mi-modulo/`;
 const M = Object.fromEntries(CADENA.map((m) => [m.clave, m]));
+/** La app que se construyó en directo en la última sesión, con la idea de una voluntaria o un voluntario. */
+const DIRECTO = `${RAIZ}herramientas/disena-actividad-0-3/`;
 
 const INDICE: [string, string][] = [
   ["destino", "Lo que vas a construir"],
@@ -66,6 +68,7 @@ const INDICE: [string, string][] = [
   ["compartir", "Compartirla"],
   ["plan-b", "Plan B sin instalar"],
   ["otros-agentes", "Con Claude Code o Antigravity"],
+  ["en-directo", "La app hecha en directo"],
 ];
 
 const PANTALLAS: [string, string, keyof typeof TONO][] = [
@@ -1056,6 +1059,56 @@ export default function Sesion5() {
         </p>
         <Fuente id="geminiEstudiantes">La oferta oficial</Fuente>
       </Aviso>
+
+      {/* ═══ 15 · La app hecha en directo (Edu, 09-12-2026) ═══════════════ */}
+      <Bloque
+        id="en-directo"
+        etiqueta="Hecha en la sesión"
+        titulo="Diseña tu actividad 0-3, la app hecha en directo"
+        entradilla={
+          <>
+            En la última sesión una persona voluntaria eligió qué construir y la hicimos delante de todos, con el mismo
+            método: encargo, plan, construir y probar. El resultado es una herramienta para que el <b>alumnado del ciclo de
+            Educación Infantil</b> diseñe, paso a paso, actividades para niños y niñas de 0 a 3 años vinculadas al currículo
+            valenciano.
+          </>
+        }
+      >
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <Tarjeta titulo="Diseñar paso a paso" tono="ambar">
+            Cada apartado de la actividad, con su revisión automática y un documento que se descarga al acabar.
+          </Tarjeta>
+          <Tarjeta titulo="Modelos por edades" tono="verde">
+            Actividades de ejemplo de 0-1, 1-2 y 2-3 años con escenas animadas, fichas, tests de autoevaluación, vídeos e
+            infografías.
+          </Tarjeta>
+          <Tarjeta titulo="En castellano y en valenciano" tono="azul">
+            Con la normativa enlazada a sus fuentes oficiales, la rúbrica, una guía docente y modo claro u oscuro.
+          </Tarjeta>
+        </div>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href={`${DIRECTO}index.html`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-xl bg-rose-600 px-5 py-3 text-lg font-bold text-white transition hover:bg-rose-700 dark:bg-rose-500 dark:text-slate-950 dark:hover:bg-rose-400"
+          >
+            Abrir la app →
+          </a>
+          <a
+            href={`${DIRECTO}disena-actividad-0-3.html`}
+            download="disena-actividad-0-3.html"
+            className="rounded-xl border border-zinc-300 bg-white px-5 py-3 text-lg font-bold text-zinc-800 transition hover:border-rose-300 dark:border-white/15 dark:bg-slate-900 dark:text-zinc-100"
+          >
+            Descargarla en un solo HTML
+          </a>
+        </div>
+        <p className={`mt-5 ${cls.texto}`}>
+          El fichero descargado lleva dentro todos los ejemplos: se abre con doble clic y se puede pasar al alumnado o
+          usar en clase sin instalar nada. Lo que cada persona escribe se guarda en su navegador, no en ningún servidor. Para las fuentes y los
+          vídeos de YouTube necesita conexión; sin ella, todo lo demás funciona.
+        </p>
+      </Bloque>
 
       <ParaAmpliar ids={["BPCe65apZTw", "n7zjADLSR5Y", "y_MC9m803sc", "WXqvGKKFOHw", "Zc2siCcNeHg", "NbXf8NyFLXg", "9778n1WTGXY"]} />
 

@@ -173,11 +173,11 @@ export default function SeminarioPortada() {
             <span className={`mt-1 block ${cls.texto}`}>Para usarla en tus clases: se abre con doble clic.</span>
           </a>
           <Link
-            href={`${RAIZ}sesion-05/#en-directo`}
+            href={`${RAIZ}sesion-05/#historial`}
             className={`block rounded-2xl border p-5 transition hover:-translate-y-0.5 hover:shadow-lg ${TONO.rosa.caja}`}
           >
-            <span className={`block text-xl font-bold ${TONO.rosa.tinta}`}>Qué hace, en la sesión 5 →</span>
-            <span className={`mt-1 block ${cls.texto}`}>Lo que incluye y cómo se usa el fichero descargado.</span>
+            <span className={`block text-xl font-bold ${TONO.rosa.tinta}`}>Sus 9 prompts, en la sesión 5 →</span>
+            <span className={`mt-1 block ${cls.texto}`}>Todo lo que se le pidió, uno a uno y listo para copiar.</span>
           </Link>
         </div>
       </Bloque>

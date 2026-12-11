@@ -38,6 +38,7 @@ import {
   UnFallo,
 } from "./figuras";
 import { PROMPTS_S5 } from "./prompts";
+import { HistorialPrompts } from "./historial-prompts";
 
 export const metadata: Metadata = {
   title: "Sesión 5 · Tu plataforma del módulo con un agente de IA — Seminario de IA para docentes – Aula en la nube",
@@ -69,6 +70,7 @@ const INDICE: [string, string][] = [
   ["plan-b", "Plan B sin instalar"],
   ["otros-agentes", "Con Claude Code o Antigravity"],
   ["en-directo", "La app hecha en directo"],
+  ["historial", "Sus prompts, uno a uno"],
 ];
 
 const PANTALLAS: [string, string, keyof typeof TONO][] = [
@@ -1108,6 +1110,7 @@ export default function Sesion5() {
           usar en clase sin instalar nada. Lo que cada persona escribe se guarda en su navegador, no en ningún servidor. Para las fuentes y los
           vídeos de YouTube necesita conexión; sin ella, todo lo demás funciona.
         </p>
+        <HistorialPrompts />
       </Bloque>
 
       <ParaAmpliar ids={["BPCe65apZTw", "n7zjADLSR5Y", "y_MC9m803sc", "WXqvGKKFOHw", "Zc2siCcNeHg", "NbXf8NyFLXg", "9778n1WTGXY"]} />

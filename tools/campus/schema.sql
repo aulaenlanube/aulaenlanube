@@ -216,3 +216,54 @@ CREATE TABLE IF NOT EXISTS app_campus_permisos_video (
   CONSTRAINT fk_permiso_video_alumno FOREIGN KEY (alumno_id)
     REFERENCES app_campus_usuarios (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Valoración entre equipos (creado 14-12-2026, demo de la startup): cada alumno
+-- valora a los OTROS equipos con una rúbrica no técnica y una bolsa de puntos que
+-- tiene que gastar exacta. Pesa un 10 % en la nota del equipo (90 % la rúbrica de
+-- la demo). ronda = qué demo es (COEVAL_RONDA en campus-api/lib/coevaluacion.php).
+CREATE TABLE IF NOT EXISTS app_campus_coeval_config (
+  ronda      VARCHAR(20)  NOT NULL,
+  grupo_id   INT UNSIGNED NOT NULL,
+  abierta    TINYINT(1)   NOT NULL DEFAULT 0,
+  created_at DATETIME     NOT NULL,
+  updated_at DATETIME     NOT NULL,
+  PRIMARY KEY (ronda, grupo_id),
+  CONSTRAINT fk_coevcfg_grupo FOREIGN KEY (grupo_id)
+    REFERENCES app_campus_grupos (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS app_campus_coeval_votos (
+  ronda       VARCHAR(20)  NOT NULL,
+  alumno_id   INT UNSIGNED NOT NULL,
+  puntos      TEXT         NOT NULL,               -- JSON {equipo: {criterio: 1-5}}
+  comentarios TEXT         NOT NULL,               -- JSON {equipo: texto}; al equipo le llegan sin nombre
+  enviada     TINYINT(1)   NOT NULL DEFAULT 0,     -- 0 = borrador: no cuenta
+  created_at  DATETIME     NOT NULL,
+  updated_at  DATETIME     NOT NULL,
+  PRIMARY KEY (ronda, alumno_id),
+  CONSTRAINT fk_coevvoto_alumno FOREIGN KEY (alumno_id)
+    REFERENCES app_campus_usuarios (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Resultado por equipo. nota_clase, nota_final y detalle se congelan al publicar.
+-- reparto = JSON {alumno: nota} propuesto (suma = nota_final × miembros);
+-- aceptan = JSON [alumno]; está acordado cuando aceptan todos.
+CREATE TABLE IF NOT EXISTS app_campus_coeval_equipos (
+  ronda         VARCHAR(20)  NOT NULL,
+  equipo_id     INT UNSIGNED NOT NULL,
+  presenta      TINYINT(1)   NOT NULL DEFAULT 1,
+  nota_rubrica  DECIMAL(4,2) NULL,
+  nota_clase    DECIMAL(4,2) NULL,
+  nota_final    DECIMAL(4,2) NULL,
+  detalle       MEDIUMTEXT   NULL,                 -- JSON {votos, medias, comentarios}
+  publicada     TINYINT(1)   NOT NULL DEFAULT 0,
+  publicada_at  DATETIME     NULL,
+  reparto       TEXT         NULL,
+  reparto_v     INT          NOT NULL DEFAULT 0,
+  propuesto_por INT UNSIGNED NULL,
+  aceptan       TEXT         NULL,
+  updated_at    DATETIME     NOT NULL,
+  PRIMARY KEY (ronda, equipo_id),
+  CONSTRAINT fk_coeveq_equipo FOREIGN KEY (equipo_id)
+    REFERENCES app_campus_equipos (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

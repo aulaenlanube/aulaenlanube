@@ -17,7 +17,9 @@
 
 import Link from "@/components/Link";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { Suspense } from "react";
+import { MAX_POR_EQUIPO, PESO_CLASE, PUNTOS_POR_EQUIPO } from "@/lib/campus/coevaluacion";
+import RubricaClase from "../../_campus/RubricaClase";
+import { Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   Aviso,
@@ -55,6 +57,11 @@ function RubricasDemoInner() {
   // Suspense, Next no se queja del CSR bailout.
   const sp = useSearchParams();
   const elegida = varianteDe(sp.get("v")) ?? VARIANTES.web;
+  // El contenido se pinta al hidratar, así que el navegador no encuentra el ancla
+  // (#clase, #minimos…) al cargar: se baja hasta ella aquí.
+  useEffect(() => {
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "start" });
+  }, []);
   const otra = elegida.id === "web" ? VARIANTES.juego : VARIANTES.web;
   const cambiar = (id: VarianteId) => {
     // Escribir la query sin recargar y sin llenar el historial de navegación.
@@ -77,6 +84,8 @@ function RubricasDemoInner() {
         Con esto se corrige la revisión del <b>14 de diciembre</b>: la demo de 5 minutos por equipo y la defensa
         individual. Los <b>cuatro requisitos mínimos</b> deciden si la entrega se evalúa o no (NE); los <b>siete
         criterios</b> deciden cuánto. Seis son del equipo y el último, <i>Tu parte y tu defensa</i>, es solo tuyo.
+        Esa rúbrica vale el <b>{100 - PESO_CLASE} %</b> de la nota del equipo; el <b>{PESO_CLASE} %</b> que falta lo pone{" "}
+        <a href="#clase" className="font-semibold text-blue-700 hover:underline dark:text-blue-300">la clase</a>.
       </p>
 
       {/* ─────────── CUÁL ES LA TUYA ─────────── */}
@@ -233,6 +242,34 @@ function RubricasDemoInner() {
         <p className={`mt-6 text-sm ${TENUE}`}>
           Enlace directo a esta rúbrica, para el equipo:{" "}
           <code>/programacion-ia/proyecto-final-grupo/rubricas/?v={elegida.id}</code>
+        </p>
+      </Bloque>
+
+      {/* ─────────── LA VALORACIÓN DE LA CLASE ─────────── */}
+      <Bloque
+        id="clase"
+        titulo={`El otro ${PESO_CLASE} %: la valoración de la clase`}
+        entradilla="Cada persona valora, por su cuenta, a los demás equipos. Nada técnico: cómo lo han contado, cómo lo han enseñado, la idea y si lo comprarías."
+      >
+        <RubricaClase />
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <Tarjeta titulo="Una bolsa de puntos" antetitulo="No caben dieces para todos" tono="azul">
+            Tienes {PUNTOS_POR_EQUIPO} puntos por cada equipo que valoras y hay que gastarlos todos, exactos. Con cuatro equipos,{" "}
+            {PUNTOS_POR_EQUIPO * 4}. Cada equipo puede llevarse hasta {MAX_POR_EQUIPO}: para subir a uno, bajas a otro.
+          </Tarjeta>
+          <Tarjeta titulo="La nota del equipo" antetitulo={`${100 - PESO_CLASE} % + ${PESO_CLASE} %`} tono="verde">
+            La media de puntos que recibe el equipo, pasada a 10, es la nota de la clase. Con un 8 en la rúbrica y un 7 de la
+            clase: 8 × 0,9 + 7 × 0,1 = 7,9.
+          </Tarjeta>
+          <Tarjeta titulo="El reparto" antetitulo="Lo decidís vosotros" tono="ambar">
+            Esa nota, multiplicada por los que sois, es lo que os repartís como creáis más justo. Uno lo propone y vale cuando
+            lo aceptáis todos; sin acuerdo, cada persona se queda con la nota del equipo.
+          </Tarjeta>
+        </div>
+        <p className={`mt-4 text-[15px] ${TENUE}`}>
+          Se hace en el campus, en la pestaña{" "}
+          <Link href="/programacion-ia/aula/#/valorar" className="font-semibold text-blue-700 hover:underline dark:text-blue-300">Valorar equipos</Link>. A cada equipo le llegan
+          los comentarios sin nombre; el profesor sí ve quién ha puesto qué.
         </p>
       </Bloque>
 

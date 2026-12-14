@@ -228,7 +228,8 @@ export default function CursoIAFinalGrupo() {
         <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">
           Los cuatro mínimos y los siete criterios, nivel por nivel, sin tener que entrar en ninguna sesión. Con las dos
           variantes publicadas: <b>producto web</b> (la general) y <b>proyecto de videojuego</b>, sea cual sea el motor
-          pesos y el mismo listón, traducidos a lo que cada stack sí puede hacer.
+          pesos y el mismo listón, traducidos a lo que cada stack sí puede hacer. Y la rúbrica con la que cada persona valora a
+          los demás equipos, que pesa un 10 %.
         </p>
         <p className="mt-2 flex flex-wrap gap-2 text-xs">
           <span className="rounded-full border border-zinc-300 bg-white px-2.5 py-0.5 font-mono dark:border-white/20 dark:bg-white/10">startup-demo · web</span>

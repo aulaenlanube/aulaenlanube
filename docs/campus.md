@@ -96,6 +96,36 @@ Las fechas las escribe siempre PHP en hora de Madrid (nunca `NOW()`).
   sale por una sola IP).
 - Cambiar la contraseña, regenerarla o desactivar al alumno cierra sus sesiones.
 
+## Valoración entre equipos (startup)
+
+Desde la demo del 14-12-2026, la nota de cada equipo es **90 % la rúbrica de la
+demo + 10 % la valoración de la clase**. Solo en el grupo presencial.
+
+- **Rúbrica** en `lib/campus/coevaluacion.ts` (no está en `RUBRICAS`: no es de
+  entregas): cómo lo han contado, cómo lo han enseñado, la idea y si lo
+  comprarías, de 1 a 5. La pintan el aula (`#/valorar`) y la página pública
+  `/programacion-ia/proyecto-final-grupo/rubricas/#clase`. Los ids y los números
+  se repiten en `campus-api/lib/coevaluacion.php`, que es quien valida.
+- **Bolsa de puntos**: individual, 14 × equipos que valora (máximo 20 por
+  equipo), y se gasta **exacta**. Ni todo dieces ni todo unos: la media de lo que
+  reparte cada persona es siempre un 7. Nadie valora a su equipo, y cada
+  valoración lleva un comentario, que al equipo le llega sin nombre.
+- **Nota de la clase** = media de los puntos recibidos / 20 × 10. Solo cuentan las
+  enviadas; si cambian los equipos que presentan, las ya enviadas quedan «por
+  rehacer» (y vuelven a valer si se deshace el cambio).
+- **Panel › grupo › Valoración de la demo**: abrir → cerrar → nota de la rúbrica
+  de cada equipo (propone la media de las correcciones de las entregas con
+  rúbrica `startup-demo*`, si las tiene todo el equipo) → publicar. Publicar
+  congela la nota; «Retirar» la oculta.
+- **Reparto**: el equipo se reparte nota × miembros (0-10 cada uno, suma exacta).
+  Uno propone y vale cuando aceptan todos; sin acuerdo, cada persona tiene la nota
+  del equipo. «Reabrir reparto» lo desbloquea. Las notas individuales salen en
+  «Exportar CSV» (no entran en `app_campus_notas` ni en `informe-notas.mjs`).
+- Con la valoración abierta o notas publicadas, el alumnado no puede crear ni
+  deshacer equipos, ni salir de ellos (el profesor sí).
+- Tablas `app_campus_coeval_{config,votos,equipos}`, con `ronda`. Para otra demo,
+  cambiar `COEVAL_RONDA`: no se borra nada.
+
 ## Permisos para vídeos
 
 Antes de publicar en el canal de YouTube **Aula en la Nube** un vídeo con webs

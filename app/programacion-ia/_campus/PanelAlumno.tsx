@@ -7,7 +7,9 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "@/components/Link";
 import { CURSOS, PROYECTOS, type ProyectoCatalogo } from "@/lib/campus/catalogo";
 import { api, fechaCorta, haceCuanto, nombreCompleto, plazoVencido, urlPages, type EntregaAlumno, type Envio, type EquipoEntrega, type EquipoParaElegir, type Grupo, type PermisoVideo, type UsuarioSesion } from "@/lib/campus/cliente";
+import type { EstadoClase } from "@/lib/campus/coevaluacion";
 import { formatoNota, RUBRICAS } from "@/lib/campus/rubricas";
+import ClaseAlumno from "./ClaseAlumno";
 import DobleCorreccion from "./DobleCorreccion";
 import InfoRepo from "./InfoRepo";
 import EquiposAlumno from "./EquiposAlumno";
@@ -41,6 +43,23 @@ export default function PanelAlumno() {
       vivo = false;
     };
   }, [sesion.estado, vuelta]);
+
+  // Valoración entre equipos (solo el presencial): también aparte, por lo mismo.
+  const [clase, setClase] = useState<EstadoClase | null>(null);
+  const [errorClase, setErrorClase] = useState("");
+  const [vueltaClase, setVueltaClase] = useState(0);
+  const conClase = panel?.grupo?.curso === "presencial";
+  useEffect(() => {
+    if (!conClase) return;
+    let vivo = true;
+    api<EstadoClase>("coeval.estado")
+      .then((c) => vivo && (setClase(c), setErrorClase("")))
+      .catch((e) => vivo && setErrorClase(mensajeError(e)));
+    return () => {
+      vivo = false;
+    };
+  }, [conClase, vueltaClase]);
+  const recargarClase = useCallback(() => setVueltaClase((v) => v + 1), []);
 
   if (sesion.estado === "error") return <Marco><CajaError error={sesion.error} reintentar={sesion.recargar} /></Marco>;
   if (sesion.estado === "cargando" || (!panel && !error)) return <Marco><Cargando /></Marco>;
@@ -77,11 +96,11 @@ export default function PanelAlumno() {
         </p>
       </CabeceraPanel>
 
-      <nav className="mt-6 flex gap-1 border-b border-zinc-200 dark:border-white/10" aria-label="Secciones del panel">
+      <nav className="mt-6 flex flex-wrap gap-1 border-b border-zinc-200 dark:border-white/10" aria-label="Secciones del panel">
         {[
           ["curso", "Mi curso"],
           ["equipos", "Mi equipo"],
-          ...(grupo?.curso === "presencial" ? [["inversion", "Inversión"]] : []),
+          ...(grupo?.curso === "presencial" ? [["inversion", "Inversión"], ["valorar", "Valorar equipos"]] : []),
           ["notas", "Mis notas"],
           ["cuenta", "Cuenta"],
         ].map(([id, t]) => {
@@ -115,12 +134,23 @@ export default function PanelAlumno() {
           <EquiposAlumno />
         ) : vista === "inversion" ? (
           <InversionAlumno />
+        ) : vista === "valorar" && conClase ? (
+          clase ? (
+            <ClaseAlumno estado={clase} onEstado={setClase} recargar={recargarClase} />
+          ) : errorClase ? (
+            <CajaError error={errorClase} reintentar={recargarClase} />
+          ) : (
+            <Cargando />
+          )
         ) : vista === "notas" ? (
-          <VistaNotas entregas={entregas} />
+          <VistaNotas entregas={entregas} clase={clase} />
         ) : vista === "cuenta" ? (
           <VistaCuenta usuario={usuario} grupo={grupo} permisosVideo={permisosVideo} />
         ) : (
+          <>
+          {clase && <AvisoClase clase={clase} />}
           <VistaCurso proyectos={curso!.proyectos.map((id) => PROYECTOS[id]).filter(Boolean)} entregas={entregas} />
+          </>
         )}
       </div>
 
@@ -138,6 +168,26 @@ export default function PanelAlumno() {
 
 function Marco({ children }: { children: React.ReactNode }) {
   return <div className="mx-auto w-full max-w-6xl px-4 py-6">{children}</div>;
+}
+
+/** Lo que toca hacer ahora con la demo de la startup: valorar a los demás o repartir la nota. */
+function AvisoClase({ clase }: { clase: EstadoClase }) {
+  const r = clase.resultado;
+  const valorar = clase.abierta && clase.mi_equipo && clase.equipos.length > 0 && !(clase.mi_voto?.enviada && clase.mi_voto.al_dia);
+  const repartir = r && !r.reparto.acordado && !r.reparto.aceptan.includes(clase.yo_id);
+  if (!valorar && !repartir) return null;
+  return (
+    <Aviso tono="azul" className="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <span>
+        {valorar ? (
+          <><b>Valora las demos de los otros equipos.</b> Es individual: tienes {clase.bolsa} puntos que repartir{clase.mi_voto ? " y tu valoración está sin enviar" : ""}.</>
+        ) : (
+          <><b>Ya está la nota de vuestro equipo: {formatoNota(r!.nota_final)}.</b> {r!.reparto.notas ? "Hay una propuesta de reparto que tienes que aceptar o cambiar." : "Os toca repartirla entre vosotros."}</>
+        )}
+      </span>
+      <a href="#/valorar" className={cls.btnAzul}>{valorar ? "Valorar equipos" : "Ver y repartir"}</a>
+    </Aviso>
+  );
 }
 
 // ── Estado de una entrega ─────────────────────────────────────────────────────
@@ -559,9 +609,10 @@ function CajaEquipo({
   );
 }
 
-function VistaNotas({ entregas }: { entregas: EntregaAlumno[] }) {
+function VistaNotas({ entregas, clase }: { entregas: EntregaAlumno[]; clase: EstadoClase | null }) {
   const corregidas = entregas.filter((e) => e.nota);
-  if (!corregidas.length) {
+  const r = clase?.resultado;
+  if (!corregidas.length && !r) {
     return <Aviso tono="gris">Todavía no tienes ninguna entrega corregida. Cuando el profesor publique una nota, aparecerá aquí con la rúbrica explicada.</Aviso>;
   }
   return (
@@ -582,6 +633,13 @@ function VistaNotas({ entregas }: { entregas: EntregaAlumno[] }) {
               <td className={`px-4 py-2.5 ${cls.tenue}`}>{fechaCorta(e.nota!.publicada_at, false)}</td>
             </tr>
           ))}
+          {r && (
+            <tr className="border-t border-zinc-200 dark:border-white/10">
+              <td className="px-4 py-2.5"><a href="#/valorar" className={cls.enlace}>Startup · demo de la versión 0.1 (nota de equipo{r.reparto.acordado ? ", repartida" : ", sin repartir"})</a></td>
+              <td className="px-4 py-2.5 font-bold">{formatoNota(r.reparto.acordado ? r.reparto.notas?.[clase!.yo_id] : r.nota_final)}</td>
+              <td className={`px-4 py-2.5 ${cls.tenue}`}>{fechaCorta(r.publicada_at, false)}</td>
+            </tr>
+          )}
         </tbody>
       </table>
     </div>

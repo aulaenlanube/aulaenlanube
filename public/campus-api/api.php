@@ -23,6 +23,7 @@ require __DIR__ . '/lib/alumno.php';
 require __DIR__ . '/lib/profesor.php';
 require __DIR__ . '/lib/equipos.php';
 require __DIR__ . '/lib/inversion.php';
+require __DIR__ . '/lib/coevaluacion.php';
 require __DIR__ . '/lib/permisos_video.php';
 
 const ACCIONES = [
@@ -55,6 +56,17 @@ const ACCIONES = [
   'prof.inversion' => 'accion_prof_inversion',
   'prof.inversion.abrir' => 'accion_prof_inversion_abrir',
   'prof.inversion.reset' => 'accion_prof_inversion_reset',
+
+  'coeval.estado' => 'accion_coeval_estado',
+  'coeval.votar' => 'accion_coeval_votar',
+  'coeval.proponer' => 'accion_coeval_proponer',
+  'coeval.aceptar' => 'accion_coeval_aceptar',
+  'prof.coeval' => 'accion_prof_coeval',
+  'prof.coeval.abrir' => 'accion_prof_coeval_abrir',
+  'prof.coeval.equipo' => 'accion_prof_coeval_equipo',
+  'prof.coeval.publicar' => 'accion_prof_coeval_publicar',
+  'prof.coeval.reabrir_reparto' => 'accion_prof_coeval_reabrir_reparto',
+  'prof.coeval.quitar_comentario' => 'accion_prof_coeval_quitar_comentario',
 
   'alumno.permisos_video' => 'accion_alumno_permisos_video',
   'alumno.permiso_video.responder' => 'accion_alumno_permiso_video_responder',

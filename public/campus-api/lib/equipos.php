@@ -136,6 +136,7 @@ function accion_equipos_crear(array $in): never
   $grupo = grupo_de($u);
   if (!$grupo) fallo(409, 'Todavía no estás en ningún grupo del curso. Díselo al profesor.');
   if (equipo_de_alumno((int)$u['id'])) fallo(409, 'Ya tienes un equipo. Solo puedes estar en uno.');
+  coeval_proteger_equipos((int)$grupo['id']);
   $nombre = normalizar_nombre_equipo(txt($in, 'nombre', 40, true, 'nombre del equipo'));
   $descr = txt($in, 'descripcion', 200, false);
   $companeros = $in['miembros'] ?? null;
@@ -190,6 +191,7 @@ function accion_equipos_quitar(array $in): never
   if ($alumno_id !== (int)$u['id'] && !$mi['yo_lider']) fallo(403, 'Solo quien creó el equipo puede quitar a otra persona. Para salir, quítate a ti mismo/a.');
   $objetivo = fila('SELECT alumno_id FROM app_campus_equipo_miembros WHERE equipo_id = ? AND alumno_id = ?', [(int)$mi['id'], $alumno_id]);
   if (!$objetivo) fallo(404, 'Esa persona no está en tu equipo.');
+  coeval_proteger_equipos((int)$u['grupo_id']);
 
   transaccion(function () use ($mi, $u, $alumno_id) {
     q('DELETE FROM app_campus_equipo_miembros WHERE equipo_id = ? AND alumno_id = ?', [(int)$mi['id'], $alumno_id]);
@@ -211,6 +213,7 @@ function accion_equipos_disolver(array $in): never
   $mi = equipo_de_alumno((int)$u['id']);
   if (!$mi) fallo(409, 'No tienes un equipo.');
   if (!$mi['yo_lider']) fallo(403, 'Solo quien creó el equipo puede disolverlo.');
+  coeval_proteger_equipos((int)$u['grupo_id']);
   transaccion(function () use ($mi) {
     q('DELETE FROM app_campus_equipo_miembros WHERE equipo_id = ?', [(int)$mi['id']]);
     q('DELETE FROM app_campus_equipos WHERE id = ?', [(int)$mi['id']]);

@@ -8,6 +8,7 @@ import { CURSOS, CURSO_IDS } from "@/lib/campus/catalogo";
 import { api, haceCuanto, nombreCompleto, type Alumno, type Credencial, type Entrega, type Envio, type Grupo, type GrupoResumen, type NotaProfesor, type Seguimiento } from "@/lib/campus/cliente";
 import { formatoNota } from "@/lib/campus/rubricas";
 import { credencialesTexto, descargarCsv, imprimirCredenciales, parsearLista } from "./exportar";
+import ClaseProf from "./ClaseProf";
 import EquiposProf from "./EquiposProf";
 import InversionProf from "./InversionProf";
 import ProfCorregir from "./ProfCorregir";
@@ -43,7 +44,7 @@ export default function ProfGrupo({ grupoId, ruta, grupos, onCambio }: Props) {
   if (!datos) return <Cargando />;
 
   const { grupo, alumnos } = datos;
-  const pestaña = ruta[2] === "alumnado" ? "alumnado" : ruta[2] === "equipos" ? "equipos" : ruta[2] === "inversion" ? "inversion" : ruta[2] === "corregir" ? "corregir" : "seguimiento";
+  const pestaña = ruta[2] === "alumnado" ? "alumnado" : ruta[2] === "equipos" ? "equipos" : ruta[2] === "inversion" ? "inversion" : ruta[2] === "valoracion" ? "valoracion" : ruta[2] === "corregir" ? "corregir" : "seguimiento";
 
   const ponerNota = (n: NotaProfesor | null, entregaId: number, alumnoId: number) =>
     setDatos((d) => {
@@ -99,12 +100,13 @@ export default function ProfGrupo({ grupoId, ruta, grupos, onCambio }: Props) {
         </div>
       </div>
 
-      <nav className="flex gap-1 border-b border-zinc-200 dark:border-white/10" aria-label="Secciones del grupo">
+      <nav className="flex flex-wrap gap-1 border-b border-zinc-200 dark:border-white/10" aria-label="Secciones del grupo">
         {[
           ["seguimiento", "Seguimiento y notas", `#/grupo/${grupoId}`],
           ["alumnado", `Alumnado (${alumnos.length})`, `#/grupo/${grupoId}/alumnado`],
           ["equipos", "Equipos", `#/grupo/${grupoId}/equipos`],
           ["inversion", "Inversión", `#/grupo/${grupoId}/inversion`],
+          ...(grupo.curso === "presencial" ? [["valoracion", "Valoración de la demo", `#/grupo/${grupoId}/valoracion`]] : []),
         ].map(([id, t, href]) => (
           <a
             key={id}
@@ -121,6 +123,8 @@ export default function ProfGrupo({ grupoId, ruta, grupos, onCambio }: Props) {
         <EquiposProf grupoId={grupoId} />
       ) : pestaña === "inversion" ? (
         <InversionProf grupoId={grupoId} />
+      ) : pestaña === "valoracion" ? (
+        <ClaseProf grupoId={grupoId} />
       ) : pestaña === "alumnado" ? (
         <Alumnado
           alumnos={alumnos}

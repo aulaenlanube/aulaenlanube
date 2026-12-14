@@ -476,6 +476,10 @@ export default function StartupSesion5() {
             <Link href="/programacion-ia/proyecto-final-grupo/sesion-04/#rubrica" className={cls.enlace}>
               sesión 4
             </Link>
+            , y un 10 % lo pone la clase: cada persona valora a los demás equipos en el campus con{" "}
+            <Link href="/programacion-ia/proyecto-final-grupo/rubricas/#clase" className={cls.enlace}>
+              su propia rúbrica
+            </Link>
             .
           </>
         }

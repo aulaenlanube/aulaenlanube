@@ -219,8 +219,8 @@ CREATE TABLE IF NOT EXISTS app_campus_permisos_video (
 
 -- Valoración entre equipos (creado 14-12-2026, demo de la startup): cada alumno
 -- valora a los OTROS equipos con una rúbrica no técnica y una bolsa de puntos que
--- tiene que gastar exacta. Pesa un 10 % en la nota del equipo (90 % la rúbrica de
--- la demo). ronda = qué demo es (COEVAL_RONDA en campus-api/lib/coevaluacion.php).
+-- tiene que gastar exacta. Pesa un 10 % en la nota del equipo (80 % la rúbrica de
+-- la demo y 10 % la valoración del profesor, profe_puntos). ronda = qué demo es (COEVAL_RONDA en campus-api/lib/coevaluacion.php).
 CREATE TABLE IF NOT EXISTS app_campus_coeval_config (
   ronda      VARCHAR(20)  NOT NULL,
   grupo_id   INT UNSIGNED NOT NULL,
@@ -253,6 +253,8 @@ CREATE TABLE IF NOT EXISTS app_campus_coeval_equipos (
   equipo_id     INT UNSIGNED NOT NULL,
   presenta      TINYINT(1)   NOT NULL DEFAULT 1,
   nota_rubrica  DECIMAL(4,2) NULL,
+  profe_puntos  TEXT         NULL,                 -- JSON {criterio: 1-5}: valoración del profesor
+  profe_comentario TEXT      NULL,                 -- lo lee el equipo al publicar
   nota_clase    DECIMAL(4,2) NULL,
   nota_final    DECIMAL(4,2) NULL,
   detalle       MEDIUMTEXT   NULL,                 -- JSON {votos, medias, comentarios}

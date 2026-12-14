@@ -98,8 +98,9 @@ Las fechas las escribe siempre PHP en hora de Madrid (nunca `NOW()`).
 
 ## Valoración entre equipos (startup)
 
-Desde la demo del 14-12-2026, la nota de cada equipo es **90 % la rúbrica de la
-demo + 10 % la valoración de la clase**. Solo en el grupo presencial.
+Desde la demo del 14-12-2026, la nota de cada equipo es **80 % la rúbrica de la
+demo + 10 % la valoración de la clase + 10 % la del profesor** (con la misma
+rúbrica que la clase, sin bolsa de puntos). Solo en el grupo presencial.
 
 - **Rúbrica** en `lib/campus/coevaluacion.ts` (no está en `RUBRICAS`: no es de
   entregas): cómo lo han contado, cómo lo han enseñado, la idea y si lo
@@ -113,7 +114,8 @@ demo + 10 % la valoración de la clase**. Solo en el grupo presencial.
 - **Nota de la clase** = media de los puntos recibidos / 20 × 10. Solo cuentan las
   enviadas; si cambian los equipos que presentan, las ya enviadas quedan «por
   rehacer» (y vuelven a valer si se deshace el cambio).
-- **Panel › grupo › Valoración de la demo**: abrir → cerrar → nota de la rúbrica
+- **Panel › grupo › Valoración de la demo**: abrir → tu valoración de cada
+  equipo (se puede hacer durante las demos) → cerrar → nota de la rúbrica
   de cada equipo (propone la media de las correcciones de las entregas con
   rúbrica `startup-demo*`, si las tiene todo el equipo) → publicar. Publicar
   congela la nota; «Retirar» la oculta.

@@ -5,7 +5,8 @@
 //   · Nadie valora a su equipo, y hay que valorar a todos los demás que presentan.
 //   · De 1 a 5 puntos por criterio, y la bolsa (14 × equipos) se gasta EXACTA.
 //   · Solo con la ronda abierta; hasta enviar se puede guardar como borrador.
-// Nota del equipo = 90 % rúbrica de la demo + 10 % valoración de la clase. Al
+// Nota del equipo = 80 % rúbrica de la demo + 10 % valoración de la clase + 10 %
+// valoración del profesor (misma rúbrica que la clase, sin bolsa de puntos). Al
 // publicarla se congela, y el equipo se reparte el bote (nota × miembros): uno
 // propone y los demás aceptan. Sin acuerdo, todos tienen la nota del equipo.
 declare(strict_types=1);
@@ -17,7 +18,8 @@ const COEVAL_MIN = 1;
 const COEVAL_MAX = 5;
 const COEVAL_POR_EQUIPO = 14;
 const COEVAL_COMENTARIO_MIN = 20;
-const COEVAL_PESO = 10; // % de la valoración de la clase en la nota del equipo
+const COEVAL_PESO_CLASE = 10; // % de la valoración de la clase en la nota del equipo
+const COEVAL_PESO_PROFE = 10; // % de la valoración del profesor; el resto, la rúbrica de la demo
 
 // ── Lectura y cálculo ─────────────────────────────────────────────────────────
 
@@ -122,10 +124,18 @@ function coeval_calculo(array $presentan, array $votantes): array
   return $r;
 }
 
-function coeval_nota_final(?float $rubrica, ?float $clase): ?float
+function coeval_nota_final(?float $rubrica, ?float $clase, ?float $profe): ?float
 {
-  if ($rubrica === null || $clase === null) return null;
-  return round(((100 - COEVAL_PESO) * $rubrica + COEVAL_PESO * $clase) / 100, 2);
+  if ($rubrica === null || $clase === null || $profe === null) return null;
+  return round(((100 - COEVAL_PESO_CLASE - COEVAL_PESO_PROFE) * $rubrica + COEVAL_PESO_CLASE * $clase + COEVAL_PESO_PROFE * $profe) / 100, 2);
+}
+
+/** Valoración del profesor a un equipo: [puntos por criterio, nota sobre 10] (null si no la ha hecho). */
+function coeval_profe(?array $f): array
+{
+  $p = $f ? json_o_nulo($f['profe_puntos'] ?? null) : null;
+  if (!$p) return [null, null];
+  return [$p, round(array_sum($p) / (count(COEVAL_CRITERIOS) * COEVAL_MAX) * 10, 2)];
 }
 
 /** Reparto vigente del equipo. Si ha cambiado la gente del equipo, ya no vale y se empieza de nuevo. */
@@ -189,9 +199,13 @@ function accion_coeval_estado(): never
   $f = $mi ? ($filas_eq[$mi['id']] ?? null) : null;
   if ($f && (int)$f['publicada']) {
     $d = json_o_nulo($f['detalle']) ?: [];
+    [$profe, $nota_profe] = coeval_profe($f);
     $resultado = [
       'nota_rubrica' => (float)$f['nota_rubrica'],
       'nota_clase' => (float)$f['nota_clase'],
+      'nota_profe' => $nota_profe,
+      'profe' => $profe,
+      'profe_comentario' => (string)$f['profe_comentario'],
       'nota_final' => (float)$f['nota_final'],
       'votos' => (int)($d['votos'] ?? 0),
       'medias' => (object)($d['medias'] ?? []),
@@ -355,11 +369,13 @@ function accion_prof_coeval(array $in): never
     $d = $pub ? (json_o_nulo($f['detalle']) ?: []) : ($calc[$e['id']] ?? []);
     $rub = $f && $f['nota_rubrica'] !== null ? (float)$f['nota_rubrica'] : null;
     $clase = $pub ? (float)$f['nota_clase'] : ($d['nota'] ?? null);
-    $final = $pub ? (float)$f['nota_final'] : coeval_nota_final($rub, $clase);
+    [$profe, $nota_profe] = coeval_profe($f);
+    $final = $pub ? (float)$f['nota_final'] : coeval_nota_final($rub, $clase, $nota_profe);
     $salida[] = [
       'id' => $e['id'], 'nombre' => $e['nombre'], 'miembros' => coeval_gente($e['miembros']),
       'presenta' => in_array($e['id'], $presentan, true),
       'votos' => (int)($d['votos'] ?? 0), 'medias' => (object)($d['medias'] ?? []), 'nota_clase' => $clase,
+      'profe' => $profe, 'profe_comentario' => (string)($f['profe_comentario'] ?? ''), 'nota_profe' => $nota_profe,
       'nota_rubrica' => $rub, 'rubrica_sugerida' => $sug[$e['id']] ?? null, 'nota_final' => $final,
       'publicada' => (bool)$pub, 'bote' => $final === null ? null : round($final * count($e['miembros']), 2),
       'reparto' => coeval_reparto($f, $e['miembros']),
@@ -392,7 +408,7 @@ function coeval_fila_prof(array $in): array
   return [$gid, $eq, fila('SELECT * FROM app_campus_coeval_equipos WHERE ronda = ? AND equipo_id = ?', [COEVAL_RONDA, (int)$eq['id']])];
 }
 
-/** Cambiar si el equipo presenta y/o la nota de su rúbrica (null la borra). */
+/** Cambiar si el equipo presenta, la nota de su rúbrica (null la borra) y/o la valoración del profesor. */
 function accion_prof_coeval_equipo(array $in): never
 {
   [$gid, $eq, $f] = coeval_fila_prof($in);
@@ -405,6 +421,16 @@ function accion_prof_coeval_equipo(array $in): never
     $n = $in['nota_rubrica'];
     if ($n !== null && ((!is_int($n) && !is_float($n)) || $n < 0 || $n > 10)) fallo(422, 'La nota de la rúbrica tiene que estar entre 0 y 10.');
     q('UPDATE app_campus_coeval_equipos SET nota_rubrica = ?, updated_at = ? WHERE ronda = ? AND equipo_id = ?', [$n === null ? null : round($n, 2), ahora(), COEVAL_RONDA, (int)$eq['id']]);
+  }
+  if (array_key_exists('profe', $in)) {
+    $limpio = [];
+    foreach (COEVAL_CRITERIOS as $c) {
+      $n = is_array($in['profe']) ? ($in['profe'][$c] ?? null) : null;
+      if (!is_int($n) || $n < COEVAL_MIN || $n > COEVAL_MAX) fallo(422, 'Puntúa los ' . count(COEVAL_CRITERIOS) . ' criterios de ' . COEVAL_MIN . ' a ' . COEVAL_MAX . '.');
+      $limpio[$c] = $n;
+    }
+    $com = txt($in, 'profe_comentario', 1000, false, 'comentario');
+    q('UPDATE app_campus_coeval_equipos SET profe_puntos = ?, profe_comentario = ?, updated_at = ? WHERE ronda = ? AND equipo_id = ?', [json_encode($limpio), $com, ahora(), COEVAL_RONDA, (int)$eq['id']]);
   }
   accion_prof_coeval(['grupo_id' => $gid]);
 }
@@ -421,10 +447,12 @@ function accion_prof_coeval_publicar(array $in): never
   if ((int)$f['publicada']) fallo(409, 'La nota de ' . $eq['nombre'] . ' ya está publicada.');
   if (coeval_abierta($gid)) fallo(409, 'Cierra la valoración antes de publicar.');
   if ($f['nota_rubrica'] === null) fallo(422, 'Falta la nota de la rúbrica de ' . $eq['nombre'] . '.');
+  [, $nota_profe] = coeval_profe($f);
+  if ($nota_profe === null) fallo(422, 'Falta tu valoración de ' . $eq['nombre'] . '.');
   $presentan = coeval_presentan(equipos_lista($gid), coeval_filas_equipo($gid));
   $c = coeval_calculo($presentan, coeval_votantes($gid, $presentan))[$id] ?? null;
   if (!$c || !$c['votos']) fallo(409, $eq['nombre'] . ' no tiene ninguna valoración de la clase.');
-  $final = coeval_nota_final((float)$f['nota_rubrica'], $c['nota']);
+  $final = coeval_nota_final((float)$f['nota_rubrica'], $c['nota'], $nota_profe);
   // Si la nota cambia respecto a la publicada antes, el reparto que hubiera ya no cuadra.
   $mismo = $f['nota_final'] !== null && abs((float)$f['nota_final'] - $final) < 0.001;
   $t = ahora();

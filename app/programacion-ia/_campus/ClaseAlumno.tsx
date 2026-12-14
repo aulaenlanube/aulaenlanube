@@ -7,8 +7,9 @@
 
 import { useState } from "react";
 import { api, fechaCorta } from "@/lib/campus/cliente";
-import { COMENTARIO_MIN, CRITERIOS_CLASE, MAX_POR_EQUIPO, PESO_CLASE, PUNTOS_MAX, PUNTOS_POR_EQUIPO, type EstadoClase, type PuntosClase, type ResultadoClase } from "@/lib/campus/coevaluacion";
+import { COMENTARIO_MIN, CRITERIOS_CLASE, MAX_POR_EQUIPO, PESO_CLASE, PESO_PROFE, PESO_RUBRICA, PUNTOS_MAX, PUNTOS_POR_EQUIPO, type EstadoClase, type PuntosClase, type ResultadoClase } from "@/lib/campus/coevaluacion";
 import { formatoNota } from "@/lib/campus/rubricas";
+import Puntuar from "./Puntuar";
 import RubricaClase from "./RubricaClase";
 import { Aviso, cls, mensajeError, Pildora } from "./ui";
 
@@ -131,36 +132,19 @@ function Votacion({ estado, onEstado }: { estado: EstadoClase; onEstado: (e: Est
               </span>
             </div>
             <div className="mt-3 divide-y divide-zinc-100 dark:divide-white/5">
-              {CRITERIOS_CLASE.map((c) => {
-                const n = puntos[e.id]?.[c.id];
-                return (
-                  <fieldset key={c.id} className="py-3" disabled={!abierta || ocupado}>
-                    <legend className="mb-1.5 text-[15px] font-bold sm:float-left sm:mb-0">{c.nombre}</legend>
-                    <div className="flex gap-1.5 sm:justify-end">
-                      {Array.from({ length: PUNTOS_MAX }, (_, i) => i + 1).map((v) => (
-                        <label key={v} title={c.niveles[v - 1]} className="relative">
-                          <input
-                            type="radio"
-                            name={`${e.id}-${c.id}`}
-                            value={v}
-                            checked={n === v}
-                            aria-label={`${v}: ${c.niveles[v - 1]}`}
-                            onChange={() => {
-                              setPuntos((p) => ({ ...p, [e.id]: { ...p[e.id], [c.id]: v } }));
-                              tocar();
-                            }}
-                            className="peer absolute inset-0 cursor-pointer opacity-0 disabled:cursor-not-allowed"
-                          />
-                          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-300 text-sm font-bold text-zinc-700 peer-checked:border-blue-700 peer-checked:bg-blue-700 peer-checked:text-white peer-hover:border-blue-500 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-500 peer-disabled:opacity-60 dark:border-white/20 dark:text-zinc-200 dark:peer-checked:border-blue-500 dark:peer-checked:bg-blue-600">
-                            {v}
-                          </span>
-                        </label>
-                      ))}
-                    </div>
-                    <p className={`clear-both mt-1.5 text-sm ${n ? "text-zinc-700 dark:text-zinc-300" : cls.tenue}`}>{n ? c.niveles[n - 1] : c.que}</p>
-                  </fieldset>
-                );
-              })}
+              {CRITERIOS_CLASE.map((c) => (
+                <Puntuar
+                  key={c.id}
+                  c={c}
+                  nombre={`${e.id}-${c.id}`}
+                  valor={puntos[e.id]?.[c.id]}
+                  disabled={!abierta || ocupado}
+                  onElegir={(v) => {
+                    setPuntos((p) => ({ ...p, [e.id]: { ...p[e.id], [c.id]: v } }));
+                    tocar();
+                  }}
+                />
+              ))}
             </div>
             <label className={cls.label} htmlFor={`com-${e.id}`}>
               Lo mejor y lo que mejorarías <span className="font-normal text-zinc-500 dark:text-zinc-400">· una frase, mínimo {COMENTARIO_MIN} letras</span>
@@ -257,24 +241,26 @@ function Resultado({ r, yoId, onEstado, recargar }: { r: ResultadoClase; yoId: n
         <h2 className={cls.h2}>La nota de vuestro equipo</h2>
         <p className="mt-2 text-4xl font-extrabold">{formatoNota(r.nota_final)}</p>
         <p className={`mt-1 text-sm ${cls.suave}`}>
-          {100 - PESO_CLASE} % rúbrica de la demo (<b>{formatoNota(r.nota_rubrica)}</b>) + {PESO_CLASE} % valoración de la clase (<b>{formatoNota(r.nota_clase)}</b>, con {r.votos}{" "}
-          {r.votos === 1 ? "valoración" : "valoraciones"}) · publicada el {fechaCorta(r.publicada_at, false)}
+          {PESO_RUBRICA} % rúbrica de la demo (<b>{formatoNota(r.nota_rubrica)}</b>) + {PESO_CLASE} % valoración de la clase (<b>{formatoNota(r.nota_clase)}</b>, con {r.votos}{" "}
+          {r.votos === 1 ? "valoración" : "valoraciones"}) + {PESO_PROFE} % valoración del profesor (<b>{formatoNota(r.nota_profe)}</b>) · publicada el {fechaCorta(r.publicada_at, false)}
         </p>
       </div>
 
       <div>
-        <h3 className="text-[15px] font-bold">Lo que ha valorado la clase</h3>
+        <h3 className="text-[15px] font-bold">Cómo os han visto: la clase y el profesor</h3>
         <ul className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {CRITERIOS_CLASE.map((c) => (
             <li key={c.id} className="rounded-xl border border-zinc-200 px-3 py-2 text-sm dark:border-white/10">
               {c.nombre}
-              <b className="block text-lg">{formatoNota(r.medias[c.id])} <span className={`text-sm font-normal ${cls.tenue}`}>de {PUNTOS_MAX}</span></b>
+              <b className="block text-lg">{formatoNota(r.medias[c.id])} <span className={`text-sm font-normal ${cls.tenue}`}>de {PUNTOS_MAX}, la clase</span></b>
+              <b className="block text-lg">{formatoNota(r.profe?.[c.id])} <span className={`text-sm font-normal ${cls.tenue}`}>de {PUNTOS_MAX}, el profesor</span></b>
             </li>
           ))}
         </ul>
+        {r.profe_comentario && <Aviso tono="azul" className="mt-3"><b>Comentario del profesor:</b> <span className="whitespace-pre-line">{r.profe_comentario}</span></Aviso>}
         {r.comentarios.length > 0 && (
           <details className="mt-3 text-sm">
-            <summary className="cursor-pointer font-semibold">Qué os dicen ({r.comentarios.length} comentarios)</summary>
+            <summary className="cursor-pointer font-semibold">Qué os dice la clase ({r.comentarios.length} comentarios)</summary>
             <ul className="mt-2 space-y-1.5">
               {r.comentarios.map((c, i) => <li key={i} className="rounded-lg bg-zinc-50 px-3 py-2 dark:bg-white/5">{c}</li>)}
             </ul>

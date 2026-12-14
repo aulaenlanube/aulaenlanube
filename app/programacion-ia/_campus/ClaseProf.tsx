@@ -2,13 +2,15 @@
 
 // Panel del profesor · pestaña «Valoración» (creado 14-12-2026): abrir y cerrar la
 // ronda, ver quién ha valorado, poner la nota de la rúbrica de cada equipo,
-// publicar la nota del equipo (90 % rúbrica + 10 % clase) y seguir el reparto.
+// valorar tú a cada equipo con la rúbrica de la clase,
+// publicar la nota del equipo (80 % rúbrica + 10 % clase + 10 % profesor) y seguir el reparto.
 
 import { useCallback, useEffect, useState } from "react";
 import { api, fechaCorta } from "@/lib/campus/cliente";
-import { CRITERIOS_CLASE, PESO_CLASE, type EstadoVoto, type ProfClase } from "@/lib/campus/coevaluacion";
+import { CRITERIOS_CLASE, MAX_POR_EQUIPO, PESO_CLASE, PESO_PROFE, PESO_RUBRICA, type EstadoVoto, type ProfClase } from "@/lib/campus/coevaluacion";
 import { formatoNota } from "@/lib/campus/rubricas";
 import { descargarCsv } from "./exportar";
+import Puntuar from "./Puntuar";
 import { Aviso, CajaError, Cargando, cls, mensajeError, Pildora } from "./ui";
 
 const VOTO: Record<EstadoVoto, { t: string; tono: "verde" | "ambar" | "gris" | "rojo" }> = {
@@ -63,10 +65,10 @@ export default function ClaseProf({ grupoId }: { grupoId: number }) {
 
   const exportar = () =>
     descargarCsv("startup-demo-notas.csv", [
-      ["Equipo", "Apellidos", "Nombre", "Rúbrica", "Clase", "Nota del equipo", "Nota individual", "Reparto"],
+      ["Equipo", "Apellidos", "Nombre", "Rúbrica", "Clase", "Profesor", "Nota del equipo", "Nota individual", "Reparto"],
       ...equipos.flatMap((e) =>
         e.miembros.map((m) => [
-          e.nombre, m.apellidos, m.nombre, e.nota_rubrica, e.nota_clase, e.nota_final,
+          e.nombre, m.apellidos, m.nombre, e.nota_rubrica, e.nota_clase, e.nota_profe, e.nota_final,
           e.reparto.acordado ? (e.reparto.notas?.[m.id] ?? null) : e.nota_final,
           !e.publicada ? "sin publicar" : e.reparto.acordado ? "acordado" : "sin acuerdo",
         ]),
@@ -96,8 +98,8 @@ export default function ClaseProf({ grupoId }: { grupoId: number }) {
           </div>
         </div>
         <p className={`mt-3 text-sm ${cls.suave}`}>
-          1. Abierta mientras presentan. 2. Cuando hayan enviado todos, ciérrala. 3. Pon la nota de la rúbrica de cada equipo. 4. Publica: el equipo ve su nota (
-          {100 - PESO_CLASE} % rúbrica + {PESO_CLASE} % clase) y se la reparte. Si un equipo no presenta, desmárcalo: la bolsa de puntos se recalcula sola.
+          1. Con la valoración abierta, cada equipo presenta y tú lo puntúas en «Tu valoración». 2. Cuando hayan enviado todos, ciérrala. 3. Pon la nota de la rúbrica de cada equipo. 4. Publica: el equipo ve su nota (
+          {PESO_RUBRICA} % rúbrica + {PESO_CLASE} % clase + {PESO_PROFE} % tu valoración) y se la reparte. Si un equipo no presenta, desmárcalo: la bolsa de puntos se recalcula sola.
         </p>
         {aviso && <Aviso tono={aviso.ok ? "verde" : "rojo"} className="mt-3 !p-3">{aviso.t}</Aviso>}
       </div>
@@ -105,7 +107,7 @@ export default function ClaseProf({ grupoId }: { grupoId: number }) {
       <div className="space-y-3">
         <h3 className={cls.h2}>Equipos</h3>
         {equipos.map((e) => (
-          <FilaEquipo key={`${e.id}-${e.nota_rubrica}`} e={e} ocupado={ocupado} abierta={abierta} bloquearPresenta={hayPublicadas} hacer={hacer} />
+          <FilaEquipo key={e.id} e={e} ocupado={ocupado} abierta={abierta} bloquearPresenta={hayPublicadas} hacer={hacer} />
         ))}
         {!equipos.length && <Aviso tono="gris">Todavía no hay equipos en este grupo.</Aviso>}
       </div>
@@ -168,6 +170,11 @@ function FilaEquipo({
   const num = rub.trim() === "" ? null : Number(rub.trim().replace(",", "."));
   const valida = num === null || (num >= 0 && num <= 10);
   const cambiada = num !== e.nota_rubrica;
+  // Tu valoración: la misma rúbrica que la clase, sin bolsa de puntos.
+  const [mia, setMia] = useState<Record<string, number>>(e.profe ?? {});
+  const [com, setCom] = useState(e.profe_comentario);
+  const completa = CRITERIOS_CLASE.every((c) => mia[c.id]);
+  const miaCambiada = com !== e.profe_comentario || CRITERIOS_CLASE.some((c) => mia[c.id] !== e.profe?.[c.id]);
 
   return (
     <article className={cls.tarjeta}>
@@ -189,6 +196,10 @@ function FilaEquipo({
           <div>
             <span className={cls.tenue}>Clase · {e.votos} {e.votos === 1 ? "voto" : "votos"}</span>
             <b className="block text-xl">{formatoNota(e.nota_clase)}</b>
+          </div>
+          <div>
+            <span className={cls.tenue}>Profesor</span>
+            <b className="block text-xl">{formatoNota(e.nota_profe)}</b>
           </div>
           <form
             onSubmit={(x) => {
@@ -214,8 +225,8 @@ function FilaEquipo({
             <button
               type="button"
               className={cls.btnAzul}
-              disabled={ocupado || abierta || e.nota_final === null || cambiada}
-              title={abierta ? "Cierra antes la valoración" : e.nota_final === null ? "Falta la nota de la rúbrica o los votos" : undefined}
+              disabled={ocupado || abierta || e.nota_final === null || cambiada || miaCambiada}
+              title={abierta ? "Cierra antes la valoración" : e.nota_final === null ? "Falta la rúbrica, tu valoración o los votos de la clase" : undefined}
               onClick={() => hacer("prof.coeval.publicar", { equipo_id: e.id }, `Nota de ${e.nombre} publicada.`)}
             >
               Publicar
@@ -229,7 +240,38 @@ function FilaEquipo({
           <button type="button" className={cls.btnMini} onClick={() => setRub(formatoNota(e.rubrica_sugerida))}>Usarla</button>
         </p>
       )}
-      {e.votos > 0 && <p className={`mt-3 text-sm ${cls.suave}`}>{CRITERIOS_CLASE.map((c) => `${c.nombre} ${formatoNota(e.medias[c.id])}`).join(" · ")} <span className={cls.tenue}>(sobre 5)</span></p>}
+      {e.presenta && (
+        <details className="mt-3 rounded-xl border border-zinc-200 px-4 py-2 dark:border-white/10">
+          <summary className="cursor-pointer text-sm font-bold">
+            Tu valoración{" "}
+            <Pildora tono={miaCambiada ? "ambar" : e.profe ? "verde" : "gris"}>
+              {miaCambiada ? "Sin guardar" : e.profe ? `${Object.values(e.profe).reduce((s, n) => s + n, 0)}/${MAX_POR_EQUIPO}` : "Pendiente"}
+            </Pildora>
+          </summary>
+          <div className="divide-y divide-zinc-100 dark:divide-white/5">
+            {CRITERIOS_CLASE.map((c) => (
+              <Puntuar key={c.id} c={c} nombre={`profe-${e.id}-${c.id}`} valor={mia[c.id]} disabled={e.publicada || ocupado} onElegir={(v) => setMia((m) => ({ ...m, [c.id]: v }))} />
+            ))}
+          </div>
+          <label htmlFor={`profe-com-${e.id}`} className={cls.label}>Comentario para el equipo <span className={`font-normal ${cls.tenue}`}>· opcional, lo leen al publicar</span></label>
+          <textarea id={`profe-com-${e.id}`} rows={2} maxLength={1000} disabled={e.publicada || ocupado} value={com} onChange={(x) => setCom(x.target.value)} className={cls.input} />
+          {!e.publicada && (
+            <button
+              type="button"
+              className={`${cls.btnAzul} my-2`}
+              disabled={ocupado || !completa || !miaCambiada}
+              onClick={() => {
+                const limpio = com.trim();
+                setCom(limpio);
+                hacer("prof.coeval.equipo", { equipo_id: e.id, profe: mia, profe_comentario: limpio }, `Tu valoración de ${e.nombre}, guardada.`);
+              }}
+            >
+              Guardar mi valoración
+            </button>
+          )}
+        </details>
+      )}
+      {e.votos > 0 && <p className={`mt-3 text-sm ${cls.suave}`}>La clase: {CRITERIOS_CLASE.map((c) => `${c.nombre} ${formatoNota(e.medias[c.id])}`).join(" · ")} <span className={cls.tenue}>(sobre 5)</span></p>}
       {e.publicada && (
         <div className="mt-3 border-t border-zinc-100 pt-3 text-sm dark:border-white/5">
           <Pildora tono={e.reparto.acordado ? "verde" : "ambar"}>{e.reparto.acordado ? "Reparto acordado" : e.reparto.notas ? `Propuesta · aceptan ${e.reparto.aceptan.length}/${e.miembros.length}` : "Sin repartir"}</Pildora>{" "}

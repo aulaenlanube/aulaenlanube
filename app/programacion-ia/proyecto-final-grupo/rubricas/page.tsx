@@ -17,7 +17,7 @@
 
 import Link from "@/components/Link";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { MAX_POR_EQUIPO, PESO_CLASE, PUNTOS_POR_EQUIPO } from "@/lib/campus/coevaluacion";
+import { MAX_POR_EQUIPO, PESO_CLASE, PESO_PROFE, PESO_RUBRICA, PUNTOS_POR_EQUIPO } from "@/lib/campus/coevaluacion";
 import RubricaClase from "../../_campus/RubricaClase";
 import { Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
@@ -84,8 +84,9 @@ function RubricasDemoInner() {
         Con esto se corrige la revisión del <b>14 de diciembre</b>: la demo de 5 minutos por equipo y la defensa
         individual. Los <b>cuatro requisitos mínimos</b> deciden si la entrega se evalúa o no (NE); los <b>siete
         criterios</b> deciden cuánto. Seis son del equipo y el último, <i>Tu parte y tu defensa</i>, es solo tuyo.
-        Esa rúbrica vale el <b>{100 - PESO_CLASE} %</b> de la nota del equipo; el <b>{PESO_CLASE} %</b> que falta lo pone{" "}
-        <a href="#clase" className="font-semibold text-blue-700 hover:underline dark:text-blue-300">la clase</a>.
+        Esa rúbrica vale el <b>{PESO_RUBRICA} %</b> de la nota del equipo. El resto es{" "}
+        <a href="#clase" className="font-semibold text-blue-700 hover:underline dark:text-blue-300">otra rúbrica, más corta</a>, que
+        completan por separado la clase (<b>{PESO_CLASE} %</b>) y el profe (<b>{PESO_PROFE} %</b>).
       </p>
 
       {/* ─────────── CUÁL ES LA TUYA ─────────── */}
@@ -248,8 +249,8 @@ function RubricasDemoInner() {
       {/* ─────────── LA VALORACIÓN DE LA CLASE ─────────── */}
       <Bloque
         id="clase"
-        titulo={`El otro ${PESO_CLASE} %: la valoración de la clase`}
-        entradilla="Cada persona valora, por su cuenta, a los demás equipos. Nada técnico: cómo lo han contado, cómo lo han enseñado, la idea y si lo comprarías."
+        titulo={`El otro ${PESO_CLASE + PESO_PROFE} %: la clase y el profe`}
+        entradilla="Cada persona valora, por su cuenta, a los demás equipos (nunca al suyo), y el profe os valora a todos con esta misma rúbrica. Nada técnico: cómo lo han contado, cómo lo han enseñado, la idea y si lo comprarías."
       >
         <RubricaClase />
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -257,9 +258,9 @@ function RubricasDemoInner() {
             Tienes {PUNTOS_POR_EQUIPO} puntos por cada equipo que valoras y hay que gastarlos todos, exactos. Con cuatro equipos,{" "}
             {PUNTOS_POR_EQUIPO * 4}. Cada equipo puede llevarse hasta {MAX_POR_EQUIPO}: para subir a uno, bajas a otro.
           </Tarjeta>
-          <Tarjeta titulo="La nota del equipo" antetitulo={`${100 - PESO_CLASE} % + ${PESO_CLASE} %`} tono="verde">
-            La media de puntos que recibe el equipo, pasada a 10, es la nota de la clase. Con un 8 en la rúbrica y un 7 de la
-            clase: 8 × 0,9 + 7 × 0,1 = 7,9.
+          <Tarjeta titulo="La nota del equipo" antetitulo={`${PESO_RUBRICA} % + ${PESO_CLASE} % + ${PESO_PROFE} %`} tono="verde">
+            Los puntos que recibe el equipo, pasados a 10. Con un 8 en la rúbrica, un 7 de la clase (la media de todos) y un 9 del
+            profe: 8 × 0,8 + 7 × 0,1 + 9 × 0,1 = 8.
           </Tarjeta>
           <Tarjeta titulo="El reparto" antetitulo="Lo decidís vosotros" tono="ambar">
             Esa nota, multiplicada por los que sois, es lo que os repartís como creáis más justo. Uno lo propone y vale cuando
@@ -296,11 +297,11 @@ function RubricasDemoInner() {
       <Bloque
         id="fechas"
         titulo="Qué se entrega y cuándo"
-        entradilla="Una entrega por equipo en el campus; el lunes se presenta. Las fechas no se mueven: lo que entra en la 0.1, sí."
+        entradilla="Una entrega por equipo en el campus, y la demo en clase."
       >
         <Checklist
           items={[
-            { texto: "Domingo 13 de diciembre, 23:59 — entrega en el campus: repo del equipo, URL y docs/demo.md al día." },
+            { texto: "Entrega en el campus, una por equipo (Entrega 4): repo, URL y docs/demo.md al día. La fecha era el domingo 13 de diciembre; sigue abierta esta semana, mientras se corrige." },
             {
               texto:
                 "Lunes 14 de diciembre — revisión de la fase 1: 5 minutos de demo por equipo y defensa individual, con esta rúbrica.",

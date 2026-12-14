@@ -22,7 +22,9 @@ Argumentos: id de la entrega (obligatorio), opcionalmente `--grupo <id>` y `--lo
    `resumen.md` y `propuestas.plantilla.json`.
 
 3. **Valorar** cada alumno con la rúbrica de la entrega (`lib/campus/rubricas.ts`,
-   normalmente `web-marca`). Para cada uno:
+   normalmente `web-marca`). En la demo de la startup (`startup-demo`), a los equipos
+   cuyo producto es un videojuego se les aplican los descriptores de
+   `startup-demo-juego` (mismos criterios y pesos). Para cada uno:
    - Lee su `evidencias/<usuario>.json` y mira las capturas.
    - **Lee el código del clon** (`repos/<usuario>/`): el contenido real de las
      páginas, el CSS y el JS. Las cifras de las evidencias orientan, no deciden:

@@ -508,6 +508,12 @@ function VistaEntrega({
           </div>
         </details>
       )}
+      {rubrica?.id === "startup-demo" && !e.nota && (
+        <p className={`text-sm ${cls.suave}`}>
+          ¿Vuestro proyecto es un videojuego? Se os corrige con{" "}
+          <Link href="/programacion-ia/proyecto-final-grupo/rubricas/?v=juego" className={cls.enlace}>la variante de videojuego</Link>: mismos criterios y mismos pesos.
+        </p>
+      )}
     </div>
   );
 }

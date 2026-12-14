@@ -14,8 +14,10 @@ export const PUNTOS_MIN = 1;
 export const PUNTOS_MAX = 5;
 export const PUNTOS_POR_EQUIPO = 14;
 export const COMENTARIO_MIN = 20;
-/** Lo que pesa la valoración de la clase en la nota del equipo (%). El resto, la rúbrica de la demo. */
+/** Pesos (%) en la nota del equipo: la clase, el profesor (con esta misma rúbrica) y la rúbrica de la demo. */
 export const PESO_CLASE = 10;
+export const PESO_PROFE = 10;
+export const PESO_RUBRICA = 100 - PESO_CLASE - PESO_PROFE;
 
 export type CriterioClase = {
   id: string;
@@ -98,6 +100,9 @@ export type MiembroEquipo = { id: number; nombre: string; apellidos: string };
 export type ResultadoClase = {
   nota_rubrica: number;
   nota_clase: number;
+  nota_profe: number | null;
+  profe: Record<string, number> | null;
+  profe_comentario: string;
   nota_final: number;
   votos: number;
   medias: Record<string, number>;
@@ -132,6 +137,10 @@ export type ProfClase = {
     votos: number;
     medias: Record<string, number>;
     nota_clase: number | null;
+    /** Valoración del profesor: puntos por criterio, comentario y nota sobre 10. */
+    profe: Record<string, number> | null;
+    profe_comentario: string;
+    nota_profe: number | null;
     nota_rubrica: number | null;
     /** Media de las notas de la demo ya corregidas en el campus, si las hay. */
     rubrica_sugerida: number | null;
